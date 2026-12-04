@@ -1,19 +1,16 @@
-window.ArenaPassState = {
-  partidaAtualId: "palmeiras-corinthians",
-  percentualAjuste: 0,
-  tempoRestante: 299,
-  tetoMaximo: 30,
-  partidas: {
+function gerarDadosIniciaisPartidas() {
+  const variacao = () => Math.floor(Math.random() * 11) - 5;
+
+  const base = {
     "palmeiras-corinthians": {
       nome: "Palmeiras × Corinthians",
       local: "Allianz Parque • Domingo, 16:00",
       demanda: "Alta demanda",
       capacidadeTotal: 25600,
-      ocupacao: 72,
+      ocupacaoBase: 76,
       statusOcupacao: "Alta",
       corOcupacao: "danger",
-      vendidos: 18450,
-      tendencia: "+14% hoje",
+      tendenciaBase: 14,
       ajuste: 0
     },
     "saopaulo-santos": {
@@ -21,11 +18,10 @@ window.ArenaPassState = {
       local: "MorumBIS • Quarta-feira, 21:30",
       demanda: "Demanda moderada",
       capacidadeTotal: 24480,
-      ocupacao: 58,
+      ocupacaoBase: 58,
       statusOcupacao: "Moderada",
       corOcupacao: "warning",
-      vendidos: 14200,
-      tendencia: "+8% hoje",
+      tendenciaBase: 8,
       ajuste: 0
     },
     "corinthians-saopaulo": {
@@ -33,11 +29,21 @@ window.ArenaPassState = {
       local: "Neo Química Arena • Domingo, 18:30",
       demanda: "Alta demanda",
       capacidadeTotal: 26300,
-      ocupacao: 84,
+      ocupacaoBase: 83,
       statusOcupacao: "Alta",
       corOcupacao: "danger",
-      vendidos: 22100,
-      tendencia: "+19% hoje",
+      tendenciaBase: 19,
+      ajuste: 0
+    },
+    "pontepreta-guarani": {
+      nome: "Ponte Preta × Guarani",
+      local: "Moisés Lucarelli • Sábado, 19:00",
+      demanda: "Demanda moderada",
+      capacidadeTotal: 12630,
+      ocupacaoBase: 54,
+      statusOcupacao: "Moderada",
+      corOcupacao: "warning",
+      tendenciaBase: 6,
       ajuste: 0
     },
     "novorizontino-mirassol": {
@@ -45,23 +51,10 @@ window.ArenaPassState = {
       local: "Jorge Ismael de Biasi • Sábado, 16:00",
       demanda: "Baixa procura",
       capacidadeTotal: 10060,
-      ocupacao: 34,
+      ocupacaoBase: 34,
       statusOcupacao: "Baixa",
       corOcupacao: "secondary",
-      vendidos: 3420,
-      tendencia: "-6% hoje",
-      ajuste: 0
-    },
-    "pontepreta-guarani": {
-      nome: "Ponte Preta × Guarani",
-      local: "Moisés Lucarelli • Sábado, 19:00",
-      demanda: "Baixa procura",
-      capacidadeTotal: 12630,
-      ocupacao: 41,
-      statusOcupacao: "Baixa",
-      corOcupacao: "secondary",
-      vendidos: 5180,
-      tendencia: "-4% hoje",
+      tendenciaBase: -6,
       ajuste: 0
     },
     "ituano-saobernardo": {
@@ -69,14 +62,45 @@ window.ArenaPassState = {
       local: "Novelli Júnior • Quinta-feira, 19:30",
       demanda: "Baixa procura",
       capacidadeTotal: 10320,
-      ocupacao: 28,
+      ocupacaoBase: 28,
       statusOcupacao: "Baixa",
       corOcupacao: "secondary",
-      vendidos: 2890,
-      tendencia: "-9% hoje",
+      tendenciaBase: -9,
       ajuste: 0
     }
-  }
+  };
+
+  const partidas = {};
+  Object.keys(base).forEach((id) => {
+    const p = base[id];
+    const ocupacao = Math.max(15, Math.min(95, p.ocupacaoBase + variacao()));
+    const vendidos = Math.round((p.capacidadeTotal * ocupacao) / 100);
+    const tendVal = p.tendenciaBase + (Math.floor(Math.random() * 5) - 2);
+    const sinal = tendVal >= 0 ? "+" : "";
+
+    partidas[id] = {
+      nome: p.nome,
+      local: p.local,
+      demanda: p.demanda,
+      capacidadeTotal: p.capacidadeTotal,
+      ocupacao,
+      statusOcupacao: p.statusOcupacao,
+      corOcupacao: p.corOcupacao,
+      vendidos,
+      tendencia: `${sinal}${tendVal}% hoje`,
+      ajuste: p.ajuste
+    };
+  });
+
+  return partidas;
+}
+
+window.ArenaPassState = {
+  partidaAtualId: "palmeiras-corinthians",
+  percentualAjuste: 0,
+  tempoRestante: 299,
+  tetoMaximo: 30,
+  partidas: gerarDadosIniciaisPartidas()
 };
 
 function formatarMoeda(valor) {
@@ -119,13 +143,18 @@ window.selecionarPartidaArenaPass = function (partidaId) {
 function atualizarTotalTorcedor() {
   const selectSetor = document.getElementById("select-setor");
   const selectQtd = document.getElementById("select-qtd");
+  const checkMeia = document.getElementById("check-meia-entrada");
   const valorTotalEl = document.getElementById("valor-total");
   const badgeAjusteEl = document.getElementById("badge-ajuste-ativo");
+  const badgeMeiaEl = document.getElementById("badge-meia-ativo");
+  const detalheMeiaValorEl = document.getElementById("detalhe-calculo-meia");
 
   if (!selectSetor || !selectQtd || !valorTotalEl) return;
 
   const ajuste = window.ArenaPassState.percentualAjuste || 0;
   const fator = 1 + ajuste / 100;
+  const ehMeia = Boolean(checkMeia && checkMeia.checked);
+  const fatorMeia = ehMeia ? 0.5 : 1;
 
   Array.from(selectSetor.options).forEach((opt) => {
     if (!opt.value) {
@@ -134,17 +163,32 @@ function atualizarTotalTorcedor() {
     }
     const base = parseFloat(opt.value);
     const nomeSetor = opt.textContent.split("—")[0].trim();
-    opt.textContent = `${nomeSetor} — ${formatarMoeda(base * fator)}`;
+    const valorInteira = base * fator;
+    const valorFinalUnit = valorInteira * fatorMeia;
+    opt.textContent = ehMeia
+      ? `${nomeSetor} — ${formatarMoeda(valorFinalUnit)} (Meia | Inteira: ${formatarMoeda(valorInteira)})`
+      : `${nomeSetor} — ${formatarMoeda(valorInteira)}`;
   });
 
   const precoBase = parseFloat(selectSetor.value);
   const qtd = parseInt(selectQtd.value, 10) || 0;
 
   if (!isNaN(precoBase) && qtd > 0) {
-    const total = precoBase * fator * qtd;
+    const valorInteira = precoBase * fator;
+    const total = valorInteira * fatorMeia * qtd;
     valorTotalEl.textContent = `Total: ${formatarMoeda(total)}`;
+
+    if (detalheMeiaValorEl) {
+      if (ehMeia) {
+        detalheMeiaValorEl.textContent = `Inteira do setor: ${formatarMoeda(valorInteira)} • Meia-entrada (50%): ${formatarMoeda(valorInteira * 0.5)} cada`;
+        detalheMeiaValorEl.classList.remove("d-none");
+      } else {
+        detalheMeiaValorEl.classList.add("d-none");
+      }
+    }
   } else {
     valorTotalEl.textContent = "Total: R$ 0,00";
+    if (detalheMeiaValorEl) detalheMeiaValorEl.classList.add("d-none");
   }
 
   if (badgeAjusteEl) {
@@ -156,7 +200,13 @@ function atualizarTotalTorcedor() {
       badgeAjusteEl.classList.add("d-none");
     }
   }
+
+  if (badgeMeiaEl) {
+    badgeMeiaEl.classList.toggle("d-none", !ehMeia);
+  }
 }
+
+window.atualizarTotalTorcedor = atualizarTotalTorcedor;
 
 function iniciarCronometroReserva() {
   const timerEl = document.getElementById("timer-reserva");
@@ -179,9 +229,11 @@ function iniciarCronometroReserva() {
 document.addEventListener("DOMContentLoaded", () => {
   const selectSetor = document.getElementById("select-setor");
   const selectQtd = document.getElementById("select-qtd");
+  const checkMeia = document.getElementById("check-meia-entrada");
 
   if (selectSetor) selectSetor.addEventListener("change", atualizarTotalTorcedor);
   if (selectQtd) selectQtd.addEventListener("input", atualizarTotalTorcedor);
+  if (checkMeia) checkMeia.addEventListener("change", atualizarTotalTorcedor);
 
   atualizarTotalTorcedor();
   iniciarCronometroReserva();
