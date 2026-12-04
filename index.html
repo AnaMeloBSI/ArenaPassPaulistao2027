@@ -7,6 +7,69 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            min-height: 100vh;
+            background-color: #0b182b;
+            background-image:
+                radial-gradient(circle at 8% 18%, rgba(220, 38, 38, 0.22) 0%, transparent 38%),
+                radial-gradient(circle at 92% 15%, rgba(37, 99, 235, 0.28) 0%, transparent 42%),
+                radial-gradient(circle at 88% 85%, rgba(220, 38, 38, 0.16) 0%, transparent 40%),
+                radial-gradient(circle at 12% 88%, rgba(14, 165, 233, 0.18) 0%, transparent 42%),
+                repeating-linear-gradient(
+                    -25deg,
+                    rgba(255, 255, 255, 0.025) 0px,
+                    rgba(255, 255, 255, 0.025) 2px,
+                    transparent 2px,
+                    transparent 18px
+                ),
+                linear-gradient(160deg, #071120 0%, #0f2342 52%, #091526 100%);
+            background-attachment: fixed;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before,
+        body::after {
+            content: "";
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        body::before {
+            top: -90px;
+            left: -90px;
+            width: 340px;
+            height: 340px;
+            border-radius: 50%;
+            border: 22px solid rgba(255, 255, 255, 0.035);
+            box-shadow: 0 0 0 24px rgba(220, 38, 38, 0.04);
+        }
+
+        body::after {
+            bottom: -110px;
+            right: -110px;
+            width: 380px;
+            height: 380px;
+            border-radius: 50%;
+            border: 24px solid rgba(255, 255, 255, 0.035);
+            box-shadow: 0 0 0 26px rgba(37, 99, 235, 0.05);
+        }
+
+        header.topo-sistema,
+        main.container-xl,
+        #banner-feedback-login {
+            position: relative;
+            z-index: 1;
+        }
+
+        .caixa-painel {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45) !important;
+        }
+    </style>
 </head>
 <body>
 
@@ -15,13 +78,22 @@
             <span class="logo-texto"><span class="barras-vermelhas">//</span> PAULISTÃO 2027</span>
         </div>
         <div class="d-flex align-items-center gap-3">
-            <div class="d-flex align-items-center gap-2 text-white small">
-                <span class="bolinha-verde"></span>
-                <span>Sessão ativa</span>
-            </div>
+            <button type="button" class="btn btn-link text-white text-decoration-none p-0 d-flex align-items-center gap-2 small" id="status-usuario-topo" title="Clique para entrar ou acessar sua conta">
+                <span class="d-inline-flex align-items-center justify-content-center rounded-circle bg-light text-dark" style="width: 28px; height: 28px;" id="icone-usuario-topo">
+                    <i class="bi bi-person-fill"></i>
+                </span>
+                <span id="texto-usuario-topo">Visitante</span>
+            </button>
             <button type="button" class="btn btn-outline-light btn-sm" id="btn-alternar-visao">Área do Gestor</button>
         </div>
     </header>
+
+    <div class="container-xl mt-3 d-none" id="banner-feedback-login">
+        <div class="alert alert-success alert-dismissible fade show py-2 px-3 small mb-0 d-flex align-items-center justify-content-between" role="status">
+            <span><i class="bi bi-check-circle-fill me-2"></i><span id="texto-feedback-login">Sessão iniciada com sucesso!</span></span>
+            <button type="button" class="btn-close py-2" aria-label="Fechar" id="btn-fechar-feedback-login"></button>
+        </div>
+    </div>
 
     <main class="container-xl py-4">
         <div class="caixa-painel shadow-sm" id="coluna-torcedor">
@@ -31,109 +103,22 @@
                     <span>Visão do Torcedor</span>
                 </div>
                 <div class="d-flex gap-1 menu-abas" id="abas-torcedor">
-                    <button class="btn btn-sm active" type="button" data-aba="aba-torcedor-ingressos">Ingressos</button>
-                    <button class="btn btn-sm" type="button" data-aba="aba-torcedor-partidas">Partidas</button>
+                    <button class="btn btn-sm active" type="button" data-aba="aba-torcedor-partidas">Partidas</button>
+                    <button class="btn btn-sm" type="button" data-aba="aba-torcedor-ingressos">Ingressos</button>
                     <button class="btn btn-sm" type="button" data-aba="aba-torcedor-conta">Minha conta</button>
                 </div>
             </div>
 
-            <div class="p-3 p-md-4 bg-white conteudo-aba-torcedor" id="aba-torcedor-ingressos">
+            <div class="p-3 p-md-4 bg-white conteudo-aba-torcedor" id="aba-torcedor-partidas">
                 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-                    <div class="d-flex align-items-center gap-2">
-                        <h2 class="titulo-secao mb-0">Ingressos</h2>
-                        <button type="button" class="btn btn-outline-primary btn-sm" id="btn-atalho-partidas">
-                            <i class="bi bi-arrow-left-right me-1"></i>Trocar partida
-                        </button>
+                    <div>
+                        <h2 class="titulo-secao mb-0">Partidas Disponíveis — Paulistão 2027</h2>
+                        <small class="text-muted">Escolha um confronto abaixo para ver setores e valores</small>
                     </div>
-                    <span class="selo-demanda" id="torcedor-demand-badge">
-                        <i class="bi bi-fire me-1"></i> Alta demanda
-                    </span>
+                    <span class="text-muted small">6 confrontos disponíveis na rodada</span>
                 </div>
 
-                <div class="row g-4">
-                    <div class="col-12 col-lg-7">
-                        <div class="banner-jogo mb-3 d-flex align-items-center justify-content-center text-center">
-                            <div class="banner-sombra"></div>
-                            <div class="banner-texto">
-                                <span class="barras-vermelhas fs-3">//</span>
-                                <span class="nome-times" id="nome-partida-atual">Palmeiras × Corinthians</span>
-                                <div class="small text-white-50 mt-1" id="local-partida-atual">Allianz Parque • Domingo, 16:00</div>
-                            </div>
-                        </div>
-
-                        <div class="card-borda p-3">
-                            <label class="text-muted small d-block mb-2">Escolha o setor e a quantidade</label>
-                            <div class="row align-items-center g-3">
-                                <div class="col-12 col-sm-7 d-flex align-items-center gap-2">
-                                    <i class="bi bi-easel2 fs-5 text-primary"></i>
-                                    <select class="form-select fw-bold" id="select-setor" autocomplete="off">
-                                        <option value="" selected disabled>Selecione o setor</option>
-                                        <option value="120">Cadeira inferior — R$ 120,00</option>
-                                        <option value="80">Arquibancada — R$ 80,00</option>
-                                        <option value="160">Cadeira superior — R$ 160,00</option>
-                                    </select>
-                                </div>
-                                <div class="col-12 col-sm-5">
-                                    <div class="input-group">
-                                        <span class="input-group-text bg-light text-muted small">Qtd.</span>
-                                        <input type="number" class="form-control fw-bold" id="select-qtd" value="0" min="0" max="50" autocomplete="off">
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="col-12 col-lg-5">
-                        <div class="card-borda p-3 h-100 d-flex flex-column justify-content-between">
-                            <div>
-                                <h3 class="fs-6 fw-bold text-muted mb-3">Resumo da reserva</h3>
-
-                                <div id="aviso-sem-selecao" class="text-center text-muted py-4 px-2">
-                                    <i class="bi bi-ticket-perforated fs-2 d-block mb-2 text-primary"></i>
-                                    <p class="small mb-0">Selecione o setor e informe a quantidade de ingressos para calcular o valor.</p>
-                                </div>
-
-                                <div class="box-preco-reservado d-flex justify-content-between align-items-center p-3 mb-3 d-none" id="box-reserva-ativa">
-                                    <div class="d-flex align-items-center gap-3">
-                                        <div class="icone-cadeado">
-                                            <i class="bi bi-lock-fill fs-4 text-primary"></i>
-                                        </div>
-                                        <div>
-                                            <div class="fw-bold text-dark">Preço reservado</div>
-                                            <div class="text-muted small" id="texto-validade-reserva">Válido por 5 minutos</div>
-                                        </div>
-                                    </div>
-                                    <div class="relogio-preco" id="timer-reserva">04:59</div>
-                                </div>
-                            </div>
-
-                            <div id="area-total-pagamento" class="d-none">
-                                <div class="mb-1">
-                                    <span id="badge-ajuste-ativo" class="badge bg-info text-dark d-none"></span>
-                                </div>
-                                <div class="d-flex justify-content-between align-items-center mb-3 px-1">
-                                    <span class="fs-5 fw-semibold">Resumo</span>
-                                    <span class="fs-3 fw-bold" id="valor-total">Total: R$ 0,00</span>
-                                </div>
-
-                                <button type="button" class="btn btn-primary btn-lg w-100 fw-semibold botao-pagamento" id="btn-abrir-checkout">
-                                    Ir para pagamento
-                                </button>
-                                <button type="button" class="d-none" id="btn-ir-pagamento"></button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="p-3 p-md-4 bg-white conteudo-aba-torcedor d-none" id="aba-torcedor-partidas">
-                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-                    <h2 class="titulo-secao mb-0">Partidas Disponíveis — Paulistão 2027</h2>
-                    <span class="text-muted small">6 partidas cadastradas (Clássicos e Interior)</span>
-                </div>
-
-                <h6 class="text-uppercase text-muted fw-bold small mb-2">Clássicos & Times da Capital</h6>
-                <div class="row g-3 mb-4">
+                <div class="row g-3">
                     <div class="col-md-6">
                         <div class="card-borda p-3 d-flex justify-content-between align-items-center h-100">
                             <div>
@@ -176,10 +161,20 @@
                                 data-demanda="Alta demanda">Selecionar</button>
                         </div>
                     </div>
-                </div>
-
-                <h6 class="text-uppercase text-muted fw-bold small mb-2">Confrontos do Interior</h6>
-                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="card-borda p-3 d-flex justify-content-between align-items-center h-100">
+                            <div>
+                                <span class="badge bg-info text-dark mb-1">Demanda moderada</span>
+                                <h6 class="fw-bold mb-1">Ponte Preta × Guarani</h6>
+                                <small class="text-muted">Moisés Lucarelli • Sábado, 19:00</small>
+                            </div>
+                            <button type="button" class="btn btn-sm btn-outline-primary btn-selecionar-jogo"
+                                data-id="pontepreta-guarani"
+                                data-jogo="Ponte Preta × Guarani"
+                                data-local="Moisés Lucarelli • Sábado, 19:00"
+                                data-demanda="Demanda moderada">Selecionar</button>
+                        </div>
+                    </div>
                     <div class="col-md-6">
                         <div class="card-borda p-3 d-flex justify-content-between align-items-center h-100">
                             <div>
@@ -191,20 +186,6 @@
                                 data-id="novorizontino-mirassol"
                                 data-jogo="Novorizontino × Mirassol"
                                 data-local="Jorge Ismael de Biasi • Sábado, 16:00"
-                                data-demanda="Baixa procura">Selecionar</button>
-                        </div>
-                    </div>
-                    <div class="col-md-6">
-                        <div class="card-borda p-3 d-flex justify-content-between align-items-center h-100">
-                            <div>
-                                <span class="badge bg-secondary mb-1">Baixa procura</span>
-                                <h6 class="fw-bold mb-1">Ponte Preta × Guarani</h6>
-                                <small class="text-muted">Moisés Lucarelli • Sábado, 19:00</small>
-                            </div>
-                            <button type="button" class="btn btn-sm btn-outline-primary btn-selecionar-jogo"
-                                data-id="pontepreta-guarani"
-                                data-jogo="Ponte Preta × Guarani"
-                                data-local="Moisés Lucarelli • Sábado, 19:00"
                                 data-demanda="Baixa procura">Selecionar</button>
                         </div>
                     </div>
@@ -225,10 +206,203 @@
                 </div>
             </div>
 
+            <div class="p-3 p-md-4 bg-white conteudo-aba-torcedor d-none" id="aba-torcedor-ingressos">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                    <div class="d-flex align-items-center gap-2">
+                        <h2 class="titulo-secao mb-0">Ingressos</h2>
+                        <button type="button" class="btn btn-outline-primary btn-sm" id="btn-atalho-partidas">
+                            <i class="bi bi-arrow-left-right me-1"></i>Trocar partida
+                        </button>
+                    </div>
+                    <span class="selo-demanda" id="torcedor-demand-badge">
+                        <i class="bi bi-fire me-1"></i> Alta demanda
+                    </span>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-12 col-lg-7">
+                        <div class="banner-jogo mb-3 d-flex align-items-center justify-content-center text-center">
+                            <div class="banner-sombra"></div>
+                            <div class="banner-texto">
+                                <span class="barras-vermelhas fs-3">//</span>
+                                <span class="nome-times" id="nome-partida-atual">Palmeiras × Corinthians</span>
+                                <div class="small text-white-50 mt-1" id="local-partida-atual">Allianz Parque • Domingo, 16:00</div>
+                            </div>
+                        </div>
+
+                        <div class="card-borda p-3">
+                            <label class="text-muted small d-block mb-2">Escolha o setor, tipo de ingresso e quantidade</label>
+                            <div class="row align-items-center g-3 mb-3">
+                                <div class="col-12 col-sm-7 d-flex align-items-center gap-2">
+                                    <i class="bi bi-easel2 fs-5 text-primary"></i>
+                                    <select class="form-select fw-bold" id="select-setor" autocomplete="off">
+                                        <option value="" selected disabled>Selecione o setor</option>
+                                        <option value="120">Cadeira inferior — R$ 120,00</option>
+                                        <option value="80">Arquibancada — R$ 80,00</option>
+                                        <option value="160">Cadeira superior — R$ 160,00</option>
+                                    </select>
+                                </div>
+                                <div class="col-12 col-sm-5">
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-light text-muted small">Qtd.</span>
+                                        <input type="number" class="form-control fw-bold" id="select-qtd" value="0" min="0" max="50" autocomplete="off">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-check form-switch pt-2 border-top mb-3">
+                                <input class="form-check-input" type="checkbox" id="check-meia-entrada">
+                                <label class="form-check-label small fw-semibold" for="check-meia-entrada">
+                                    Aplicar Meia-Entrada (50% de desconto)
+                                </label>
+                                <div class="form-text small">
+                                    Válido para estudantes, idosos, PcD e jovens de baixa renda mediante comprovação na catraca ou cadastro em <em>Minha conta</em>.
+                                </div>
+                            </div>
+
+                            <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+                                <span class="small text-muted" id="subtotal-item-atual">Subtotal do item: R$ 0,00</span>
+                                <button type="button" class="btn btn-outline-primary btn-sm fw-semibold" id="btn-adicionar-carrinho" disabled>
+                                    <i class="bi bi-cart-plus me-1"></i>Adicionar ao carrinho
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-lg-5">
+                        <div class="card-borda p-3 h-100 d-flex flex-column justify-content-between">
+                            <div>
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h3 class="fs-6 fw-bold text-muted mb-0">
+                                        <i class="bi bi-cart3 me-1 text-primary"></i>Carrinho de ingressos
+                                    </h3>
+                                    <span class="badge bg-primary-subtle text-primary" id="contador-itens-carrinho">0 itens</span>
+                                </div>
+
+                                <div id="aviso-sem-selecao" class="text-center text-muted py-4 px-2">
+                                    <i class="bi bi-cart-x fs-2 d-block mb-2 text-primary"></i>
+                                    <p class="small mb-0">Seu carrinho está vazio. Escolha o setor, a quantidade e clique em <strong>Adicionar ao carrinho</strong>.</p>
+                                </div>
+
+                                <div class="box-preco-reservado d-flex justify-content-between align-items-center p-3 mb-3 d-none" id="box-reserva-ativa">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="icone-cadeado">
+                                            <i class="bi bi-lock-fill fs-4 text-primary"></i>
+                                        </div>
+                                        <div>
+                                            <div class="fw-bold text-dark">Preço reservado</div>
+                                            <div class="text-muted small" id="texto-validade-reserva">Válido por 5 minutos</div>
+                                        </div>
+                                    </div>
+                                    <div class="relogio-preco" id="timer-reserva">04:59</div>
+                                </div>
+
+                                <div id="lista-itens-carrinho" class="mb-3 d-none"></div>
+                            </div>
+
+                            <div id="area-total-pagamento" class="d-none">
+                                <div class="d-flex flex-wrap gap-1 mb-2">
+                                    <span id="badge-ajuste-ativo" class="badge bg-info text-dark d-none"></span>
+                                    <span id="badge-meia-ativo" class="badge bg-success-subtle text-success d-none">Contém meia-entrada</span>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center mb-3 px-1">
+                                    <span class="fs-5 fw-semibold">Total</span>
+                                    <span class="fs-3 fw-bold" id="valor-total">Total: R$ 0,00</span>
+                                </div>
+
+                                <div class="d-grid gap-2">
+                                    <button type="button" class="btn btn-primary btn-lg fw-semibold botao-pagamento" id="btn-abrir-checkout">
+                                        Finalizar carrinho e pagar
+                                    </button>
+                                    <button type="button" class="btn btn-outline-secondary btn-sm" id="btn-cancelar-selecao">
+                                        <i class="bi bi-trash me-1"></i>Esvaziar carrinho
+                                    </button>
+                                </div>
+                                <button type="button" class="d-none" id="btn-ir-pagamento"></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <div class="p-3 p-md-4 bg-white conteudo-aba-torcedor d-none" id="aba-torcedor-conta">
-                <h2 class="titulo-secao mb-3">Meus Ingressos Confirmados</h2>
-                <div id="lista-meus-ingressos" class="text-muted small">
-                    Nenhum ingresso comprado nesta sessão ainda.
+                <div class="row g-4">
+                    <div class="col-12 col-lg-6">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h2 class="titulo-secao mb-0">Meus Dados e Perfil</h2>
+                            <span class="badge bg-secondary-subtle text-secondary" id="badge-status-conta">Não autenticado</span>
+                        </div>
+                        <div class="card-borda p-3 mb-3">
+                            <form id="form-perfil-torcedor">
+                                <div class="row g-2 mb-2">
+                                    <div class="col-sm-7">
+                                        <label class="form-label small fw-semibold mb-1">Nome completo</label>
+                                        <input type="text" class="form-control form-control-sm" id="perfil-nome" placeholder="Digite seu nome completo" required>
+                                    </div>
+                                    <div class="col-sm-5">
+                                        <label class="form-label small fw-semibold mb-1">CPF</label>
+                                        <input type="text" class="form-control form-control-sm" id="perfil-cpf" placeholder="000.000.000-00" maxlength="14" required>
+                                    </div>
+                                </div>
+                                <div class="row g-2 mb-2">
+                                    <div class="col-sm-6">
+                                        <label class="form-label small fw-semibold mb-1">E-mail</label>
+                                        <input type="email" class="form-control form-control-sm" id="perfil-email" placeholder="seuemail@exemplo.com">
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <label class="form-label small fw-semibold mb-1">Endereço completo <span class="text-muted fw-normal">(opcional)</span></label>
+                                        <input type="text" class="form-control form-control-sm" id="perfil-endereco" placeholder="Rua, número, bairro, cidade - SP">
+                                    </div>
+                                </div>
+                                <div class="p-2 bg-light rounded border mb-3">
+                                    <div class="form-check mb-1">
+                                        <input class="form-check-input" type="checkbox" id="perfil-meia-cadastrada">
+                                        <label class="form-check-label small fw-semibold" for="perfil-meia-cadastrada">
+                                            Cadastrar benefício de Meia-Entrada
+                                        </label>
+                                    </div>
+                                    <div id="box-doc-meia" class="d-none mt-2">
+                                        <select class="form-select form-select-sm mb-1" id="perfil-tipo-meia">
+                                            <option value="Estudante (CIE / DNE)">Estudante (CIE / DNE)</option>
+                                            <option value="Idoso (60+ anos)">Idoso (60+ anos)</option>
+                                            <option value="Pessoa com Deficiência (PcD)">Pessoa com Deficiência (PcD)</option>
+                                            <option value="ID Jovem (Baixa Renda)">ID Jovem (Baixa Renda)</option>
+                                        </select>
+                                        <input type="text" class="form-control form-control-sm" id="perfil-numero-doc" placeholder="Número da carteirinha / documento">
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center justify-content-between">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <button type="submit" class="btn btn-primary btn-sm">Salvar dados</button>
+                                        <span id="msg-perfil-salvo" class="text-success small d-none">
+                                            <i class="bi bi-check-circle-fill"></i> Dados salvos!
+                                        </span>
+                                    </div>
+                                    <button type="button" class="btn btn-outline-danger btn-sm d-none" id="btn-sair-conta">Sair da conta</button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <div class="card-borda p-3 bg-light">
+                            <h6 class="fw-bold mb-1"><i class="bi bi-headset text-primary me-1"></i>Atendimento ao Cliente</h6>
+                            <p class="small text-muted mb-2">Dúvidas sobre cancelamento, reembolso ou acesso ao estádio?</p>
+                            <div class="small">
+                                <div><strong>Suporte Digital:</strong> suporte@arenapass.com.br</div>
+                                <div><strong>Central FPF:</strong> 0800 770 2027 (Seg a Dom, 08h às 22h)</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-lg-6">
+                        <h2 class="titulo-secao mb-3">Meus Ingressos</h2>
+                        <div id="alerta-reembolso" class="alert alert-info d-none py-2 px-3 small mb-3" role="status">
+                            <i class="bi bi-clock-history me-1"></i>
+                            <span id="texto-alerta-reembolso">Ingresso cancelado. O reembolso será processado em até 1 hora.</span>
+                        </div>
+                        <div id="lista-meus-ingressos" class="text-muted small">
+                            Nenhum ingresso reservado ou comprado nesta sessão ainda.
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -252,12 +426,12 @@
                         <i class="bi bi-trophy me-1 text-primary"></i>Partida monitorada na arena
                     </label>
                     <select id="select-partida-gestor" class="form-select fw-semibold">
-                        <option value="palmeiras-corinthians" selected>Palmeiras × Corinthians — Allianz Parque (Clássico)</option>
-                        <option value="saopaulo-santos">São Paulo × Santos — MorumBIS (Clássico)</option>
-                        <option value="corinthians-saopaulo">Corinthians × São Paulo — Neo Química Arena (Clássico)</option>
-                        <option value="novorizontino-mirassol">Novorizontino × Mirassol — Jorge Ismael de Biasi (Interior)</option>
-                        <option value="pontepreta-guarani">Ponte Preta × Guarani — Moisés Lucarelli (Interior)</option>
-                        <option value="ituano-saobernardo">Ituano × São Bernardo — Novelli Júnior (Interior)</option>
+                        <option value="palmeiras-corinthians" selected>Palmeiras × Corinthians — Allianz Parque</option>
+                        <option value="saopaulo-santos">São Paulo × Santos — MorumBIS</option>
+                        <option value="corinthians-saopaulo">Corinthians × São Paulo — Neo Química Arena</option>
+                        <option value="pontepreta-guarani">Ponte Preta × Guarani — Moisés Lucarelli</option>
+                        <option value="novorizontino-mirassol">Novorizontino × Mirassol — Jorge Ismael de Biasi</option>
+                        <option value="ituano-saobernardo">Ituano × São Bernardo — Novelli Júnior</option>
                     </select>
                 </div>
 
@@ -269,7 +443,7 @@
                                 <span id="kpi-ocupacao" class="display-6 fw-bold text-danger">72%</span>
                                 <span id="kpi-badge-status" class="badge bg-danger-subtle text-danger">Alta</span>
                             </div>
-                            <small class="text-muted mt-2 d-block">Meta operacional: 80%</small>
+                            <small class="text-muted mt-2 d-block">Percentual de assentos vendidos sobre a capacidade total (Meta: 80%).</small>
                         </div>
                     </div>
 
@@ -277,19 +451,45 @@
                         <div class="card-borda h-100 p-3">
                             <div class="d-flex justify-content-between align-items-start">
                                 <div>
-                                    <span class="text-muted small fw-semibold">Ingressos vendidos</span>
+                                    <span class="text-muted small fw-semibold">Ingressos vendidos (evolução na semana)</span>
                                     <h3 id="kpi-vendidos" class="fw-bold text-primary mb-0">18.450</h3>
                                 </div>
                                 <span id="kpi-tendencia" class="badge bg-primary-subtle text-primary">+14% hoje</span>
                             </div>
 
-                            <div class="d-flex align-items-end gap-2 mt-3" style="height: 55px;" aria-label="Gráfico de crescimento de vendas">
-                                <div class="bg-primary opacity-25 rounded-top flex-fill" style="height: 30%;" title="Seg"></div>
-                                <div class="bg-primary opacity-50 rounded-top flex-fill" style="height: 45%;" title="Ter"></div>
-                                <div class="bg-primary opacity-50 rounded-top flex-fill" style="height: 60%;" title="Qua"></div>
-                                <div class="bg-primary opacity-75 rounded-top flex-fill" style="height: 75%;" title="Qui"></div>
-                                <div class="bg-primary opacity-75 rounded-top flex-fill" style="height: 88%;" title="Sex"></div>
-                                <div class="bg-primary rounded-top flex-fill" style="height: 100%;" title="Sáb"></div>
+                            <div class="d-flex align-items-end gap-2 mt-3" style="height: 68px;" aria-label="Gráfico de crescimento de vendas">
+                                <div class="d-flex flex-column align-items-center flex-fill h-100 justify-content-end">
+                                    <span class="text-muted mb-1" id="barra-val-0" style="font-size: 0.65rem;">1,8k</span>
+                                    <div class="bg-primary opacity-25 rounded-top w-100" style="height: 28%;"></div>
+                                </div>
+                                <div class="d-flex flex-column align-items-center flex-fill h-100 justify-content-end">
+                                    <span class="text-muted mb-1" id="barra-val-1" style="font-size: 0.65rem;">2,4k</span>
+                                    <div class="bg-primary opacity-50 rounded-top w-100" style="height: 40%;"></div>
+                                </div>
+                                <div class="d-flex flex-column align-items-center flex-fill h-100 justify-content-end">
+                                    <span class="text-muted mb-1" id="barra-val-2" style="font-size: 0.65rem;">3,1k</span>
+                                    <div class="bg-primary opacity-50 rounded-top w-100" style="height: 52%;"></div>
+                                </div>
+                                <div class="d-flex flex-column align-items-center flex-fill h-100 justify-content-end">
+                                    <span class="text-muted mb-1" id="barra-val-3" style="font-size: 0.65rem;">3,5k</span>
+                                    <div class="bg-primary opacity-75 rounded-top w-100" style="height: 62%;"></div>
+                                </div>
+                                <div class="d-flex flex-column align-items-center flex-fill h-100 justify-content-end">
+                                    <span class="text-muted mb-1" id="barra-val-4" style="font-size: 0.65rem;">3,7k</span>
+                                    <div class="bg-primary opacity-75 rounded-top w-100" style="height: 68%;"></div>
+                                </div>
+                                <div class="d-flex flex-column align-items-center flex-fill h-100 justify-content-end">
+                                    <span class="fw-bold text-primary mb-1" id="barra-val-5" style="font-size: 0.65rem;">3,9k</span>
+                                    <div class="bg-primary rounded-top w-100" style="height: 75%;"></div>
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-between text-muted mt-1 text-center" style="font-size: 0.72rem;">
+                                <span class="flex-fill">Seg</span>
+                                <span class="flex-fill">Ter</span>
+                                <span class="flex-fill">Qua</span>
+                                <span class="flex-fill">Qui</span>
+                                <span class="flex-fill">Sex</span>
+                                <span class="flex-fill fw-semibold text-primary">Sáb</span>
                             </div>
                         </div>
                     </div>
@@ -299,6 +499,11 @@
                     <div class="d-flex justify-content-between align-items-center mb-2">
                         <h6 class="fw-bold mb-0"><i class="bi bi-sliders me-2 text-primary"></i>Regras e Promoções (Precificação Dinâmica)</h6>
                         <span class="badge bg-secondary-subtle text-secondary" id="badge-teto-gestor">Limite de ajuste: ±30%</span>
+                    </div>
+
+                    <div class="alert alert-info py-2 px-3 small mb-2">
+                        <i class="bi bi-lightbulb-fill me-1"></i>
+                        <strong>Como funciona a precificação dinâmica:</strong> Aplique <strong>descontos (-10% a -30%)</strong> em jogos de baixa procura para estimular a ocupação, ou <strong>acréscimos (+10% a +30%)</strong> em jogos de alta demanda. O valor é atualizado automaticamente na tela do torcedor.
                     </div>
 
                     <label for="select-ajuste-demanda" class="form-label small text-muted">Ajuste por demanda</label>
@@ -347,13 +552,13 @@
                     <span class="badge bg-primary-subtle text-primary" id="relatorio-badge-ajuste">Preço base (0%)</span>
                 </div>
                 <div class="table-responsive">
-                    <table class="table table-bordered align-middle mb-0">
+                    <table class="table table-bordered align-middle mb-2">
                         <thead class="table-light">
                             <tr>
                                 <th>Setor</th>
                                 <th>Capacidade</th>
                                 <th>Vendidos</th>
-                                <th>Ocupação</th>
+                                <th>Ocupação (%)</th>
                                 <th>Valor Unitário</th>
                                 <th>Receita Estimada</th>
                             </tr>
@@ -364,6 +569,9 @@
                         </tfoot>
                     </table>
                 </div>
+                <small class="text-muted">
+                    <i class="bi bi-info-circle me-1"></i><strong>Legenda da Ocupação:</strong> <span class="badge bg-success">75% ou mais</span> Alta lotação • <span class="badge bg-warning text-dark">50% a 74%</span> Ocupação moderada • <span class="badge bg-secondary">Abaixo de 50%</span> Baixa procura (indicado para desconto).
+                </small>
             </div>
 
             <div class="p-3 p-md-4 bg-white conteudo-aba-gestor d-none" id="aba-gestor-config">
@@ -408,13 +616,13 @@
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header text-white" style="background-color: #0b1e3b;">
-                    <h5 class="modal-title"><i class="bi bi-credit-card me-2"></i>Finalizar Pagamento</h5>
+                    <h5 class="modal-title" id="modal-pagamento-titulo"><i class="bi bi-person-lock me-2"></i>Identificação</h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
                 </div>
                 <div class="modal-body" id="modal-pagamento-corpo"></div>
                 <div class="modal-footer" id="modal-pagamento-rodape">
-                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
-                    <button type="button" class="btn btn-success fw-semibold" id="btn-confirmar-pagamento-final">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal" id="btn-fechar-modal">Cancelar</button>
+                    <button type="button" class="btn btn-success fw-semibold d-none" id="btn-confirmar-pagamento-final">
                         <i class="bi bi-check-circle me-1"></i>Confirmar Pagamento
                     </button>
                 </div>
@@ -426,30 +634,211 @@
     <script src="js/torcedor.js"></script>
     <script src="js/gestor.js"></script>
     <script>
+        const CHAVE_USUARIO_STORAGE = 'arenapass_usuario_logado_v1';
+        const CHAVE_INGRESSOS_STORAGE = 'arenapass_ingressos_sessao_v1';
+
         const inputQtd = document.getElementById('select-qtd');
         const selectSetorEl = document.getElementById('select-setor');
+        const checkMeiaEl = document.getElementById('check-meia-entrada');
+        const btnAddCarrinho = document.getElementById('btn-adicionar-carrinho');
+        const subtotalItemEl = document.getElementById('subtotal-item-atual');
         const avisoInicial = document.getElementById('aviso-sem-selecao');
         const boxReserva = document.getElementById('box-reserva-ativa');
+        const listaCarrinhoEl = document.getElementById('lista-itens-carrinho');
+        const contadorCarrinhoEl = document.getElementById('contador-itens-carrinho');
         const areaPagamento = document.getElementById('area-total-pagamento');
         const btnAlternar = document.getElementById('btn-alternar-visao');
         const painelTorcedor = document.getElementById('coluna-torcedor');
         const painelGestor = document.getElementById('coluna-gestor');
 
-        function resetarSelecaoTorcedor() {
+        function carregarUsuarioSalvo() {
+            try {
+                const raw = localStorage.getItem(CHAVE_USUARIO_STORAGE);
+                return raw ? JSON.parse(raw) : null;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function salvarUsuarioStorage(usuario) {
+            try {
+                if (usuario) {
+                    localStorage.setItem(CHAVE_USUARIO_STORAGE, JSON.stringify(usuario));
+                } else {
+                    localStorage.removeItem(CHAVE_USUARIO_STORAGE);
+                }
+            } catch (e) {}
+        }
+
+        function carregarIngressosSalvos() {
+            try {
+                const raw = localStorage.getItem(CHAVE_INGRESSOS_STORAGE);
+                return raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function salvarIngressosStorage(lista) {
+            try {
+                localStorage.setItem(CHAVE_INGRESSOS_STORAGE, JSON.stringify(lista));
+            } catch (e) {}
+        }
+
+        let usuarioLogado = carregarUsuarioSalvo();
+        let carrinhoItens = [];
+        let ingressosSessao = carregarIngressosSalvos();
+
+        function obterContaAtivaOuCamposPerfil() {
+            if (usuarioLogado && (usuarioLogado.nome || usuarioLogado.email || usuarioLogado.cpf)) {
+                return usuarioLogado;
+            }
+
+            const nomeCampo = (document.getElementById('perfil-nome')?.value || '').trim();
+            const cpfCampo = (document.getElementById('perfil-cpf')?.value || '').trim();
+            const emailCampo = (document.getElementById('perfil-email')?.value || '').trim();
+            const enderecoCampo = (document.getElementById('perfil-endereco')?.value || '').trim();
+
+            if (nomeCampo || cpfCampo || emailCampo) {
+                const nomeFinal = nomeCampo || (emailCampo.includes('@') ? emailCampo.split('@')[0] : 'Torcedor Cadastrado');
+                usuarioLogado = {
+                    nome: nomeFinal,
+                    cpf: cpfCampo,
+                    email: emailCampo,
+                    endereco: enderecoCampo
+                };
+                salvarUsuarioStorage(usuarioLogado);
+                atualizarInterfaceConta();
+                return usuarioLogado;
+            }
+
+            return null;
+        }
+
+        function aplicarMascaraCPF(valor) {
+            const digits = valor.replace(/\D/g, '').slice(0, 11);
+            return digits
+                .replace(/(\d{3})(\d)/, '$1.$2')
+                .replace(/(\d{3})(\d)/, '$1.$2')
+                .replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+        }
+
+        function aplicarMascaraCartao(valor) {
+            const digits = valor.replace(/\D/g, '').slice(0, 16);
+            return digits.replace(/(\d{4})(?=\d)/g, '$1 ');
+        }
+
+        function aplicarMascaraValidade(valor) {
+            const digits = valor.replace(/\D/g, '').slice(0, 4);
+            if (digits.length >= 3) {
+                return digits.slice(0, 2) + '/' + digits.slice(2);
+            }
+            return digits;
+        }
+
+        function formatarBRL(valor) {
+            return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        }
+
+        function mostrarAvisoLogin(mensagem) {
+            const banner = document.getElementById('banner-feedback-login');
+            const texto = document.getElementById('texto-feedback-login');
+            if (!banner || !texto) return;
+            texto.textContent = mensagem;
+            banner.classList.remove('d-none');
+            setTimeout(() => banner.classList.add('d-none'), 4000);
+        }
+
+        document.getElementById('btn-fechar-feedback-login').addEventListener('click', () => {
+            document.getElementById('banner-feedback-login').classList.add('d-none');
+        });
+
+        function atualizarBarrasGraficoGestor(partidaId) {
+            const id = partidaId || (window.ArenaPassState && window.ArenaPassState.partidaAtualId) || 'palmeiras-corinthians';
+            const partida = window.ArenaPassState && window.ArenaPassState.partidas && window.ArenaPassState.partidas[id];
+            if (!partida) return;
+
+            const pesos = [0.10, 0.13, 0.17, 0.19, 0.20, 0.21];
+            pesos.forEach((peso, idx) => {
+                const el = document.getElementById(`barra-val-${idx}`);
+                if (!el) return;
+                const qtdDia = Math.round(partida.vendidos * peso);
+                el.textContent = qtdDia >= 1000 ? (qtdDia / 1000).toFixed(1).replace('.', ',') + 'k' : String(qtdDia);
+            });
+        }
+
+        function atualizarInterfaceConta() {
+            const topoEl = document.getElementById('texto-usuario-topo');
+            const iconeTopo = document.getElementById('icone-usuario-topo');
+            const badgeConta = document.getElementById('badge-status-conta');
+            const btnSair = document.getElementById('btn-sair-conta');
+
+            if (usuarioLogado) {
+                topoEl.textContent = usuarioLogado.nome;
+                iconeTopo.className = 'd-inline-flex align-items-center justify-content-center rounded-circle bg-success text-white';
+                badgeConta.textContent = 'Conta ativa';
+                badgeConta.className = 'badge bg-success-subtle text-success';
+                btnSair.classList.remove('d-none');
+
+                document.getElementById('perfil-nome').value = usuarioLogado.nome || '';
+                document.getElementById('perfil-cpf').value = usuarioLogado.cpf || '';
+                document.getElementById('perfil-email').value = usuarioLogado.email || '';
+                document.getElementById('perfil-endereco').value = usuarioLogado.endereco || '';
+            } else {
+                topoEl.textContent = 'Visitante';
+                iconeTopo.className = 'd-inline-flex align-items-center justify-content-center rounded-circle bg-light text-dark';
+                badgeConta.textContent = 'Não autenticado';
+                badgeConta.className = 'badge bg-secondary-subtle text-secondary';
+                btnSair.classList.add('d-none');
+            }
+        }
+
+        function limparCamposSelecao() {
             selectSetorEl.options[0].textContent = 'Selecione o setor';
             selectSetorEl.selectedIndex = 0;
             inputQtd.value = '0';
-            document.getElementById('valor-total').textContent = 'Total: R$ 0,00';
-            verificarExibicaoReserva();
+            if (checkMeiaEl) {
+                const perfilMeia = document.getElementById('perfil-meia-cadastrada');
+                checkMeiaEl.checked = perfilMeia ? perfilMeia.checked : false;
+            }
+            atualizarPreviewItemAtual();
         }
 
-        window.addEventListener('DOMContentLoaded', resetarSelecaoTorcedor);
+        function resetarSelecaoTorcedor() {
+            carrinhoItens = [];
+            limparCamposSelecao();
+            renderizarCarrinho();
+        }
 
-        function recalcularResumoSeguro() {
+        window.addEventListener('DOMContentLoaded', () => {
+            resetarSelecaoTorcedor();
+            obterContaAtivaOuCamposPerfil();
+            atualizarInterfaceConta();
+            renderizarMeusIngressos();
+            atualizarBarrasGraficoGestor();
+
+            const selectPartidaGestorEl = document.getElementById('select-partida-gestor');
+            if (selectPartidaGestorEl) {
+                selectPartidaGestorEl.addEventListener('change', () => {
+                    atualizarBarrasGraficoGestor(selectPartidaGestorEl.value);
+                });
+            }
+
+            const perfilCpfEl = document.getElementById('perfil-cpf');
+            if (perfilCpfEl) {
+                perfilCpfEl.addEventListener('input', (e) => {
+                    e.target.value = aplicarMascaraCPF(e.target.value);
+                });
+            }
+        });
+
+        function atualizarPreviewItemAtual() {
             const precoBase = parseFloat(selectSetorEl.value);
             const qtd = parseInt(inputQtd.value, 10) || 0;
             const ajuste = (window.ArenaPassState && window.ArenaPassState.percentualAjuste) || 0;
             const fator = 1 + ajuste / 100;
+            const ehMeia = checkMeiaEl && checkMeiaEl.checked;
+            const fatorMeia = ehMeia ? 0.5 : 1;
 
             Array.from(selectSetorEl.options).forEach((opt) => {
                 if (!opt.value) {
@@ -458,16 +847,81 @@
                 }
                 const base = parseFloat(opt.value);
                 const nomeSetor = opt.textContent.split('—')[0].trim();
-                const valorFormatado = (base * fator).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-                opt.textContent = `${nomeSetor} — ${valorFormatado}`;
+                opt.textContent = `${nomeSetor} — ${formatarBRL(base * fator * fatorMeia)}`;
             });
 
             if (!isNaN(precoBase) && qtd > 0) {
-                const total = precoBase * fator * qtd;
-                document.getElementById('valor-total').textContent =
-                    'Total: ' + total.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+                const subtotal = precoBase * fator * fatorMeia * qtd;
+                subtotalItemEl.textContent = `Subtotal do item: ${formatarBRL(subtotal)}`;
+                btnAddCarrinho.disabled = false;
+            } else {
+                subtotalItemEl.textContent = 'Subtotal do item: R$ 0,00';
+                btnAddCarrinho.disabled = true;
+            }
+        }
 
-                const badgeAjuste = document.getElementById('badge-ajuste-ativo');
+        function renderizarCarrinho() {
+            const ajuste = (window.ArenaPassState && window.ArenaPassState.percentualAjuste) || 0;
+            const fator = 1 + ajuste / 100;
+
+            const totalQtd = carrinhoItens.reduce((acc, item) => acc + item.qtd, 0);
+            contadorCarrinhoEl.textContent = `${totalQtd} ${totalQtd === 1 ? 'ingresso' : 'ingressos'}`;
+
+            if (carrinhoItens.length === 0) {
+                avisoInicial.classList.remove('d-none');
+                boxReserva.classList.add('d-none');
+                listaCarrinhoEl.classList.add('d-none');
+                areaPagamento.classList.add('d-none');
+                document.getElementById('valor-total').textContent = 'Total: R$ 0,00';
+                return;
+            }
+
+            avisoInicial.classList.add('d-none');
+            boxReserva.classList.remove('d-none');
+            listaCarrinhoEl.classList.remove('d-none');
+            areaPagamento.classList.remove('d-none');
+
+            let totalGeral = 0;
+            let temMeia = false;
+
+            listaCarrinhoEl.innerHTML = carrinhoItens.map((item, idx) => {
+                const fatorMeia = item.ehMeia ? 0.5 : 1;
+                if (item.ehMeia) temMeia = true;
+                const unitarioAtual = item.precoBase * fator * fatorMeia;
+                const subtotal = unitarioAtual * item.qtd;
+                totalGeral += subtotal;
+
+                return `
+                    <div class="d-flex justify-content-between align-items-center border rounded p-2 mb-2 bg-light small">
+                        <div>
+                            <div class="fw-bold text-dark">${item.qtd}x ${item.nomeSetor}</div>
+                            <div class="text-muted">${item.tipoIngresso} • ${formatarBRL(unitarioAtual)} un.</div>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="fw-bold text-dark">${formatarBRL(subtotal)}</span>
+                            <button type="button" class="btn btn-outline-danger btn-sm py-0 px-1 btn-remover-item-carrinho" data-idx="${idx}" title="Remover item">
+                                <i class="bi bi-x-lg"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            document.querySelectorAll('.btn-remover-item-carrinho').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const idx = parseInt(btn.dataset.idx, 10);
+                    carrinhoItens.splice(idx, 1);
+                    renderizarCarrinho();
+                });
+            });
+
+            document.getElementById('valor-total').textContent = `Total: ${formatarBRL(totalGeral)}`;
+
+            const badgeMeia = document.getElementById('badge-meia-ativo');
+            if (badgeMeia) badgeMeia.classList.toggle('d-none', !temMeia);
+
+            const badgeAjuste = document.getElementById('badge-ajuste-ativo');
+            if (badgeAjuste) {
                 if (ajuste !== 0) {
                     const sinal = ajuste > 0 ? '+' : '';
                     badgeAjuste.textContent = `Ajuste demanda: ${sinal}${ajuste}%`;
@@ -478,28 +932,37 @@
             }
         }
 
-        function verificarExibicaoReserva() {
-            const setorSelecionado = selectSetorEl.value !== '';
-            const qtd = parseInt(inputQtd.value, 10) || 0;
-
-            if (setorSelecionado && qtd > 0) {
-                avisoInicial.classList.add('d-none');
-                boxReserva.classList.remove('d-none');
-                areaPagamento.classList.remove('d-none');
-                recalcularResumoSeguro();
-            } else {
-                avisoInicial.classList.remove('d-none');
-                boxReserva.classList.add('d-none');
-                areaPagamento.classList.add('d-none');
-                if (!setorSelecionado) {
-                    selectSetorEl.options[0].textContent = 'Selecione o setor';
-                }
-            }
+        function recalcularResumoSeguro() {
+            atualizarPreviewItemAtual();
+            renderizarCarrinho();
         }
 
-        inputQtd.addEventListener('input', verificarExibicaoReserva);
-        inputQtd.addEventListener('change', verificarExibicaoReserva);
-        selectSetorEl.addEventListener('change', verificarExibicaoReserva);
+        inputQtd.addEventListener('input', atualizarPreviewItemAtual);
+        inputQtd.addEventListener('change', atualizarPreviewItemAtual);
+        selectSetorEl.addEventListener('change', atualizarPreviewItemAtual);
+        if (checkMeiaEl) checkMeiaEl.addEventListener('change', atualizarPreviewItemAtual);
+
+        btnAddCarrinho.addEventListener('click', () => {
+            const precoBase = parseFloat(selectSetorEl.value);
+            const qtd = parseInt(inputQtd.value, 10) || 0;
+            if (isNaN(precoBase) || qtd < 1) return;
+
+            const nomeSetor = selectSetorEl.options[selectSetorEl.selectedIndex].text.split('—')[0].trim();
+            const ehMeia = Boolean(checkMeiaEl && checkMeiaEl.checked);
+            const tipoIngresso = ehMeia ? 'Meia-Entrada (50%)' : 'Inteira';
+
+            const existente = carrinhoItens.find(i => i.nomeSetor === nomeSetor && i.ehMeia === ehMeia);
+            if (existente) {
+                existente.qtd += qtd;
+            } else {
+                carrinhoItens.push({ nomeSetor, precoBase, ehMeia, tipoIngresso, qtd });
+            }
+
+            limparCamposSelecao();
+            renderizarCarrinho();
+        });
+
+        document.getElementById('btn-cancelar-selecao').addEventListener('click', resetarSelecaoTorcedor);
 
         btnAlternar.addEventListener('click', () => {
             const mostrandoGestor = !painelGestor.classList.contains('d-none');
@@ -514,6 +977,7 @@
                 btnAlternar.textContent = 'Área do Torcedor';
                 if (window.ArenaPassState && typeof window.sincronizarPainelGestor === 'function') {
                     window.sincronizarPainelGestor(window.ArenaPassState.partidaAtualId);
+                    atualizarBarrasGraficoGestor(window.ArenaPassState.partidaAtualId);
                 }
             }
         });
@@ -554,100 +1018,542 @@
                 }
 
                 resetarSelecaoTorcedor();
-                recalcularResumoSeguro();
                 document.querySelector('#abas-torcedor button[data-aba="aba-torcedor-ingressos"]').click();
             });
         });
 
+        const checkPerfilMeia = document.getElementById('perfil-meia-cadastrada');
+        const boxDocMeia = document.getElementById('box-doc-meia');
+        if (checkPerfilMeia) {
+            checkPerfilMeia.addEventListener('change', () => {
+                boxDocMeia.classList.toggle('d-none', !checkPerfilMeia.checked);
+                if (checkMeiaEl) {
+                    checkMeiaEl.checked = checkPerfilMeia.checked;
+                    atualizarPreviewItemAtual();
+                }
+            });
+        }
+
+        const formPerfil = document.getElementById('form-perfil-torcedor');
+        if (formPerfil) {
+            formPerfil.addEventListener('submit', (e) => {
+                e.preventDefault();
+                usuarioLogado = {
+                    nome: document.getElementById('perfil-nome').value.trim(),
+                    cpf: document.getElementById('perfil-cpf').value.trim(),
+                    email: document.getElementById('perfil-email').value.trim(),
+                    endereco: document.getElementById('perfil-endereco').value.trim()
+                };
+                salvarUsuarioStorage(usuarioLogado);
+                atualizarInterfaceConta();
+                const msg = document.getElementById('msg-perfil-salvo');
+                msg.classList.remove('d-none');
+                setTimeout(() => msg.classList.add('d-none'), 3000);
+            });
+        }
+
+        document.getElementById('btn-sair-conta').addEventListener('click', () => {
+            usuarioLogado = null;
+            salvarUsuarioStorage(null);
+            formPerfil.reset();
+            boxDocMeia.classList.add('d-none');
+            atualizarInterfaceConta();
+        });
+
+        function renderizarMeusIngressos() {
+            const listaIngressos = document.getElementById('lista-meus-ingressos');
+            if (ingressosSessao.length === 0) {
+                listaIngressos.innerHTML = 'Nenhum ingresso reservado ou comprado nesta sessão ainda.';
+                return;
+            }
+
+            listaIngressos.innerHTML = ingressosSessao.map((item, idx) => {
+                const badgeStatus = '<span class="badge bg-success">Confirmado</span>';
+
+                return `
+                    <div class="card-borda p-3 mb-2 item-ingresso-card" style="cursor: pointer;" data-idx="${idx}">
+                        <div class="d-flex justify-content-between align-items-start gap-2">
+                            <div>
+                                <strong class="text-dark">${item.partida}</strong>
+                                <div class="small text-dark mt-1">${item.resumoItens}</div>
+                                <div class="text-muted small">Código: ${item.codigo} • ${item.forma}</div>
+                                <div class="fw-semibold small mt-1">${item.totalTexto}</div>
+                                <div class="text-primary small mt-1">
+                                    <i class="bi bi-qr-code me-1"></i>Clique no ingresso para ver o QR Code
+                                </div>
+                            </div>
+                            <div class="text-end">
+                                ${badgeStatus}
+                                <div>
+                                    <button type="button" class="btn btn-outline-danger btn-sm py-0 px-2 mt-2 btn-cancelar-ingresso" data-idx="${idx}">
+                                        Cancelar ingresso
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="painel-qrcode-ingresso-${idx}" class="mt-3 pt-3 border-top text-center d-none">
+                            <div class="p-3 bg-light rounded border d-inline-block">
+                                <i class="bi bi-qr-code-scan display-1 text-dark d-block"></i>
+                                <span class="badge bg-dark font-monospace mt-2">${item.codigo}</span>
+                            </div>
+                            <p class="small text-muted mt-2 mb-0">
+                                <i class="bi bi-envelope-check text-success me-1"></i>Esse ingresso também foi enviado por e-mail.
+                            </p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            document.querySelectorAll('.item-ingresso-card').forEach(card => {
+                card.addEventListener('click', (e) => {
+                    if (e.target.closest('.btn-cancelar-ingresso')) return;
+                    const idx = card.dataset.idx;
+                    const painelQr = document.getElementById(`painel-qrcode-ingresso-${idx}`);
+                    if (painelQr) {
+                        painelQr.classList.toggle('d-none');
+                    }
+                });
+            });
+
+            document.querySelectorAll('.btn-cancelar-ingresso').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const idx = parseInt(btn.dataset.idx, 10);
+                    const item = ingressosSessao[idx];
+                    if (!item) return;
+
+                    if (window.ArenaPassState && window.ArenaPassState.partidas[item.partidaId]) {
+                        const p = window.ArenaPassState.partidas[item.partidaId];
+                        p.vendidos = Math.max(0, p.vendidos - item.qtdTotal);
+                        p.ocupacao = Math.min(100, Math.round((p.vendidos / p.capacidadeTotal) * 100));
+                        if (typeof window.sincronizarPainelGestor === 'function') {
+                            window.sincronizarPainelGestor(item.partidaId);
+                        }
+                        atualizarBarrasGraficoGestor(item.partidaId);
+                    }
+
+                    ingressosSessao.splice(idx, 1);
+                    salvarIngressosStorage(ingressosSessao);
+                    renderizarMeusIngressos();
+
+                    const alertaReembolso = document.getElementById('alerta-reembolso');
+                    const textoReembolso = document.getElementById('texto-alerta-reembolso');
+                    textoReembolso.innerHTML = `Ingresso <strong>${item.codigo}</strong> cancelado. Em breve você receberá o estorno — <strong>o prazo é de até 1 hora para o reembolso</strong>.`;
+                    alertaReembolso.classList.remove('d-none');
+                });
+            });
+        }
+
         const modalEl = document.getElementById('modalPagamento');
         const modalBootstrap = new bootstrap.Modal(modalEl);
         let dadosCompraAtual = null;
-        let compraConfirmada = false;
+        let compraFinalizada = false;
 
-        document.getElementById('btn-abrir-checkout').addEventListener('click', () => {
-            const qtd = parseInt(inputQtd.value, 10) || 0;
-            if (!selectSetorEl.value || qtd < 1) return;
+        function atualizarCamposFormaPagamento(forma, codigoPreview) {
+            const areaDinamica = document.getElementById('area-detalhes-pagamento');
+            const btnConfirmar = document.getElementById('btn-confirmar-pagamento-final');
+            if (!areaDinamica || !btnConfirmar) return;
 
-            compraConfirmada = false;
-            const partida = document.getElementById('nome-partida-atual').textContent;
-            const setorTexto = selectSetorEl.options[selectSetorEl.selectedIndex].text;
-            const totalTexto = document.getElementById('valor-total').textContent;
+            if (!forma) {
+                areaDinamica.innerHTML = '';
+                btnConfirmar.classList.add('d-none');
+                return;
+            }
+
+            btnConfirmar.classList.remove('d-none');
+            btnConfirmar.innerHTML = '<i class="bi bi-check-circle me-1"></i>Confirmar Pagamento';
+
+            if (forma === 'PIX') {
+                const chavePix = `00020126580014BR.GOV.BCB.PIX0136arenapass-${codigoPreview.toLowerCase()}5204000053039865802BR5913ARENAPASS20276009SAOPAULO62070503***6304E2A1`;
+                areaDinamica.innerHTML = `
+                    <div class="card-borda p-3 bg-light text-center mb-2">
+                        <i class="bi bi-qr-code fs-1 text-primary d-block mb-1"></i>
+                        <div class="small fw-bold mb-1">PIX Copia e Cola gerado</div>
+                        <p class="small text-muted mb-2">Copie o código abaixo para pagar no aplicativo do seu banco:</p>
+                        <div class="input-group input-group-sm">
+                            <input type="text" class="form-control font-monospace" id="input-copia-cola-checkout" value="${chavePix}" readonly>
+                            <button class="btn btn-outline-primary" type="button" id="btn-copiar-checkout">Copiar</button>
+                        </div>
+                        <div id="feedback-copia-checkout" class="small text-success d-none mt-1">Código PIX copiado!</div>
+                    </div>
+                `;
+            } else if (forma === 'Boleto Bancário') {
+                const linhaBoleto = `34191.79001 01043.510047 91020.150008 8 ${Math.floor(10000000000000 + Math.random() * 90000000000000)}`;
+                areaDinamica.innerHTML = `
+                    <div class="card-borda p-3 bg-light text-center mb-2">
+                        <i class="bi bi-upc-scan fs-1 text-dark d-block mb-1"></i>
+                        <div class="small fw-bold mb-1">Boleto Bancário Gerado</div>
+                        <p class="small text-muted mb-2">Copie a linha digitável abaixo para efetuar o pagamento:</p>
+                        <div class="input-group input-group-sm">
+                            <input type="text" class="form-control font-monospace" id="input-copia-cola-checkout" value="${linhaBoleto}" readonly>
+                            <button class="btn btn-outline-primary" type="button" id="btn-copiar-checkout">Copiar</button>
+                        </div>
+                        <div id="feedback-copia-checkout" class="small text-success d-none mt-1">Linha digitável copiada!</div>
+                    </div>
+                `;
+            } else if (forma === 'Cartão') {
+                areaDinamica.innerHTML = `
+                    <div class="card-borda p-3 bg-light mb-2">
+                        <div class="mb-2">
+                            <label class="form-label small fw-semibold mb-1">Função do cartão</label>
+                            <select class="form-select form-select-sm" id="cartao-funcao">
+                                <option value="Crédito">Crédito</option>
+                                <option value="Débito">Débito</option>
+                            </select>
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label small fw-semibold mb-1">Número do cartão</label>
+                            <input type="text" class="form-control form-control-sm" id="cartao-numero" placeholder="0000 0000 0000 0000" maxlength="19" required>
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label small fw-semibold mb-1">Nome impresso no cartão</label>
+                            <input type="text" class="form-control form-control-sm" id="cartao-titular" placeholder="COMO ESTÁ NO CARTÃO" required>
+                        </div>
+                        <div class="row g-2">
+                            <div class="col-6">
+                                <label class="form-label small fw-semibold mb-1">Validade</label>
+                                <input type="text" class="form-control form-control-sm" id="cartao-validade" placeholder="MM/AA" maxlength="5" required>
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label small fw-semibold mb-1">CVV</label>
+                                <input type="text" class="form-control form-control-sm" id="cartao-cvv" placeholder="123" maxlength="4" required>
+                            </div>
+                        </div>
+                        <div id="erro-cartao-msg" class="text-danger small mt-2 d-none">
+                            Preencha os campos destacados em vermelho para continuar.
+                        </div>
+                    </div>
+                `;
+
+                const numCartaoEl = document.getElementById('cartao-numero');
+                const valCartaoEl = document.getElementById('cartao-validade');
+                const cvvCartaoEl = document.getElementById('cartao-cvv');
+
+                if (numCartaoEl) {
+                    numCartaoEl.addEventListener('input', (e) => {
+                        e.target.value = aplicarMascaraCartao(e.target.value);
+                    });
+                }
+                if (valCartaoEl) {
+                    valCartaoEl.addEventListener('input', (e) => {
+                        e.target.value = aplicarMascaraValidade(e.target.value);
+                    });
+                }
+                if (cvvCartaoEl) {
+                    cvvCartaoEl.addEventListener('input', (e) => {
+                        e.target.value = e.target.value.replace(/\D/g, '').slice(0, 4);
+                    });
+                }
+            }
+
+            const btnCopiar = document.getElementById('btn-copiar-checkout');
+            if (btnCopiar) {
+                btnCopiar.addEventListener('click', () => {
+                    const inputEl = document.getElementById('input-copia-cola-checkout');
+                    inputEl.select();
+                    navigator.clipboard?.writeText(inputEl.value);
+                    document.getElementById('feedback-copia-checkout').classList.remove('d-none');
+                });
+            }
+        }
+
+        function abrirTelaPagamentoNoModal() {
+            const conta = obterContaAtivaOuCamposPerfil();
             const tempoTexto = document.getElementById('timer-reserva').textContent;
+            const codigoPreview = 'AP-' + Math.floor(100000 + Math.random() * 900000);
+            dadosCompraAtual.codigo = codigoPreview;
 
-            dadosCompraAtual = { partida, setorTexto, qtd, totalTexto };
-
+            document.getElementById('modal-pagamento-titulo').innerHTML = '<i class="bi bi-credit-card me-2"></i>Finalizar Pagamento';
             document.getElementById('modal-pagamento-corpo').innerHTML = `
-                <p class="mb-2"><strong>Partida:</strong> ${partida}</p>
-                <p class="mb-2"><strong>Setor:</strong> ${setorTexto}</p>
-                <p class="mb-2"><strong>Quantidade:</strong> ${qtd} ingresso(s)</p>
-                <p class="mb-3 fs-5"><strong>${totalTexto}</strong></p>
+                <div class="alert alert-light border py-2 px-3 mb-3 small d-flex justify-content-between align-items-center">
+                    <span><i class="bi bi-person-check-fill text-success me-1"></i>Comprador: <strong>${conta.nome}</strong>${conta.email ? ` (${conta.email})` : ''}</span>
+                    <button type="button" class="btn btn-link btn-sm p-0 text-decoration-none" id="btn-trocar-conta-modal">Trocar conta</button>
+                </div>
+                <p class="mb-1 small"><strong>Partida:</strong> ${dadosCompraAtual.partida}</p>
+                <div class="mb-2 small">
+                    <strong>Itens do carrinho (${dadosCompraAtual.qtdTotal} ingresso(s)):</strong>
+                    <ul class="mb-1 ps-3">${dadosCompraAtual.listaHtml}</ul>
+                </div>
+                <p class="mb-3 fs-5"><strong>${dadosCompraAtual.totalTexto}</strong></p>
                 <div class="mb-3">
                     <label class="form-label small fw-semibold">Forma de pagamento</label>
                     <select class="form-select form-select-sm" id="forma-pagamento-select">
-                        <option value="PIX (Aprovação imediata)">PIX (Aprovação imediata)</option>
-                        <option value="Cartão de Crédito">Cartão de Crédito</option>
+                        <option value="" selected disabled>Selecione a forma de pagamento</option>
+                        <option value="PIX">PIX</option>
+                        <option value="Cartão">Cartão</option>
+                        <option value="Boleto Bancário">Boleto Bancário</option>
                     </select>
                 </div>
+                <div id="area-detalhes-pagamento"></div>
                 <div class="alert alert-info py-2 mb-0 small">
                     Preço garantido dentro da janela de reserva (${tempoTexto} restantes).
                 </div>
             `;
-            document.getElementById('btn-confirmar-pagamento-final').classList.remove('d-none');
+            document.getElementById('btn-confirmar-pagamento-final').classList.add('d-none');
+            document.getElementById('btn-fechar-modal').textContent = 'Cancelar';
+
+            const selectForma = document.getElementById('forma-pagamento-select');
+            selectForma.addEventListener('change', () => {
+                atualizarCamposFormaPagamento(selectForma.value, codigoPreview);
+            });
+
+            document.getElementById('btn-trocar-conta-modal').addEventListener('click', () => {
+                usuarioLogado = null;
+                salvarUsuarioStorage(null);
+                formPerfil.reset();
+                atualizarInterfaceConta();
+                abrirTelaLoginNoModal(true);
+            });
+        }
+
+        function abrirTelaLoginNoModal(irParaPagamentoDepois) {
+            document.getElementById('modal-pagamento-titulo').innerHTML = '<i class="bi bi-person-circle me-2"></i>Deseja entrar na sua conta?';
+            document.getElementById('btn-confirmar-pagamento-final').classList.add('d-none');
+            document.getElementById('btn-fechar-modal').textContent = 'Cancelar';
+
+            const textoBotaoLogin = irParaPagamentoDepois ? 'Entrar e ir para pagamento' : 'Entrar na conta';
+            const textoBotaoCad = irParaPagamentoDepois ? 'Criar conta e ir para pagamento' : 'Criar conta';
+
+            document.getElementById('modal-pagamento-corpo').innerHTML = `
+                <p class="small text-muted mb-3">Entre com sua conta, crie uma nova ou continue com o Google:</p>
+
+                <button type="button" class="btn btn-outline-dark w-100 fw-semibold mb-3 d-flex align-items-center justify-content-center gap-2" id="btn-login-google">
+                    <i class="bi bi-google text-danger"></i> Entrar com Google
+                </button>
+
+                <ul class="nav nav-pills nav-fill mb-3 small" id="pills-auth">
+                    <li class="nav-item">
+                        <button class="nav-link active py-1" type="button" id="tab-entrar">Já tenho conta</button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="nav-link py-1" type="button" id="tab-cadastrar">Criar conta</button>
+                    </li>
+                </ul>
+
+                <form id="form-login-rapido">
+                    <div class="mb-2">
+                        <label class="form-label small fw-semibold mb-1">E-mail ou CPF</label>
+                        <input type="text" class="form-control form-control-sm" id="login-identificador" placeholder="seuemail@exemplo.com" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold mb-1">Senha</label>
+                        <input type="password" class="form-control form-control-sm" id="login-senha" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 fw-semibold">${textoBotaoLogin}</button>
+                </form>
+
+                <form id="form-cadastro-rapido" class="d-none">
+                    <div class="mb-2">
+                        <label class="form-label small fw-semibold mb-1">Nome completo</label>
+                        <input type="text" class="form-control form-control-sm" id="cad-nome" placeholder="Seu nome" required>
+                    </div>
+                    <div class="row g-2 mb-2">
+                        <div class="col-6">
+                            <label class="form-label small fw-semibold mb-1">CPF</label>
+                            <input type="text" class="form-control form-control-sm" id="cad-cpf" placeholder="000.000.000-00" maxlength="14" required>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label small fw-semibold mb-1">E-mail</label>
+                            <input type="email" class="form-control form-control-sm" id="cad-email" placeholder="email@exemplo.com" required>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold mb-1">Crie uma senha</label>
+                        <input type="password" class="form-control form-control-sm" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 fw-semibold">${textoBotaoCad}</button>
+                </form>
+            `;
+
+            const cadCpfEl = document.getElementById('cad-cpf');
+            if (cadCpfEl) {
+                cadCpfEl.addEventListener('input', (e) => {
+                    e.target.value = aplicarMascaraCPF(e.target.value);
+                });
+            }
+
+            const tabEntrar = document.getElementById('tab-entrar');
+            const tabCadastrar = document.getElementById('tab-cadastrar');
+            const formLogin = document.getElementById('form-login-rapido');
+            const formCad = document.getElementById('form-cadastro-rapido');
+
+            tabEntrar.addEventListener('click', () => {
+                tabEntrar.classList.add('active');
+                tabCadastrar.classList.remove('active');
+                formLogin.classList.remove('d-none');
+                formCad.classList.add('d-none');
+            });
+
+            tabCadastrar.addEventListener('click', () => {
+                tabCadastrar.classList.add('active');
+                tabEntrar.classList.remove('active');
+                formCad.classList.remove('d-none');
+                formLogin.classList.add('d-none');
+            });
+
+            function concluirAutenticacao() {
+                salvarUsuarioStorage(usuarioLogado);
+                atualizarInterfaceConta();
+                if (irParaPagamentoDepois && dadosCompraAtual) {
+                    abrirTelaPagamentoNoModal();
+                } else {
+                    modalBootstrap.hide();
+                    mostrarAvisoLogin(`Bem-vindo(a), ${usuarioLogado.nome}! Você já está conectado.`);
+                }
+            }
+
+            document.getElementById('btn-login-google').addEventListener('click', () => {
+                usuarioLogado = {
+                    nome: 'Torcedor Google',
+                    cpf: '123.456.789-00',
+                    email: 'torcedor.paulistao@gmail.com',
+                    endereco: ''
+                };
+                concluirAutenticacao();
+            });
+
+            formLogin.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const id = document.getElementById('login-identificador').value.trim();
+                const nomeDerivado = id.includes('@') ? id.split('@')[0] : 'Torcedor Cadastrado';
+                usuarioLogado = {
+                    nome: nomeDerivado,
+                    cpf: id.includes('@') ? '' : id,
+                    email: id.includes('@') ? id : '',
+                    endereco: ''
+                };
+                concluirAutenticacao();
+            });
+
+            formCad.addEventListener('submit', (e) => {
+                e.preventDefault();
+                usuarioLogado = {
+                    nome: document.getElementById('cad-nome').value.trim(),
+                    cpf: document.getElementById('cad-cpf').value.trim(),
+                    email: document.getElementById('cad-email').value.trim(),
+                    endereco: ''
+                };
+                concluirAutenticacao();
+            });
+        }
+
+        document.getElementById('status-usuario-topo').addEventListener('click', () => {
+            const conta = obterContaAtivaOuCamposPerfil();
+            if (!conta) {
+                dadosCompraAtual = null;
+                abrirTelaLoginNoModal(false);
+                modalBootstrap.show();
+            } else {
+                painelGestor.classList.add('d-none');
+                painelTorcedor.classList.remove('d-none');
+                btnAlternar.textContent = 'Área do Gestor';
+                document.querySelector('#abas-torcedor button[data-aba="aba-torcedor-conta"]').click();
+            }
+        });
+
+        document.getElementById('btn-abrir-checkout').addEventListener('click', () => {
+            if (carrinhoItens.length === 0) return;
+
+            compraFinalizada = false;
+            const partidaId = window.ArenaPassState ? window.ArenaPassState.partidaAtualId : 'palmeiras-corinthians';
+            const partida = document.getElementById('nome-partida-atual').textContent;
+            const totalTexto = document.getElementById('valor-total').textContent;
+            const qtdTotal = carrinhoItens.reduce((acc, i) => acc + i.qtd, 0);
+            const resumoItens = carrinhoItens.map(i => `${i.qtd}x ${i.nomeSetor} (${i.tipoIngresso})`).join(' + ');
+            const listaHtml = carrinhoItens.map(i => `<li>${i.qtd}x ${i.nomeSetor} — ${i.tipoIngresso}</li>`).join('');
+
+            dadosCompraAtual = { partidaId, partida, qtdTotal, resumoItens, listaHtml, totalTexto };
+
+            const conta = obterContaAtivaOuCamposPerfil();
+            if (!conta) {
+                abrirTelaLoginNoModal(true);
+            } else {
+                abrirTelaPagamentoNoModal();
+            }
             modalBootstrap.show();
         });
 
         document.getElementById('btn-confirmar-pagamento-final').addEventListener('click', () => {
             if (!dadosCompraAtual) return;
-            compraConfirmada = true;
             const forma = document.getElementById('forma-pagamento-select').value;
-            const codigo = 'AP-' + Math.floor(100000 + Math.random() * 900000);
+            if (!forma) return;
 
-            document.getElementById('modal-pagamento-corpo').innerHTML = `
+            const codigo = dadosCompraAtual.codigo || ('AP-' + Math.floor(100000 + Math.random() * 900000));
+            let formaDetalhada = forma;
+
+            if (forma === 'Cartão') {
+                const funcao = document.getElementById('cartao-funcao').value;
+                const elNum = document.getElementById('cartao-numero');
+                const elTit = document.getElementById('cartao-titular');
+                const elVal = document.getElementById('cartao-validade');
+                const elCvv = document.getElementById('cartao-cvv');
+
+                const campos = [elNum, elTit, elVal, elCvv];
+                let temVazio = false;
+                campos.forEach(c => {
+                    if (!c.value.trim()) {
+                        c.classList.add('is-invalid');
+                        temVazio = true;
+                    } else {
+                        c.classList.remove('is-invalid');
+                    }
+                });
+
+                if (temVazio) {
+                    document.getElementById('erro-cartao-msg').classList.remove('d-none');
+                    return;
+                }
+
+                const ultimos4 = elNum.value.trim().slice(-4);
+                formaDetalhada = `Cartão de ${funcao} (•••• ${ultimos4})`;
+            }
+
+            const conteudoResultado = `
                 <div class="text-center py-2">
                     <i class="bi bi-check-circle-fill text-success display-4 mb-2"></i>
                     <h5 class="fw-bold text-success">Pagamento Confirmado!</h5>
-                    <p class="small text-muted mb-3">Código do ingresso: <strong>${codigo}</strong></p>
+                    <p class="small text-muted mb-3">Código do pedido: <strong>${codigo}</strong> • Ingresso liberado em <em>Minha conta</em> e enviado por e-mail.</p>
                     <div class="card-borda p-3 text-start small bg-light">
                         <div><strong>Partida:</strong> ${dadosCompraAtual.partida}</div>
-                        <div><strong>Setor:</strong> ${dadosCompraAtual.setorTexto}</div>
-                        <div><strong>Quantidade:</strong> ${dadosCompraAtual.qtd}</div>
-                        <div><strong>Pagamento:</strong> ${forma}</div>
+                        <div><strong>Itens:</strong> ${dadosCompraAtual.resumoItens}</div>
+                        <div><strong>Pagamento:</strong> ${formaDetalhada}</div>
                         <div class="mt-1 fw-bold">${dadosCompraAtual.totalTexto}</div>
                     </div>
                 </div>
             `;
-            document.getElementById('btn-confirmar-pagamento-final').classList.add('d-none');
 
-            const listaIngressos = document.getElementById('lista-meus-ingressos');
-            if (listaIngressos.textContent.includes('Nenhum ingresso')) {
-                listaIngressos.innerHTML = '';
-            }
-            listaIngressos.innerHTML += `
-                <div class="card-borda p-3 mb-2 d-flex justify-content-between align-items-center">
-                    <div>
-                        <strong class="text-dark">${dadosCompraAtual.partida}</strong> — ${dadosCompraAtual.setorTexto} (${dadosCompraAtual.qtd}x)
-                        <div class="text-muted small">Código: ${codigo} • ${forma}</div>
-                    </div>
-                    <span class="badge bg-success">Confirmado</span>
-                </div>
-            `;
+            compraFinalizada = true;
+            document.getElementById('modal-pagamento-corpo').innerHTML = conteudoResultado;
+            document.getElementById('btn-confirmar-pagamento-final').classList.add('d-none');
+            document.getElementById('btn-fechar-modal').textContent = 'Fechar';
+
+            ingressosSessao.push({
+                ...dadosCompraAtual,
+                codigo,
+                forma: formaDetalhada,
+                status: 'Confirmado'
+            });
+            salvarIngressosStorage(ingressosSessao);
+            renderizarMeusIngressos();
 
             if (window.ArenaPassState) {
-                const p = window.ArenaPassState.partidas[window.ArenaPassState.partidaAtualId];
+                const p = window.ArenaPassState.partidas[dadosCompraAtual.partidaId];
                 if (p) {
-                    p.vendidos += dadosCompraAtual.qtd;
+                    p.vendidos += dadosCompraAtual.qtdTotal;
                     p.ocupacao = Math.min(100, Math.round((p.vendidos / p.capacidadeTotal) * 100));
                     if (typeof window.sincronizarPainelGestor === 'function') {
-                        window.sincronizarPainelGestor(window.ArenaPassState.partidaAtualId);
+                        window.sincronizarPainelGestor(dadosCompraAtual.partidaId);
                     }
+                    atualizarBarrasGraficoGestor(dadosCompraAtual.partidaId);
                 }
             }
         });
 
         modalEl.addEventListener('hidden.bs.modal', () => {
-            if (compraConfirmada) {
+            if (compraFinalizada) {
                 resetarSelecaoTorcedor();
-                compraConfirmada = false;
+                compraFinalizada = false;
             }
         });
     </script>

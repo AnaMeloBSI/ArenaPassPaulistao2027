@@ -40,6 +40,18 @@ window.ArenaPassState = {
       tendencia: "+19% hoje",
       ajuste: 0
     },
+    "pontepreta-guarani": {
+      nome: "Ponte Preta × Guarani",
+      local: "Moisés Lucarelli • Sábado, 19:00",
+      demanda: "Demanda moderada",
+      capacidadeTotal: 12630,
+      ocupacao: 56,
+      statusOcupacao: "Moderada",
+      corOcupacao: "warning",
+      vendidos: 7070,
+      tendencia: "+5% hoje",
+      ajuste: 0
+    },
     "novorizontino-mirassol": {
       nome: "Novorizontino × Mirassol",
       local: "Jorge Ismael de Biasi • Sábado, 16:00",
@@ -50,18 +62,6 @@ window.ArenaPassState = {
       corOcupacao: "secondary",
       vendidos: 3420,
       tendencia: "-6% hoje",
-      ajuste: 0
-    },
-    "pontepreta-guarani": {
-      nome: "Ponte Preta × Guarani",
-      local: "Moisés Lucarelli • Sábado, 19:00",
-      demanda: "Baixa procura",
-      capacidadeTotal: 12630,
-      ocupacao: 41,
-      statusOcupacao: "Baixa",
-      corOcupacao: "secondary",
-      vendidos: 5180,
-      tendencia: "-4% hoje",
       ajuste: 0
     },
     "ituano-saobernardo": {
@@ -119,13 +119,17 @@ window.selecionarPartidaArenaPass = function (partidaId) {
 function atualizarTotalTorcedor() {
   const selectSetor = document.getElementById("select-setor");
   const selectQtd = document.getElementById("select-qtd");
+  const checkMeia = document.getElementById("check-meia-entrada");
   const valorTotalEl = document.getElementById("valor-total");
   const badgeAjusteEl = document.getElementById("badge-ajuste-ativo");
+  const badgeMeiaEl = document.getElementById("badge-meia-ativo");
 
   if (!selectSetor || !selectQtd || !valorTotalEl) return;
 
   const ajuste = window.ArenaPassState.percentualAjuste || 0;
   const fator = 1 + ajuste / 100;
+  const ehMeia = checkMeia && checkMeia.checked;
+  const fatorMeia = ehMeia ? 0.5 : 1;
 
   Array.from(selectSetor.options).forEach((opt) => {
     if (!opt.value) {
@@ -134,14 +138,18 @@ function atualizarTotalTorcedor() {
     }
     const base = parseFloat(opt.value);
     const nomeSetor = opt.textContent.split("—")[0].trim();
-    opt.textContent = `${nomeSetor} — ${formatarMoeda(base * fator)}`;
+    opt.textContent = `${nomeSetor} — ${formatarMoeda(base * fator * fatorMeia)}`;
   });
+
+  if (badgeMeiaEl) {
+    badgeMeiaEl.classList.toggle("d-none", !ehMeia);
+  }
 
   const precoBase = parseFloat(selectSetor.value);
   const qtd = parseInt(selectQtd.value, 10) || 0;
 
   if (!isNaN(precoBase) && qtd > 0) {
-    const total = precoBase * fator * qtd;
+    const total = precoBase * fator * fatorMeia * qtd;
     valorTotalEl.textContent = `Total: ${formatarMoeda(total)}`;
   } else {
     valorTotalEl.textContent = "Total: R$ 0,00";
@@ -179,9 +187,11 @@ function iniciarCronometroReserva() {
 document.addEventListener("DOMContentLoaded", () => {
   const selectSetor = document.getElementById("select-setor");
   const selectQtd = document.getElementById("select-qtd");
+  const checkMeia = document.getElementById("check-meia-entrada");
 
   if (selectSetor) selectSetor.addEventListener("change", atualizarTotalTorcedor);
   if (selectQtd) selectQtd.addEventListener("input", atualizarTotalTorcedor);
+  if (checkMeia) checkMeia.addEventListener("change", atualizarTotalTorcedor);
 
   atualizarTotalTorcedor();
   iniciarCronometroReserva();
