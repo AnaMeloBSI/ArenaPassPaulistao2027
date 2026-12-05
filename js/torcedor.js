@@ -281,14 +281,9 @@ window.selecionarPartidaArenaPass = function (partidaId) {
 
   const nomeEl = document.getElementById("nome-partida-atual");
   const localEl = document.getElementById("local-partida-atual");
-  const badgeEl = document.getElementById("torcedor-demand-badge");
 
   if (nomeEl) nomeEl.textContent = partida.nome;
   if (localEl) localEl.textContent = partida.local;
-  if (badgeEl) {
-    const icone = partida.demanda === "Baixa procura" ? "bi-graph-down-arrow" : "bi-fire";
-    badgeEl.innerHTML = `<i class="bi ${icone} me-1"></i> ${partida.demanda}`;
-  }
 
   const cardButton = [...document.querySelectorAll('.btn-selecionar-jogo')].find(b => b.dataset.id === partidaId);
   const crests = cardButton?.parentElement.querySelector('.ap-match-crests');
@@ -311,7 +306,6 @@ function atualizarTotalTorcedor() {
   const selectQtd = document.getElementById("select-qtd");
   const checkMeia = document.getElementById("check-meia-entrada");
   const valorTotalEl = document.getElementById("valor-total");
-  const badgeAjusteEl = document.getElementById("badge-ajuste-ativo");
   const badgeMeiaEl = document.getElementById("badge-meia-ativo");
 
   if (!selectSetor || !selectQtd || !valorTotalEl) return;
@@ -347,15 +341,6 @@ function atualizarTotalTorcedor() {
 
   const promoBox=document.getElementById('ap-fan-promo');
   if(promoBox){const id=ArenaPassState.partidaAtualId, r=apPromo(id,Number(selectSetor.value)||null);promoBox.hidden=!r;promoBox.innerHTML=r?`<strong>Preço promocional — ${r.discount}% de desconto</strong><br>Válido até ${apDate(r.end)}.${selectSetor.value?`<br><s>${formatarMoeda(apRegular(id,Number(selectSetor.value))*fatorMeia)}</s> → <strong>${formatarMoeda(apPrice(id,Number(selectSetor.value))*fatorMeia)}</strong>`:' Selecione um setor participante.'}`:'';}
-  if (badgeAjusteEl) {
-    if (ajuste !== 0) {
-      const sinal = ajuste > 0 ? "+" : "";
-      badgeAjusteEl.textContent = `Ajuste demanda: ${sinal}${ajuste}%`;
-      badgeAjusteEl.classList.remove("d-none");
-    } else {
-      badgeAjusteEl.classList.add("d-none");
-    }
-  }
 }
 
 function iniciarCronometroReserva() {
