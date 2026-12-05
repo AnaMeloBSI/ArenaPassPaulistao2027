@@ -356,7 +356,7 @@ body{padding-bottom:76px}
  <div class="col-md-6"><article class="ap-role"><img src="img/torcedor.webp" alt="Torcedor comemorando na arquibancada"><div><h2><i class="bi bi-people text-primary"></i> Sou torcedor</h2><p>Consulte partidas, encontre os melhores preços e garanta seu ingresso.</p><button class="btn btn-primary w-100" id="ap-fan">Acessar área do torcedor <i class="bi bi-arrow-right"></i></button></div></article></div>
  <div class="col-md-6"><article class="ap-role"><img src="img/gestor.webp" alt="Computador com gráficos de gestão de uma arena"><div><h2><i class="bi bi-bar-chart text-primary"></i> Sou gestor de clube</h2><p>Gerencie a bilheteria do seu clube, acompanhe a ocupação e aprove recomendações de preços.</p><button class="btn btn-outline-primary w-100" id="ap-manager">Acessar área do gestor <i class="bi bi-arrow-right"></i></button></div></article></div></div>
  <div class="ap-benefits"><div><i class="bi bi-graph-up"></i><strong>Preços dinâmicos</strong><small>Valores ajustados à demanda</small></div><div><i class="bi bi-ticket-perforated"></i><strong>Compra simplificada</strong><small>Escolha seu jogo e setor</small></div><div><i class="bi bi-building"></i><strong>Gestão inteligente</strong><small>Indicadores de ocupação</small></div><div><i class="bi bi-person-lock"></i><strong>Acesso por perfil</strong><small>Ambientes separados</small></div></div>
- <footer class="ap-footer">ArenaPass • Protótipo acadêmico IFNMG • Dados fictícios <button class="btn btn-link btn-sm text-white" id="ap-admin">Administração (demo)</button></footer>
+ <footer class="ap-footer">ArenaPass • Protótipo acadêmico IFNMG • Dados fictícios <button type="button" class="btn btn-link btn-sm text-white" data-ap-policy="terms">Termos de uso</button> <button type="button" class="btn btn-link btn-sm text-white" data-ap-policy="privacy">Política de privacidade</button></footer>
 </section>
 <section id="ap-fan-menu" class="caixa-painel p-4 d-none"><button type="button" class="btn btn-outline-secondary btn-sm ap-nav-back" id="ap-back-fan-menu"><i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Voltar</button><h1 class="titulo-secao">Área do torcedor</h1><p class="text-muted">O que deseja fazer?</p><div class="row g-3"><div class="col-md-4"><button class="ap-choice" id="ap-games"><i class="bi bi-calendar-event"></i><strong>Ver partidas</strong><span>Consulte jogos, preços e setores.</span></button></div><div class="col-md-4"><button class="ap-choice" id="ap-buy"><i class="bi bi-ticket-perforated"></i><strong>Comprar ingressos</strong><span>Escolha o jogo e finalize sua compra.</span></button></div><div class="col-md-4"><button class="ap-choice" id="ap-tickets"><i class="bi bi-wallet2"></i><strong>Meus ingressos</strong><span>Acesse suas compras e sua conta.</span></button></div></div></section>
 <section id="ap-portal" class="caixa-painel p-4 d-none"></section>
@@ -1714,9 +1714,9 @@ yes.onclick=()=>done(true);no.onclick=()=>done(false);d.addEventListener('cancel
                 document.getElementById('icone-biometria').className = 'bi bi-person-check-fill text-success fs-2';
                 document.getElementById('titulo-biometria').textContent = 'Biometria simulada!';
 
-                document.getElementById('termo-lgpd').checked = true;
-                document.getElementById('termo-lei-esporte').checked = true;
-                document.getElementById('termo-cdc-conduta').checked = true;
+                document.getElementById('termo-lgpd').checked = false;
+                document.getElementById('termo-lei-esporte').checked = false;
+                document.getElementById('termo-cdc-conduta').checked = false;
                 atualizarAvisoResponsabilidade();
                 document.getElementById('erro-validacao-legal').classList.add('d-none');
             });
@@ -2244,7 +2244,7 @@ yes.onclick=()=>done(true);no.onclick=()=>done(false);d.addEventListener('cancel
             }
         });
     </script>
-<script src="js/portal.js?v=4.6"></script>
+<script src="js/portal.js?v=4.9"></script>
 <button type="button" id="ap-help-launch" aria-controls="ap-help-panel" aria-expanded="false"><i class="bi bi-chat-dots" aria-hidden="true"></i> Ajuda</button>
 <aside id="ap-help-panel" aria-labelledby="ap-help-title" hidden>
   <div class="ap-help-head"><div><strong id="ap-help-title">Central de ajuda</strong><div class="small">ArenaPass • Assistente virtual</div></div><button type="button" id="ap-help-close" aria-label="Fechar ajuda">×</button></div>
