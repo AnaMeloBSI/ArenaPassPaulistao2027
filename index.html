@@ -293,6 +293,28 @@ header.topo-sistema{position:sticky;top:0;z-index:1030}
 /* Keep the fixed help launcher clear of page actions. */
 body{padding-bottom:76px}
 </style>
+
+<style id="ap-button-states-v38">
+/* ArenaPass 3.8: ação disponível não equivale a seleção. */
+.btn-primary,.btn-outline-primary,.botao-pagamento {
+ --bs-btn-color:#1744b4; --bs-btn-bg:#fff; --bs-btn-border-color:#2563eb;
+ --bs-btn-hover-color:#143b9d; --bs-btn-hover-bg:#eff6ff; --bs-btn-hover-border-color:#1744b4;
+ --bs-btn-active-color:#143b9d; --bs-btn-active-bg:#dbeafe; --bs-btn-active-border-color:#1744b4;
+ --bs-btn-disabled-color:#64748b; --bs-btn-disabled-bg:#f1f5f9; --bs-btn-disabled-border-color:#cbd5e1;
+ color:#1744b4; background-color:#fff; border-color:#2563eb;
+}
+@media (hover:hover){.btn-primary:hover,.btn-outline-primary:hover,.botao-pagamento:hover{color:#143b9d;background-color:#eff6ff;border-color:#1744b4}}
+.btn-primary:active,.btn-outline-primary:active,.botao-pagamento:active{color:#143b9d;background-color:#dbeafe;border-color:#1744b4}
+.btn:focus:not(:focus-visible){box-shadow:none!important;outline:none!important}
+.btn:focus-visible,.ap-choice:focus-visible,.ap-header-back:focus-visible{outline:3px solid #f59e0b;outline-offset:3px;box-shadow:none}
+.btn-primary:disabled,.btn-outline-primary:disabled,.botao-pagamento:disabled{color:#64748b;background:#f1f5f9;border-color:#cbd5e1}
+.menu-abas .btn,.menu-abas .btn.active{background:transparent;color:#fff;border:0;border-bottom:3px solid transparent;border-radius:0;box-shadow:none}
+.menu-abas .btn.active{border-bottom-color:#fff;font-weight:700}
+.menu-abas .btn:hover{background:rgba(255,255,255,.10);color:#fff}
+#ap-top-actions .btn-light{background:transparent;color:#fff!important;border-color:#94a3b8}
+#ap-top-actions .btn-light:hover{background:#26364e}
+.ap-plan.border-primary{border-color:#dbe4f0!important}
+</style>
 </head>
 <body>
 
