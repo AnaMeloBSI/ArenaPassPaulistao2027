@@ -905,6 +905,7 @@ body{padding-bottom:76px}
         let cadastroTorcedor = lerJsonStorage(STORAGE_SESSAO_KEY, null);
         let contasSalvas = lerJsonStorage(STORAGE_CONTAS_KEY, []);
         let ingressosConfirmados = lerJsonStorage(STORAGE_INGRESSOS_KEY, []);
+        const contaDemo = {completo:true,nome:'Torcedor de Demonstração',cpf:'123.456.789-00',nascimento:'2004-09-23',telefone:'(38) 99999-2027',email:'torcedor@example.invalid',endereco:'Endereço fictício, São Paulo - SP',palavraChave:'torcedordemo',senha:'123456',tipoDoc:'CNH',arquivoDoc:'DOCUMENTO-DEMO.pdf',bioVerificada:true,menor16:false};
         let cartaoSalvo = lerJsonStorage(STORAGE_CARTAO_KEY, null);
         let usandoCartaoSalvo = false;
         let carrinhoItens = [];
@@ -1129,7 +1130,7 @@ body{padding-bottom:76px}
                             <span class="badge bg-dark font-monospace mt-2">${item.codigo}</span>
                         </div>
                         <p class="small text-muted mt-2 mb-0">
-                            <i class="bi bi-envelope-check text-primary me-1"></i>QR ilustrativo; não é válido para entrada. Nenhum e-mail foi enviado.
+                            <i class="bi bi-envelope-check text-primary me-1"></i>QR ilustrativo; não é válido para entrada. O e-mail de confirmação foi simulado.
                         </p>
                         <p class="small text-muted mt-1 mb-0">
                             <i class="bi bi-person-bounding-box text-success me-1"></i>Vínculo com biometria apenas simulado.
@@ -1413,6 +1414,8 @@ body{padding-bottom:76px}
                 </div>
             `;
 
+            document.getElementById('login-chave-ou-email').value=contaDemo.email;
+            document.getElementById('login-senha-conta').value=contaDemo.senha;
             document.getElementById('form-entrar-conta').addEventListener('submit', (e) => {
                 e.preventDefault();
                 const ident = document.getElementById('login-chave-ou-email').value.trim().toLowerCase();
@@ -1425,6 +1428,7 @@ body{padding-bottom:76px}
                     return;
                 }
 
+                if(ident===contaDemo.email && senha===contaDemo.senha && !contasSalvas.some(acc=>acc.email===contaDemo.email)){contasSalvas.push({...contaDemo});salvarJsonStorage(STORAGE_CONTAS_KEY,contasSalvas);}
                 const encontrada = contasSalvas.find(acc =>
                     (acc.email && acc.email.toLowerCase() === ident) ||
                     (acc.palavraChave && acc.palavraChave.toLowerCase() === ident)
@@ -1677,9 +1681,10 @@ body{padding-bottom:76px}
                 document.getElementById('cad-cpf-legal').value = '123.456.789-00';
                 document.getElementById('cad-nascimento').value = '2004-09-23';
                 document.getElementById('cad-telefone').value = '(38) 99999-2027';
-                document.getElementById('cad-email-legal').value = 'torcedor@example.invalid';
+                let emailDemo='torcedor@example.invalid', i=1;while(contasSalvas.some(acc=>acc.email===emailDemo))emailDemo='torcedor'+(++i)+'@example.invalid';
+                document.getElementById('cad-email-legal').value = emailDemo;
                 document.getElementById('cad-endereco-legal').value = 'Av. Paulista, 1500 - Bela Vista, São Paulo - SP';
-                document.getElementById('cad-palavra-chave').value = 'torcedordemo';
+                document.getElementById('cad-palavra-chave').value = 'torcedordemo'+(i===1?'':i);
                 document.getElementById('cad-senha-legal').value = '123456';
 
                 docVerificado = true;
@@ -1703,6 +1708,7 @@ body{padding-bottom:76px}
                 document.getElementById('erro-validacao-legal').classList.add('d-none');
             });
 
+            if(!forcarEdicao)document.getElementById('btn-preencher-demo').click();
             document.getElementById('btn-avancar-pagamento').onclick = () => {
                 const nome = document.getElementById('cad-nome-completo').value.trim();
                 const cpf = document.getElementById('cad-cpf-legal').value.trim();
@@ -2159,7 +2165,7 @@ body{padding-bottom:76px}
                 <i class="bi bi-check-circle-fill text-success display-4 mb-2" aria-hidden="true"></i>
                 <h5 class="fw-bold text-success">Compra concluída com sucesso!</h5>
                 <p class="small text-muted mb-2">Pagamento por ${forma} confirmado na simulação. Nenhum pagamento adicional é necessário.</p>
-                <div class="alert alert-success small py-2 mb-3" role="status">Seu ingresso ilustrativo já está disponível em <strong>Minha conta → Meus ingressos</strong>. Nenhum e-mail foi enviado.</div>
+                <div class="alert alert-success small py-2 mb-3" role="status">Seu ingresso ilustrativo está disponível abaixo e em <strong>Minha conta → Meus ingressos</strong>. O comprovante por e-mail é simulado.</div>
             `;
 
             document.getElementById('modal-pagamento-corpo').innerHTML = `
@@ -2176,6 +2182,15 @@ body{padding-bottom:76px}
                     </div>
                 </div>
             `;
+            const ticketBox=document.createElement('section');ticketBox.className='card-borda p-3 mt-3 text-center';
+            ticketBox.innerHTML='<div class="small text-uppercase fw-bold text-primary">ArenaPass • Ingresso digital</div><div class="fw-bold fs-5 mt-2" id="ap-ticket-match"></div><p class="small mb-1" id="ap-ticket-info"></p><i class="bi bi-qr-code-scan display-4 text-dark" aria-hidden="true"></i><div class="font-monospace fw-bold" id="ap-ticket-code"></div><p class="small text-muted">QR ilustrativo — não válido para acesso.</p><button type="button" class="btn btn-outline-primary me-2 mb-2" id="ap-ticket-download">Baixar ingresso</button><button type="button" class="btn btn-outline-primary mb-2" id="ap-ticket-email">Ver e-mail simulado</button><div id="ap-ticket-mail" class="text-start bg-light border rounded p-3 mt-2 small" hidden></div>';
+            document.getElementById('modal-pagamento-corpo').append(ticketBox);
+            const ticketText=['ArenaPass — Ingresso demonstrativo',dadosCompraAtual.partida,dadosCompraAtual.setorTexto,'Quantidade: '+dadosCompraAtual.qtd,'Titular: '+cadastroTorcedor.nome,dadosCompraAtual.totalTexto,'Código: '+codigo,'Pagamento simulado. Não válido para entrada.'].join('\n');
+            document.getElementById('ap-ticket-match').textContent=dadosCompraAtual.partida;
+            document.getElementById('ap-ticket-info').textContent=dadosCompraAtual.setorTexto+' • '+dadosCompraAtual.totalTexto;
+            document.getElementById('ap-ticket-code').textContent=codigo;
+            document.getElementById('ap-ticket-download').onclick=()=>{const url=URL.createObjectURL(new Blob([ticketText],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=codigo+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+            document.getElementById('ap-ticket-email').onclick=()=>{const el=document.getElementById('ap-ticket-mail');el.hidden=!el.hidden;el.replaceChildren();const title=document.createElement('strong');title.textContent='E-mail de confirmação — simulação';const to=document.createElement('p');to.textContent='Para: '+cadastroTorcedor.email;const pre=document.createElement('div');pre.style.whiteSpace='pre-wrap';pre.textContent='Olá! Sua compra simulada foi concluída.\n\n'+ticketText;const note=document.createElement('p');note.className='text-muted mt-2 mb-0';note.textContent='Mensagem demonstrativa. Não foi enviada a uma caixa postal real.';el.append(title,to,pre,note);};
             document.getElementById('btn-confirmar-pagamento-final').classList.add('d-none');
             document.getElementById('btn-modal-cancelar').textContent = 'Fechar';
 
@@ -2213,7 +2228,7 @@ body{padding-bottom:76px}
             }
         });
     </script>
-<script src="js/portal.js?v=4.3"></script>
+<script src="js/portal.js?v=4.5"></script>
 <button type="button" id="ap-help-launch" aria-controls="ap-help-panel" aria-expanded="false"><i class="bi bi-chat-dots" aria-hidden="true"></i> Ajuda</button>
 <aside id="ap-help-panel" aria-labelledby="ap-help-title" hidden>
   <div class="ap-help-head"><div><strong id="ap-help-title">Central de ajuda</strong><div class="small">ArenaPass • Assistente virtual</div></div><button type="button" id="ap-help-close" aria-label="Fechar ajuda">×</button></div>
