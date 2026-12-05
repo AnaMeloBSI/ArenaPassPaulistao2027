@@ -869,9 +869,22 @@ body{padding-bottom:76px}
         </div>
     </div>
 
-    <script src="vendor/bootstrap.bundle.min.js?v=3.2"></script>
+    <style>
+#ap-dialog{border:0;border-radius:18px;padding:0;width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 32px);color:#132239;background:#fff;box-shadow:0 20px 75px #0005;text-align:center;overflow:auto;margin:auto;position:fixed;inset:0;}
+#ap-dialog::backdrop{background:rgba(9,18,34,.60)}
+#ap-dialog .ap-dialog-body{padding:30px 26px 22px}#ap-dialog .ap-dialog-icon{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 14px;border-radius:50%;background:#eaf1ff;color:#2454cb;font-size:29px;font-weight:700}#ap-dialog[data-kind=success] .ap-dialog-icon{background:#e6f6ec;color:#187944}#ap-dialog h2{font-size:1.25rem;font-weight:750;margin-bottom:10px}#ap-dialog p{color:#526075;line-height:1.55;margin:0;overflow-wrap:anywhere}#ap-dialog .ap-dialog-actions{display:flex;gap:12px;justify-content:center;padding:0 26px 26px}#ap-dialog button{min-height:44px;flex:1;border-radius:8px;font-weight:600}#ap-dialog button[hidden]{display:none!important}
+</style>
+<dialog id="ap-dialog" aria-labelledby="ap-dialog-title" aria-describedby="ap-dialog-message"><div class="ap-dialog-body"><div class="ap-dialog-icon" aria-hidden="true">?</div><h2 id="ap-dialog-title">Confirmar ação</h2><p id="ap-dialog-message"></p></div><div class="ap-dialog-actions"><button type="button" class="btn btn-outline-secondary" id="ap-dialog-no">Cancelar</button><button type="button" class="btn btn-outline-primary" id="ap-dialog-yes">Confirmar</button></div></dialog>
+<script>
+(()=>{const d=document.getElementById('ap-dialog'),q=[],yes=d.querySelector('#ap-dialog-yes'),no=d.querySelector('#ap-dialog-no');let current=null,trap=null,previous=null;
+function next(){if(current||!q.length)return;current=q.shift();previous=document.activeElement;const bs=document.querySelector('.modal.show');trap=bs&&window.bootstrap?.Modal.getInstance(bs)?._focustrap;trap?.deactivate();d.dataset.kind=current.kind;d.querySelector('.ap-dialog-icon').textContent=current.kind==='success'?'✓':current.kind==='confirm'?'?':'!';d.querySelector('h2').textContent=current.title;d.querySelector('p').textContent=current.message;no.hidden=current.kind!=='confirm';yes.textContent=current.kind==='confirm'?'Confirmar':'Entendi';d.showModal();(no.hidden?yes:no).focus();}
+function done(value){if(!current)return;const c=current;current=null;d.close();if(trap&&document.querySelector('.modal.show'))trap.activate();trap=null;if(previous?.isConnected)previous.focus();c.resolve(value);queueMicrotask(next)}
+yes.onclick=()=>done(true);no.onclick=()=>done(false);d.addEventListener('cancel',e=>{e.preventDefault();done(false)});function ask(message,title,kind){return new Promise(resolve=>{q.push({message:String(message),title,kind,resolve});next()})}window.apConfirm=(message,title='Confirmar ação')=>ask(message,title,'confirm');window.apAlert=(message,title='Atenção',kind='notice')=>ask(message,title,kind);})();
+</script>
+
+<script src="vendor/bootstrap.bundle.min.js?v=3.2"></script>
     <script src="js/torcedor.js?v=4.4"></script>
-    <script src="js/gestor.js?v=4.3"></script>
+    <script src="js/gestor.js?v=4.6"></script>
     <script>
         const STORAGE_SESSAO_KEY = 'arenapass_demo_sessao_v3';
         const STORAGE_CONTAS_KEY = 'arenapass_demo_contas_v3';
@@ -1147,11 +1160,12 @@ body{padding-bottom:76px}
             });
 
             document.querySelectorAll('.btn-cancelar-ingresso').forEach(btn => {
-                btn.addEventListener('click', (e) => {
+                btn.addEventListener('click', async (e) => {
                     e.stopPropagation();
                     const idx = parseInt(btn.dataset.idx, 10);
                     const item = ingressosConfirmados[idx];
                     if (!item) return;
+                    if(!await apConfirm("Deseja cancelar este ingresso? A operação é simulada.","Cancelar ingresso"))return;
 
                     if (window.ArenaPassState && item.partidaId) {
                         const p = window.ArenaPassState.partidas[item.partidaId];
@@ -1171,8 +1185,7 @@ body{padding-bottom:76px}
 
                     const avisoEstorno = document.getElementById('aviso-estorno-conta');
                     if (avisoEstorno) {
-                        avisoEstorno.innerHTML = `<i class="bi bi-cash-coin me-1"></i>Compra <strong>${item.codigo}</strong> (${item.partida}) cancelada antes do jogo! Seu dinheiro será devolvido e você receberá o estorno em <strong>até 1 hora</strong>.`;
-                        avisoEstorno.classList.remove('d-none');
+                        apAlert("Ingresso cancelado. Nenhum estorno real foi efetuado.","Cancelamento concluído","success");
                     }
                 });
             });
@@ -2092,7 +2105,8 @@ body{padding-bottom:76px}
             modalBootstrap.show();
         });
 
-        document.getElementById('btn-limpar-cadastro-conta').addEventListener('click', () => {
+        document.getElementById('btn-limpar-cadastro-conta').addEventListener('click', async () => {
+            if(!await apConfirm('Deseja sair da sua conta?'))return;
             cadastroTorcedor = null;
             salvarJsonStorage(STORAGE_SESSAO_KEY, null);
             atualizarPainelConta();
@@ -2100,12 +2114,14 @@ body{padding-bottom:76px}
             ativarTelaTorcedor('aba-torcedor-partidas');
         });
 
-        document.getElementById('btn-confirmar-pagamento-final').addEventListener('click', () => {
+        document.getElementById('btn-confirmar-pagamento-final').addEventListener('click', async () => {
             if (compraConfirmada || !dadosCompraAtual || !cadastroTorcedor) return;
             if(!window.apReservationEnd||Date.now()>=window.apReservationEnd){window.apExpireCart();return;}
             const forma = document.getElementById('forma-pagamento-select').value;
             if (!forma) return;
 
+            if(!await apConfirm('Deseja confirmar o pagamento simulado por '+forma+' e emitir seu ingresso?','Confirmar compra'))return;
+            if(compraConfirmada || !dadosCompraAtual || !cadastroTorcedor || !window.apReservationEnd || Date.now()>=window.apReservationEnd){window.apExpireCart();return;}
             let formaDetalhada = forma;
             if (forma === 'Cartão') {
                 const funcao = document.getElementById('cartao-funcao').value;
@@ -2228,7 +2244,7 @@ body{padding-bottom:76px}
             }
         });
     </script>
-<script src="js/portal.js?v=4.5"></script>
+<script src="js/portal.js?v=4.6"></script>
 <button type="button" id="ap-help-launch" aria-controls="ap-help-panel" aria-expanded="false"><i class="bi bi-chat-dots" aria-hidden="true"></i> Ajuda</button>
 <aside id="ap-help-panel" aria-labelledby="ap-help-title" hidden>
   <div class="ap-help-head"><div><strong id="ap-help-title">Central de ajuda</strong><div class="small">ArenaPass • Assistente virtual</div></div><button type="button" id="ap-help-close" aria-label="Fechar ajuda">×</button></div>

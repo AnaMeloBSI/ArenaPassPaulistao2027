@@ -156,7 +156,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (!selectAjuste) return;
 
-  selectAjuste.addEventListener("change", () => {
+  selectAjuste.addEventListener("change", async () => {
     if (!window.apManagerAllowed?.() || !window.apCanManage?.(window.ArenaPassState.partidaAtualId)) return;
     const novoValor = parseInt(selectAjuste.value, 10);
     const teto = (window.ArenaPassState && window.ArenaPassState.tetoMaximo) || 30;
@@ -177,7 +177,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const partidaAtual = window.ArenaPassState.partidas[window.ArenaPassState.partidaAtualId];
     const sinal = novoValor > 0 ? "+" : "";
     textoConfirmacao.textContent = `Aplicar ajuste de ${sinal}${novoValor}% para ${partidaAtual.nome}.`;
-    boxConfirmacao.classList.remove("d-none");
+    if(await apConfirm(textoConfirmacao.textContent, "Confirmar reajuste")) aplicarAjusteConfirmado(); else btnVoltar.click();
   });
 
   btnVoltar.addEventListener("click", () => {
@@ -193,8 +193,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const partidaAtual = window.ArenaPassState.partidas[idAtual];
 
     if(ajustePendente<0)return;
-    if(![80,120,160].every(b=>apWithinBounds(idAtual,b,b*(1+ajustePendente/100)))){alert("Preço fora dos limites comerciais do setor.");return;}
-    if(apPromo(idAtual)){alert('Encerre a promoção ativa antes de alterar o preço regular.');return;}
+    if(![80,120,160].every(b=>apWithinBounds(idAtual,b,b*(1+ajustePendente/100)))){apAlert("Preço fora dos limites comerciais do setor.");return;}
+    if(apPromo(idAtual)){apAlert('Encerre a promoção ativa antes de alterar o preço regular.');return;}
     window.ArenaPassState.percentualAjuste = ajustePendente;
     if (partidaAtual) {
       partidaAtual.ajuste = ajustePendente;
@@ -204,7 +204,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const sinal = ajustePendente > 0 ? "+" : "";
     textoSucesso.textContent = `Ajuste de ${sinal}${ajustePendente}% confirmado para ${partidaAtual.nome}! Preços atualizados na Visão do Torcedor.`;
-    alertaSucesso.classList.remove("d-none");
+    apAlert(textoSucesso.textContent,"Preço atualizado","success");
 
     atualizarTabelaRelatorios(partidaAtual);
     window.apRefreshPromo?.();
@@ -218,14 +218,15 @@ document.addEventListener("DOMContentLoaded", () => {
   btnConfirmar.addEventListener("click", aplicarAjusteConfirmado);
 
   if (btnSalvarConfig) {
-    btnSalvarConfig.addEventListener("click", () => {
+    btnSalvarConfig.addEventListener("click", async () => {
       if (!window.apManagerAllowed?.() || !window.apCanManage?.(window.ArenaPassState.partidaAtualId)) return;
       const novoTeto = parseInt(document.getElementById("config-teto-variacao").value, 10) || 30;
       const field=document.getElementById("config-tempo-reserva"); if(!field.reportValidity())return;
       const minutos = Number(field.value);
 
-      if(apPromo(window.ArenaPassState.partidaAtualId)){alert("Encerre a promoção antes de alterar os limites.");return;}
-      if(Math.abs(window.ArenaPassState.partidas[window.ArenaPassState.partidaAtualId].ajuste)>novoTeto){alert("Há preços vigentes acima do novo limite. Ajuste-os na aba Precificação antes de salvar.");return;}
+      if(apPromo(window.ArenaPassState.partidaAtualId)){apAlert("Encerre a promoção antes de alterar os limites.");return;}
+      if(Math.abs(window.ArenaPassState.partidas[window.ArenaPassState.partidaAtualId].ajuste)>novoTeto){apAlert("Há preços vigentes acima do novo limite. Ajuste-os na aba Precificação antes de salvar.");return;}
+      if(!await apConfirm("Deseja salvar os limites de preço e o tempo de reserva?"))return;
       window.ArenaPassState.partidas[window.ArenaPassState.partidaAtualId].tetoMaximo=novoTeto;
       window.ArenaPassState.partidas[window.ArenaPassState.partidaAtualId].reservaMinutos=minutos;
       window.ArenaPassState.tetoMaximo = novoTeto;
@@ -262,8 +263,7 @@ document.addEventListener("DOMContentLoaded", () => {
       renderPrice(partidaAtual);renderPromo();
       const msg = document.getElementById("msg-config-salva");
       if (msg) {
-        msg.classList.remove("d-none");
-        setTimeout(() => msg.classList.add("d-none"), 3000);
+        apAlert("Configurações salvas com sucesso.","Configurações","success");
       }
     });
   }
@@ -272,8 +272,8 @@ document.addEventListener("DOMContentLoaded", () => {
   function promoEnd(){const h=el('ap-promo-hours').value;return h==='custom'?Date.parse(el('ap-promo-end').value+'-03:00'):Date.now()+Number(h)*3600000;}
   function renderPromo(){const id=ArenaPassState.partidaAtualId;if(!window.apManagerAllowed?.()||!window.apCanManage?.(id))return;const r=apPromo(id),p=ArenaPassState.partidas[id],d=Number(el('ap-promo-discount').value),sector=el('ap-promo-sector').value;el('ap-promo-custom').hidden=el('ap-promo-hours').value!=='custom';el('ap-promo-stop').hidden=!r;el('ap-promo-status').textContent=r?`Promoção ativa: ${r.discount}% • ${r.sector==='all'?'Todos os setores':({'80':'Arquibancada','120':'Cadeira inferior','160':'Cadeira superior'})[r.sector]} • Até ${apDate(r.end)}`:'Nenhuma promoção ativa.';el('ap-promo-preview').innerHTML=[['Arquibancada',80],['Cadeira inferior',120],['Cadeira superior',160]].filter(([n,b])=>sector==='all'||Number(sector)===b).map(([n,b])=>`${n}: <s>${money(apRegular(id,b))}</s> → <strong>${money(apRegular(id,b)*(1-d/100))}</strong>`).join('<br>');}
   ['ap-promo-hours','ap-promo-end','ap-promo-sector','ap-promo-discount'].forEach(id=>el(id).addEventListener('input',renderPromo));
-  el('ap-promo-publish').onclick=()=>{const id=ArenaPassState.partidaAtualId;if(!el('ap-promo-discount').reportValidity())return;const end=promoEnd();if(!Number.isFinite(end)||end<=Date.now()){alert('Informe uma data de encerramento futura.');return;}if(!confirm('Publicar promoção até '+apDate(end)+'?'))return;if(!apCreatePromo(id,Number(el('ap-promo-discount').value),el('ap-promo-sector').value,end))alert('Desconto inválido, preço fora dos limites do setor ou sem autorização.');};
-  el('ap-promo-stop').onclick=()=>{if(confirm('Encerrar promoção? Reservas existentes continuam válidas.'))apEndPromo(ArenaPassState.partidaAtualId);};
+  el('ap-promo-publish').onclick=async()=>{const id=ArenaPassState.partidaAtualId;if(!el('ap-promo-discount').reportValidity())return;const end=promoEnd();if(!Number.isFinite(end)||end<=Date.now()){apAlert('Informe uma data de encerramento futura.');return;}if(!await apConfirm('Publicar promoção até '+apDate(end)+'?'))return;if(!apCreatePromo(id,Number(el('ap-promo-discount').value),el('ap-promo-sector').value,end))apAlert('Desconto inválido, preço fora dos limites do setor ou sem autorização.');};
+  el('ap-promo-stop').onclick=async()=>{if(await apConfirm('Encerrar promoção? Reservas existentes continuam válidas.'))apEndPromo(ArenaPassState.partidaAtualId);};
   window.apRenderPromo=renderPromo;
   window.sincronizarPainelGestor(window.ArenaPassState.partidaAtualId);
 });
