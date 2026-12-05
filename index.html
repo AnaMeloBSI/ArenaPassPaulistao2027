@@ -76,7 +76,7 @@ body {
     height: 135px;
     border-radius: 10px;
     overflow: hidden;
-    background-image: url('https://images.unsplash.com/photo-1518091043644-c1d4457512c6?auto=format&fit=crop&w=1000&q=80');
+    background: #f1f5f9;
     background-size: cover;
     background-position: center;
 }
@@ -154,6 +154,21 @@ body {
 
 .ap-match-crests{display:flex;align-items:center;gap:12px;margin:8px 0;color:#64748b;font-weight:600}.ap-club-logo{width:44px;height:44px;object-fit:contain;flex:none}.card-partida-mobile{gap:12px}.card-partida-mobile>div:first-child{min-width:0;flex:1}.card-partida-mobile .btn-selecionar-jogo{flex-shrink:0}@media(max-width:480px){.card-partida-mobile{flex-wrap:wrap}.card-partida-mobile .btn-selecionar-jogo{width:100%}}
 .ap-nav-back{display:flex;width:max-content;max-width:100%;align-items:center;justify-content:center;min-height:36px;margin:0 auto 1rem 0!important;float:none!important;white-space:nowrap}
+
+/* ArenaPass 3.7: navegação de compra e identificação da partida */
+#indicador-etapa-torcedor{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0;padding:0;list-style:none;font-size:.78rem;font-weight:600;color:#fff}
+#indicador-etapa-torcedor li{padding:5px 9px;border:1px solid #a9bdf7;border-radius:6px;color:#fff;background:transparent}
+#indicador-etapa-torcedor li[aria-current="step"]{background:#fff;color:#173baf;border-color:#fff}
+#indicador-etapa-torcedor li.ap-step-done{background:#173baf;border-color:#a9bdf7}
+#indicador-etapa-torcedor li.ap-step-done::before{content:'✓ ';}
+#indicador-etapa-torcedor[hidden]{display:none!important}
+.banner-jogo{height:auto!important;min-height:145px;background:#f1f5f9!important;background-image:none!important;border:1px solid #dbe3ef;padding:20px 14px;overflow:visible}
+.banner-jogo .banner-texto{color:#15243c;width:100%;}
+.ap-checkout-crests{display:flex;align-items:center;justify-content:center;gap:22px;margin-bottom:10px;color:#64748b;font-weight:700}
+.ap-checkout-crests .ap-club-logo{width:64px;height:64px;object-fit:contain}
+#local-partida-atual{color:#475569!important}
+#grid-partidas-torcedor .btn-selecionar-jogo{white-space:normal}
+@media(max-width:575px){#indicador-etapa-torcedor{width:100%;gap:4px;font-size:.69rem;margin-top:7px}#indicador-etapa-torcedor li{padding:4px 5px;flex:1;text-align:center}.ap-checkout-crests .ap-club-logo{width:48px;height:48px}.banner-jogo{padding:14px 8px}.banner-jogo .nome-times{font-size:1.2rem}}
 </style>
     <style>
         body {
@@ -324,9 +339,7 @@ body{padding-bottom:76px}
                     <i class="bi bi-person-circle fs-5"></i>
                     <span>Visão do Torcedor</span>
                 </div>
-                <span class="badge bg-light text-dark fw-semibold" id="indicador-etapa-torcedor">
-                    1. Escolha a partida
-                </span>
+                <ol id="indicador-etapa-torcedor" aria-label="Etapas da compra"><li aria-current="step">1. Escolha a partida</li><li>2. Monte seu carrinho</li><li>3. Finalize a compra</li></ol>
             </div>
 
             <div class="p-3 p-md-4 bg-white conteudo-aba-torcedor" id="aba-torcedor-partidas"><button type="button" class="btn btn-outline-secondary btn-sm ap-nav-back" id="ap-back-games"><i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Voltar</button>
@@ -367,7 +380,7 @@ body{padding-bottom:76px}
                                 <div class="ap-match-crests" aria-label="São Paulo contra Santos"><img class="ap-club-logo" src="https://assets.candangol.com.br/teams/sao-paulo/saopaulo.webp" alt="Escudo de São Paulo" width="44" height="44" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"><span aria-hidden="true">×</span><img class="ap-club-logo" src="https://assets.candangol.com.br/teams/santos/santos.webp" alt="Escudo de Santos" width="44" height="44" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></div><h6 class="fw-bold mb-1">São Paulo × Santos</h6>
                                 <small class="text-muted">MorumBIS • Quarta-feira, 21:30</small>
                             </div>
-                            <button type="button" class="btn btn-sm btn-outline-primary btn-selecionar-jogo"
+                            <button type="button" class="btn btn-sm btn-primary btn-selecionar-jogo"
                                 data-id="saopaulo-santos"
                                 data-jogo="São Paulo × Santos"
                                 data-local="MorumBIS • Quarta-feira, 21:30"
@@ -385,7 +398,7 @@ body{padding-bottom:76px}
                                 <div class="ap-match-crests" aria-label="Corinthians contra São Paulo"><img class="ap-club-logo" src="https://assets.candangol.com.br/teams/corinthians/corinthians.webp" alt="Escudo de Corinthians" width="44" height="44" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"><span aria-hidden="true">×</span><img class="ap-club-logo" src="https://assets.candangol.com.br/teams/sao-paulo/saopaulo.webp" alt="Escudo de São Paulo" width="44" height="44" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></div><h6 class="fw-bold mb-1">Corinthians × São Paulo</h6>
                                 <small class="text-muted">Neo Química Arena • Domingo, 18:30</small>
                             </div>
-                            <button type="button" class="btn btn-sm btn-outline-primary btn-selecionar-jogo"
+                            <button type="button" class="btn btn-sm btn-primary btn-selecionar-jogo"
                                 data-id="corinthians-saopaulo"
                                 data-jogo="Corinthians × São Paulo"
                                 data-local="Neo Química Arena • Domingo, 18:30"
@@ -403,7 +416,7 @@ body{padding-bottom:76px}
                                 <div class="ap-match-crests" aria-label="Ponte Preta contra Guarani"><img class="ap-club-logo" src="https://assets.candangol.com.br/teams/ponte-preta/ponte-preta.webp" alt="Escudo de Ponte Preta" width="44" height="44" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"><span aria-hidden="true">×</span><img class="ap-club-logo" src="https://assets.candangol.com.br/teams/guarani/guarani.webp" alt="Escudo de Guarani" width="44" height="44" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></div><h6 class="fw-bold mb-1">Ponte Preta × Guarani</h6>
                                 <small class="text-muted">Moisés Lucarelli • Sábado, 19:00</small>
                             </div>
-                            <button type="button" class="btn btn-sm btn-outline-primary btn-selecionar-jogo"
+                            <button type="button" class="btn btn-sm btn-primary btn-selecionar-jogo"
                                 data-id="pontepreta-guarani"
                                 data-jogo="Ponte Preta × Guarani"
                                 data-local="Moisés Lucarelli • Sábado, 19:00"
@@ -421,7 +434,7 @@ body{padding-bottom:76px}
                                 <div class="ap-match-crests" aria-label="Novorizontino contra Mirassol"><img class="ap-club-logo" src="https://assets.candangol.com.br/teams/gremio-novorizontino/gremio-novorizontino.webp" alt="Escudo de Novorizontino" width="44" height="44" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"><span aria-hidden="true">×</span><img class="ap-club-logo" src="https://assets.candangol.com.br/teams/mirassol/mirassol.webp" alt="Escudo de Mirassol" width="44" height="44" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></div><h6 class="fw-bold mb-1">Novorizontino × Mirassol</h6>
                                 <small class="text-muted">Jorge Ismael de Biasi • Sábado, 16:00</small>
                             </div>
-                            <button type="button" class="btn btn-sm btn-outline-primary btn-selecionar-jogo"
+                            <button type="button" class="btn btn-sm btn-primary btn-selecionar-jogo"
                                 data-id="novorizontino-mirassol"
                                 data-jogo="Novorizontino × Mirassol"
                                 data-local="Jorge Ismael de Biasi • Sábado, 16:00"
@@ -439,7 +452,7 @@ body{padding-bottom:76px}
                                 <div class="ap-match-crests" aria-label="Ituano contra São Bernardo"><img class="ap-club-logo" src="https://assets.candangol.com.br/teams/ituano/ituano.webp" alt="Escudo de Ituano" width="44" height="44" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"><span aria-hidden="true">×</span><img class="ap-club-logo" src="https://assets.candangol.com.br/teams/sao-bernardo/sao-bernardo.webp" alt="Escudo de São Bernardo" width="44" height="44" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></div><h6 class="fw-bold mb-1">Ituano × São Bernardo</h6>
                                 <small class="text-muted">Novelli Júnior • Quinta-feira, 19:30</small>
                             </div>
-                            <button type="button" class="btn btn-sm btn-outline-primary btn-selecionar-jogo"
+                            <button type="button" class="btn btn-sm btn-primary btn-selecionar-jogo"
                                 data-id="ituano-saobernardo"
                                 data-jogo="Ituano × São Bernardo"
                                 data-local="Novelli Júnior • Quinta-feira, 19:30"
@@ -464,9 +477,8 @@ body{padding-bottom:76px}
                 <div class="row g-3 g-lg-4">
                     <div class="col-12 col-lg-7">
                         <div class="banner-jogo mb-3 d-flex align-items-center justify-content-center text-center">
-                            <div class="banner-sombra"></div>
                             <div class="banner-texto">
-                                <span class="barras-vermelhas fs-4">//</span>
+                                <div class="ap-checkout-crests" id="ap-checkout-crests"></div>
                                 <span class="nome-times" id="nome-partida-atual">Palmeiras × Corinthians</span>
                                 <div class="small text-white-50 mt-1" id="local-partida-atual">Nubank Parque • Domingo, 16:00</div>
                             </div>
@@ -844,7 +856,7 @@ body{padding-bottom:76px}
     </div>
 
     <script src="vendor/bootstrap.bundle.min.js?v=3.2"></script>
-    <script src="js/torcedor.js?v=3.2"></script>
+    <script src="js/torcedor.js?v=3.7"></script>
     <script src="js/gestor.js?v=3.2"></script>
     <script>
         const STORAGE_SESSAO_KEY = 'arenapass_demo_sessao_v3';
@@ -1269,6 +1281,15 @@ body{padding-bottom:76px}
         }
         configurarAbas('abas-gestor', 'conteudo-aba-gestor');
 
+        function atualizarEtapaCompra(etapa) {
+            const indicador = document.getElementById('indicador-etapa-torcedor');
+            indicador.hidden = etapa === 0;
+            [...indicador.children].forEach((item,i) => {
+                if (i+1 === etapa) item.setAttribute('aria-current','step');
+                else item.removeAttribute('aria-current');
+                item.classList.toggle('ap-step-done', i+1 < etapa);
+            });
+        }
         function ativarTelaTorcedor(telaId) {
             if (window.apShow) window.apShow('fan');
             painelGestor.classList.add('d-none');
@@ -1278,12 +1299,7 @@ body{padding-bottom:76px}
                 c.classList.toggle('d-none', c.id !== telaId);
             });
 
-            const indicador = document.getElementById('indicador-etapa-torcedor');
-            if (indicador) {
-                if (telaId === 'aba-torcedor-partidas') indicador.textContent = '1. Escolha a partida';
-                else if (telaId === 'aba-torcedor-ingressos') indicador.textContent = '2. Monte seu carrinho';
-                else indicador.textContent = 'Minha conta';
-            }
+            atualizarEtapaCompra(telaId === 'aba-torcedor-partidas' ? 1 : telaId === 'aba-torcedor-ingressos' ? 2 : 0);
         }
 
         document.getElementById('btn-atalho-partidas').addEventListener('click', () => {
@@ -1304,10 +1320,6 @@ body{padding-bottom:76px}
 
         document.querySelectorAll('.btn-selecionar-jogo').forEach(btn => {
             btn.addEventListener('click', () => {
-                document.querySelectorAll('.btn-selecionar-jogo').forEach(b => {
-                    b.classList.replace('btn-primary', 'btn-outline-primary');
-                });
-                btn.classList.replace('btn-outline-primary', 'btn-primary');
 
                 if (typeof window.selecionarPartidaArenaPass === 'function') {
                     window.selecionarPartidaArenaPass(btn.dataset.id);
@@ -1925,6 +1937,7 @@ body{padding-bottom:76px}
         }
 
         function abrirTelaPagamentoFinal() {
+            atualizarEtapaCompra(3);
             const tempoTexto = document.getElementById('timer-reserva').textContent;
             const codigoPreview = 'AP-' + Math.floor(100000 + Math.random() * 900000);
             dadosCompraAtual.codigo = codigoPreview;
@@ -2001,6 +2014,7 @@ body{padding-bottom:76px}
                 .map(it => `${it.setorNome}: ${it.tipoMeia} — Doc: ${it.docMeia}`);
             const meiaInfo = meiasLista.length > 0 ? `Meia-Entrada (${meiasLista.join(' | ')})` : '';
 
+            atualizarEtapaCompra(3);
             dadosCompraAtual = {
                 partida,
                 partidaId,
@@ -2166,6 +2180,8 @@ body{padding-bottom:76px}
         });
 
         modalEl.addEventListener('hidden.bs.modal', () => {
+            const ativa = document.querySelector('.conteudo-aba-torcedor:not(.d-none)');
+            atualizarEtapaCompra(ativa?.id === 'aba-torcedor-ingressos' ? 2 : ativa?.id === 'aba-torcedor-partidas' ? 1 : 0);
             document.getElementById('btn-modal-cancelar').textContent = 'Cancelar';
             if (compraConfirmada) {
                 resetarSelecaoTorcedor();

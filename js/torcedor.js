@@ -101,13 +101,14 @@ window.selecionarPartidaArenaPass = function (partidaId) {
     badgeEl.innerHTML = `<i class="bi ${icone} me-1"></i> ${partida.demanda}`;
   }
 
-  document.querySelectorAll(".btn-selecionar-jogo").forEach((b) => {
-    if (b.dataset.id === partidaId) {
-      b.classList.replace("btn-outline-primary", "btn-primary");
-    } else {
-      b.classList.replace("btn-primary", "btn-outline-primary");
-    }
-  });
+  const cardButton = [...document.querySelectorAll('.btn-selecionar-jogo')].find(b => b.dataset.id === partidaId);
+  const crests = cardButton?.parentElement.querySelector('.ap-match-crests');
+  const target = document.getElementById('ap-checkout-crests');
+  if (target && crests) {
+    target.replaceChildren(...[...crests.children].map(node => node.cloneNode(true)));
+    target.setAttribute('aria-label', crests.getAttribute('aria-label') || partida.nome);
+    target.querySelectorAll('img').forEach(img => { img.loading = 'eager'; });
+  }
 
   if (typeof window.sincronizarPainelGestor === "function") {
     window.sincronizarPainelGestor(partidaId);
