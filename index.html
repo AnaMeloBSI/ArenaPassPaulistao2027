@@ -516,7 +516,7 @@ body{padding-bottom:76px}
                             <div class="row align-items-center g-2 g-sm-3 mb-3">
                                 <div class="col-12 col-sm-7 d-flex align-items-center gap-2">
                                     <i class="bi bi-easel2 fs-5 text-primary d-none d-sm-inline"></i>
-                                    <select class="form-select fw-bold" id="select-setor" autocomplete="off">
+                                    <div id="ap-fan-promo" class="alert alert-success small mb-2" hidden></div><select class="form-select fw-bold" id="select-setor" autocomplete="off">
                                         <option value="" selected disabled>Selecione o setor</option>
                                         <option value="120">Cadeira inferior — R$ 120,00</option>
                                         <option value="80">Arquibancada — R$ 80,00</option>
@@ -587,7 +587,7 @@ body{padding-bottom:76px}
                                     <p class="small mb-0">Seu carrinho está vazio. Escolha um setor, informe a quantidade e clique em <strong>Adicionar ao carrinho</strong>.</p>
                                 </div>
 
-                                <div id="lista-itens-carrinho" class="mb-3 d-none"></div>
+                                <div id="ap-reserva-aviso" class="alert alert-warning small" role="status" hidden></div><div id="lista-itens-carrinho" class="mb-3 d-none"></div>
 
                                 <div class="box-preco-reservado d-flex justify-content-between align-items-center p-3 mb-3 d-none" id="box-reserva-ativa">
                                     <div class="d-flex align-items-center gap-3">
@@ -595,11 +595,11 @@ body{padding-bottom:76px}
                                             <i class="bi bi-lock-fill fs-4 text-primary"></i>
                                         </div>
                                         <div>
-                                            <div class="fw-bold text-dark">Preço reservado</div>
-                                            <div class="text-muted small" id="texto-validade-reserva">Válido por 5 minutos</div>
+                                            <div class="fw-bold text-dark">Tempo restante da reserva</div>
+                                            <div class="text-muted small" id="texto-validade-reserva">Ingresso e preço reservados durante este prazo</div>
                                         </div>
                                     </div>
-                                    <div class="relogio-preco" id="timer-reserva">04:59</div>
+                                    <div class="relogio-preco" id="timer-reserva">00:00</div>
                                 </div>
                             </div>
 
@@ -744,7 +744,7 @@ body{padding-bottom:76px}
                     </div>
                 </div>
 
-                <section class="ap-g-card mb-3"><h3>Comparação de preços por setor</h3><div id="ap-g-price"></div><p class="small text-muted mb-0">O reajuste é aplicado a todos os setores desta partida, somente após confirmação. Não altera compras já concluídas.</p></section><div id="box-confirmacao-gestor" class="alert alert-warning border-warning d-none" role="alert">
+                <section class="ap-g-card mb-3"><h3>Promoções com prazo de validade</h3><p class="small text-muted">Desconto sobre o preço vigente. Após o término, o preço regular volta automaticamente.</p><div id="ap-promo-status" class="mb-3" role="status"></div><div class="row g-2"><div class="col-md-4"><label for="ap-promo-sector" class="form-label">Setor</label><select id="ap-promo-sector" class="form-select"><option value="all">Todos os setores</option><option value="80">Arquibancada</option><option value="120">Cadeira inferior</option><option value="160">Cadeira superior</option></select></div><div class="col-md-4"><label for="ap-promo-discount" class="form-label">Desconto (%)</label><input id="ap-promo-discount" type="number" min="1" max="30" step="1" value="10" class="form-control"></div><div class="col-md-4"><label for="ap-promo-hours" class="form-label">Duração</label><select id="ap-promo-hours" class="form-select"><option value="6">6 horas</option><option value="12">12 horas</option><option value="24" selected>24 horas</option><option value="48">48 horas</option><option value="72">72 horas</option><option value="custom">Data e hora</option></select></div></div><div id="ap-promo-custom" hidden class="mt-2"><label for="ap-promo-end" class="form-label">Encerramento (horário de Brasília)</label><input type="datetime-local" id="ap-promo-end" class="form-control"></div><div id="ap-promo-preview" class="small mt-3"></div><button id="ap-promo-publish" class="btn btn-outline-primary mt-2" type="button">Confirmar promoção</button> <button id="ap-promo-stop" class="btn btn-outline-danger mt-2" type="button" hidden>Encerrar promoção</button></section><section class="ap-g-card mb-3"><h3>Comparação de preços por setor</h3><div id="ap-g-price"></div><p class="small text-muted mb-0">O reajuste é aplicado a todos os setores desta partida, somente após confirmação. Não altera compras já concluídas.</p></section><div id="box-confirmacao-gestor" class="alert alert-warning border-warning d-none" role="alert">
                     <div class="d-flex align-items-start gap-2">
                         <i class="bi bi-exclamation-triangle-fill fs-5 text-warning"></i>
                         <div class="flex-grow-1">
@@ -858,8 +858,8 @@ body{padding-bottom:76px}
     </div>
 
     <script src="vendor/bootstrap.bundle.min.js?v=3.2"></script>
-    <script src="js/torcedor.js?v=4.0"></script>
-    <script src="js/gestor.js?v=4.0"></script>
+    <script src="js/torcedor.js?v=4.1"></script>
+    <script src="js/gestor.js?v=4.1"></script>
     <script>
         const STORAGE_SESSAO_KEY = 'arenapass_demo_sessao_v3';
         const STORAGE_CONTAS_KEY = 'arenapass_demo_contas_v3';
@@ -949,7 +949,7 @@ body{padding-bottom:76px}
             const ajuste = (window.ArenaPassState && window.ArenaPassState.percentualAjuste) || 0;
             const fator = 1 + ajuste / 100;
             const ehMeia = Boolean(checkMeiaEl && checkMeiaEl.checked);
-            const unit = base * fator * (ehMeia ? 0.5 : 1);
+            const unit = apPrice(ArenaPassState.partidaAtualId,base) * (ehMeia ? 0.5 : 1);
             const nomeSetor = selectSetorEl.options[selectSetorEl.selectedIndex].text.split('—')[0].trim();
             previaEl.innerHTML = `Pronto: <strong>${qtd}x ${nomeSetor}</strong> (${ehMeia ? 'Meia' : 'Inteira'}) = <strong>${formatarBRL(unit * qtd)}</strong>`;
         }
@@ -971,6 +971,7 @@ body{padding-bottom:76px}
             }
 
             if (carrinhoItens.length === 0) {
+                window.apReservationEnd=0;
                 avisoInicial.classList.remove('d-none');
                 listaEl.classList.add('d-none');
                 listaEl.innerHTML = '';
@@ -989,7 +990,7 @@ body{padding-bottom:76px}
             let temMeia = false;
 
             listaEl.innerHTML = carrinhoItens.map((item, idx) => {
-                const valorInteira = item.precoBase * fator;
+                const valorInteira = item.precoReservado;
                 const valorUnitario = valorInteira * (item.ehMeia ? 0.5 : 1);
                 const subtotal = valorUnitario * item.qtd;
                 totalGeral += subtotal;
@@ -1002,7 +1003,7 @@ body{padding-bottom:76px}
                             <div class="text-muted">
                                 ${item.ehMeia ? `<span class="text-success fw-semibold">Meia-entrada</span> (${item.tipoMeia} • Doc: ${item.docMeia})` : 'Inteira'}
                             </div>
-                            <div class="text-muted">${formatarBRL(valorUnitario)} cada • Subtotal: <strong>${formatarBRL(subtotal)}</strong></div>
+                            <div class="text-muted">${formatarBRL(valorUnitario)} cada ${item.desconto?`<span class="text-success">• Desconto reservado ${item.desconto}%</span>`:''} • Subtotal: <strong>${formatarBRL(subtotal)}</strong></div>
                         </div>
                         <button type="button" class="btn btn-outline-danger btn-sm py-0 px-2 btn-remover-item-carrinho" data-idx="${idx}" title="Remover do carrinho">
                             <i class="bi bi-trash"></i>
@@ -1182,7 +1183,9 @@ body{padding-bottom:76px}
             atualizarPreviaSelecao();
         }
 
+        window.apExpireCart=()=>{window.apReservationEnd=0;if(compraConfirmada)return;carrinhoItens=[];dadosCompraAtual=null;renderizarCarrinho();const msg=document.getElementById('ap-reserva-aviso');msg.textContent='Sua reserva expirou. Selecione novamente os ingressos para consultar o preço vigente.';msg.hidden=false;modalBootstrap.hide();};
         function resetarSelecaoTorcedor() {
+            window.apReservationEnd=0;
             carrinhoItens = [];
             limparCamposSelecao();
             renderizarCarrinho();
@@ -1245,7 +1248,10 @@ body{padding-bottom:76px}
 
             const setorNome = selectSetorEl.options[selectSetorEl.selectedIndex].text.split('—')[0].trim();
 
-            const existente = carrinhoItens.find(it =>
+            if(window.apReservationEnd && Date.now()>=window.apReservationEnd) window.apExpireCart();
+            const id=ArenaPassState.partidaAtualId, precoReservado=apPrice(id,precoBase), desconto=apPromo(id,precoBase)?.discount||0;
+            if(!carrinhoItens.length){window.apReservationEnd=Date.now()+(ArenaPassState.partidas[id].reservaMinutos||10)*60000;document.getElementById('ap-reserva-aviso').hidden=true;}
+            const existente = carrinhoItens.find(it => it.precoReservado===precoReservado && it.desconto===desconto &&
                 it.setorNome === setorNome &&
                 it.ehMeia === ehMeia &&
                 it.tipoMeia === tipoMeia &&
@@ -1257,7 +1263,7 @@ body{padding-bottom:76px}
             } else {
                 carrinhoItens.push({
                     setorNome,
-                    precoBase,
+                    precoBase, precoReservado, desconto,
                     qtd,
                     ehMeia,
                     tipoMeia,
@@ -1982,7 +1988,7 @@ body{padding-bottom:76px}
                 <div id="area-detalhes-pagamento"></div><p class="small text-muted">Selecione a forma de pagamento e clique em simular pagamento. Não abra o aplicativo do banco nem envie dinheiro.</p>
 
                 <div class="alert alert-info py-2 mb-0 small">
-                    Preço garantido dentro da janela de reserva (${tempoTexto} restantes).
+                    Tempo restante da reserva: <strong id="ap-checkout-timer">${tempoTexto}</strong>. O preço do carrinho permanece garantido até esse prazo.
                 </div>
             `;
 
@@ -2003,6 +2009,8 @@ body{padding-bottom:76px}
 
         document.getElementById('btn-abrir-checkout').addEventListener('click', () => {
             if (carrinhoItens.length === 0) return;
+            if(Date.now()>=window.apReservationEnd){window.apExpireCart();return;}
+            renderizarCarrinho();
 
             compraConfirmada = false;
             modoApenasCadastro = false;
@@ -2076,6 +2084,7 @@ body{padding-bottom:76px}
 
         document.getElementById('btn-confirmar-pagamento-final').addEventListener('click', () => {
             if (compraConfirmada || !dadosCompraAtual || !cadastroTorcedor) return;
+            if(!window.apReservationEnd||Date.now()>=window.apReservationEnd){window.apExpireCart();return;}
             const forma = document.getElementById('forma-pagamento-select').value;
             if (!forma) return;
 
@@ -2130,6 +2139,7 @@ body{padding-bottom:76px}
             }
 
             compraConfirmada = true;
+            window.apReservationEnd=0;
             const codigo = dadosCompraAtual.codigo || ('AP-' + Math.floor(100000 + Math.random() * 900000));
 
             document.getElementById('modal-titulo').textContent = 'Compra concluída';
@@ -2191,7 +2201,7 @@ body{padding-bottom:76px}
             }
         });
     </script>
-<script src="js/portal.js?v=4.0"></script>
+<script src="js/portal.js?v=4.1"></script>
 <button type="button" id="ap-help-launch" aria-controls="ap-help-panel" aria-expanded="false"><i class="bi bi-chat-dots" aria-hidden="true"></i> Ajuda</button>
 <aside id="ap-help-panel" aria-labelledby="ap-help-title" hidden>
   <div class="ap-help-head"><div><strong id="ap-help-title">Central de ajuda</strong><div class="small">ArenaPass • Assistente virtual</div></div><button type="button" id="ap-help-close" aria-label="Fechar ajuda">×</button></div>

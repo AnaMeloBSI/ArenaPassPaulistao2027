@@ -79,6 +79,17 @@ window.ArenaPassState = {
   }
 };
 
+// Promoções temporárias locais — valores demonstrativos.
+const apPromoKey='ap_promocoes_41';
+let apPromos={};try{apPromos=JSON.parse(localStorage.getItem(apPromoKey)||'{}')||{}}catch{}
+function apSavePromos(){try{localStorage.setItem(apPromoKey,JSON.stringify(apPromos))}catch{}}
+window.apPromo=(id,base)=>{const r=apPromos[id];return r&&r.end>Date.now()&&(base==null||r.sector==='all'||Number(r.sector)===Number(base))?r:null};
+window.apRegular=(id,base)=>base*(1+(ArenaPassState.partidas[id]?.ajuste||0)/100);
+window.apPrice=(id,base)=>{const r=apPromo(id,base);return Math.round(apRegular(id,base)*(1-(r?.discount||0)/100)*100)/100};
+window.apDate=t=>new Date(t).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',dateStyle:'short',timeStyle:'short'})+' (Brasília)';
+window.apCreatePromo=(id,discount,sector,end)=>{const p=ArenaPassState.partidas[id];if(!p||!window.apManagerAllowed?.()||!window.apCanManage?.(id)||!Number.isFinite(discount)||discount<=0||discount>Math.min(30,p.tetoMaximo||30)||!['all','80','120','160'].includes(String(sector))||!Number.isFinite(end)||end<=Date.now())return false;const regular=p.ajuste||0;if((1+regular/100)*(1-discount/100)<1-(p.tetoMaximo||30)/100-1e-9)return false;apPromos[id]={discount,sector:String(sector),start:Date.now(),end};apSavePromos();window.apRefreshPromo?.();return true};
+window.apEndPromo=id=>{if(!window.apManagerAllowed?.()||!window.apCanManage?.(id))return;delete apPromos[id];apSavePromos();window.apRefreshPromo?.()};
+window.apReservationEnd=0;
 function formatarMoeda(valor) {
   return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 }
@@ -87,9 +98,9 @@ window.selecionarPartidaArenaPass = function (partidaId) {
   const partida = window.ArenaPassState.partidas[partidaId];
   if (!partida || (window.apManagerAllowed?.() && !window.apCanManage?.(partidaId))) return;
 
-  if (window.ArenaPassState.partidaAtualId !== partidaId) window.ArenaPassState.tempoRestante = (partida.reservaMinutos || 5)*60-1;
+  
   window.ArenaPassState.tetoMaximo = partida.tetoMaximo || 30;
-  const validade=document.getElementById('texto-validade-reserva');if(validade)validade.textContent=`Válido por ${partida.reservaMinutos||5} minutos`;
+  const validade=document.getElementById('texto-validade-reserva');if(validade)validade.textContent=`Válido por ${partida.reservaMinutos||10} minutos`;
   window.ArenaPassState.partidaAtualId = partidaId;
   window.ArenaPassState.percentualAjuste = partida.ajuste || 0;
 
@@ -142,7 +153,7 @@ function atualizarTotalTorcedor() {
     }
     const base = parseFloat(opt.value);
     const nomeSetor = opt.textContent.split("—")[0].trim();
-    opt.textContent = `${nomeSetor} — ${formatarMoeda(base * fator * fatorMeia)}`;
+    opt.textContent = `${nomeSetor} — ${formatarMoeda(apPrice(ArenaPassState.partidaAtualId,base) * fatorMeia)}`;
   });
 
   if (badgeMeiaEl) {
@@ -153,12 +164,14 @@ function atualizarTotalTorcedor() {
   const qtd = parseInt(selectQtd.value, 10) || 0;
 
   if (!isNaN(precoBase) && qtd > 0) {
-    const total = precoBase * fator * fatorMeia * qtd;
+    const total = apPrice(ArenaPassState.partidaAtualId,precoBase) * fatorMeia * qtd;
     valorTotalEl.textContent = `Total: ${formatarMoeda(total)}`;
   } else {
     valorTotalEl.textContent = "Total: R$ 0,00";
   }
 
+  const promoBox=document.getElementById('ap-fan-promo');
+  if(promoBox){const id=ArenaPassState.partidaAtualId, r=apPromo(id,Number(selectSetor.value)||null);promoBox.hidden=!r;promoBox.innerHTML=r?`<strong>Preço promocional — ${r.discount}% de desconto</strong><br>Válido até ${apDate(r.end)}.${selectSetor.value?`<br><s>${formatarMoeda(apRegular(id,Number(selectSetor.value))*fatorMeia)}</s> → <strong>${formatarMoeda(apPrice(id,Number(selectSetor.value))*fatorMeia)}</strong>`:' Selecione um setor participante.'}`:'';}
   if (badgeAjusteEl) {
     if (ajuste !== 0) {
       const sinal = ajuste > 0 ? "+" : "";
@@ -174,18 +187,14 @@ function iniciarCronometroReserva() {
   const timerEl = document.getElementById("timer-reserva");
   if (!timerEl) return;
 
-  setInterval(() => {
-    if (window.ArenaPassState.tempoRestante <= 0) {
-      timerEl.textContent = "00:00";
-      timerEl.classList.replace("bg-primary", "bg-danger");
-      return;
-    }
-
-    const min = String(Math.floor(window.ArenaPassState.tempoRestante / 60)).padStart(2, "0");
-    const seg = String(window.ArenaPassState.tempoRestante % 60).padStart(2, "0");
-    timerEl.textContent = `${min}:${seg}`;
-    window.ArenaPassState.tempoRestante -= 1;
-  }, 1000);
+  setInterval(()=>{
+    const left=Math.max(0,Math.ceil((window.apReservationEnd-Date.now())/1000));
+    window.ArenaPassState.tempoRestante=left;
+    const text=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');
+    timerEl.textContent=text;const checkout=document.getElementById('ap-checkout-timer');if(checkout)checkout.textContent=text;
+    if(window.apReservationEnd&&left===0)window.apExpireCart?.();
+    let expired=false;for(const [id,r] of Object.entries(apPromos)){if(r.end<=Date.now()&&!r.expired){r.expired=true;expired=true;}}if(expired){apSavePromos();window.apRefreshPromo?.();}
+  },250);
 }
 
 document.addEventListener("DOMContentLoaded", () => {
