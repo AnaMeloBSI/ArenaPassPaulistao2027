@@ -79,6 +79,178 @@ window.ArenaPassState = {
   }
 };
 
+// Jogos adicionais fictícios para avaliação: dois mandos por clube.
+Object.assign(window.ArenaPassState.partidas, {
+  "palmeiras-mirassol": {
+    "nome": "Palmeiras × Mirassol",
+    "local": "Nubank Parque • Sábado, 16:00",
+    "demanda": "Baixa procura",
+    "capacidadeTotal": 25600,
+    "ocupacao": 32,
+    "statusOcupacao": "Baixa",
+    "corOcupacao": "secondary",
+    "vendidos": 8192,
+    "tendencia": "-5% hoje",
+    "ajuste": 0
+  },
+  "corinthians-ituano": {
+    "nome": "Corinthians × Ituano",
+    "local": "Neo Química Arena • Quarta-feira, 19:30",
+    "demanda": "Baixa procura",
+    "capacidadeTotal": 26300,
+    "ocupacao": 40,
+    "statusOcupacao": "Baixa",
+    "corOcupacao": "secondary",
+    "vendidos": 10520,
+    "tendencia": "-5% hoje",
+    "ajuste": 0
+  },
+  "saopaulo-novorizontino": {
+    "nome": "São Paulo × Novorizontino",
+    "local": "MorumBIS • Sábado, 16:00",
+    "demanda": "Baixa procura",
+    "capacidadeTotal": 24480,
+    "ocupacao": 35,
+    "statusOcupacao": "Baixa",
+    "corOcupacao": "secondary",
+    "vendidos": 8568,
+    "tendencia": "-5% hoje",
+    "ajuste": 0
+  },
+  "santos-palmeiras": {
+    "nome": "Santos × Palmeiras",
+    "local": "Vila Belmiro • Quarta-feira, 19:30",
+    "demanda": "Alta demanda",
+    "capacidadeTotal": 14000,
+    "ocupacao": 85,
+    "statusOcupacao": "Alta",
+    "corOcupacao": "danger",
+    "vendidos": 11900,
+    "tendencia": "+12% hoje",
+    "ajuste": 0
+  },
+  "santos-guarani": {
+    "nome": "Santos × Guarani",
+    "local": "Vila Belmiro • Sábado, 16:00",
+    "demanda": "Baixa procura",
+    "capacidadeTotal": 14000,
+    "ocupacao": 38,
+    "statusOcupacao": "Baixa",
+    "corOcupacao": "secondary",
+    "vendidos": 5320,
+    "tendencia": "-5% hoje",
+    "ajuste": 0
+  },
+  "pontepreta-saobernardo": {
+    "nome": "Ponte Preta × São Bernardo",
+    "local": "Moisés Lucarelli • Quarta-feira, 19:30",
+    "demanda": "Baixa procura",
+    "capacidadeTotal": 12630,
+    "ocupacao": 29,
+    "statusOcupacao": "Baixa",
+    "corOcupacao": "secondary",
+    "vendidos": 3663,
+    "tendencia": "-5% hoje",
+    "ajuste": 0
+  },
+  "guarani-pontepreta": {
+    "nome": "Guarani × Ponte Preta",
+    "local": "Brinco de Ouro • Sábado, 16:00",
+    "demanda": "Alta demanda",
+    "capacidadeTotal": 15000,
+    "ocupacao": 82,
+    "statusOcupacao": "Alta",
+    "corOcupacao": "danger",
+    "vendidos": 12300,
+    "tendencia": "+12% hoje",
+    "ajuste": 0
+  },
+  "guarani-ituano": {
+    "nome": "Guarani × Ituano",
+    "local": "Brinco de Ouro • Quarta-feira, 19:30",
+    "demanda": "Baixa procura",
+    "capacidadeTotal": 15000,
+    "ocupacao": 34,
+    "statusOcupacao": "Baixa",
+    "corOcupacao": "secondary",
+    "vendidos": 5100,
+    "tendencia": "-5% hoje",
+    "ajuste": 0
+  },
+  "novorizontino-corinthians": {
+    "nome": "Novorizontino × Corinthians",
+    "local": "Jorge Ismael de Biasi • Sábado, 16:00",
+    "demanda": "Alta demanda",
+    "capacidadeTotal": 10060,
+    "ocupacao": 87,
+    "statusOcupacao": "Alta",
+    "corOcupacao": "danger",
+    "vendidos": 8752,
+    "tendencia": "+12% hoje",
+    "ajuste": 0
+  },
+  "mirassol-novorizontino": {
+    "nome": "Mirassol × Novorizontino",
+    "local": "José Maria de Campos Maia • Quarta-feira, 19:30",
+    "demanda": "Alta demanda",
+    "capacidadeTotal": 10000,
+    "ocupacao": 78,
+    "statusOcupacao": "Alta",
+    "corOcupacao": "danger",
+    "vendidos": 7800,
+    "tendencia": "+12% hoje",
+    "ajuste": 0
+  },
+  "mirassol-saopaulo": {
+    "nome": "Mirassol × São Paulo",
+    "local": "José Maria de Campos Maia • Sábado, 16:00",
+    "demanda": "Baixa procura",
+    "capacidadeTotal": 10000,
+    "ocupacao": 43,
+    "statusOcupacao": "Baixa",
+    "corOcupacao": "secondary",
+    "vendidos": 4300,
+    "tendencia": "-5% hoje",
+    "ajuste": 0
+  },
+  "ituano-santos": {
+    "nome": "Ituano × Santos",
+    "local": "Novelli Júnior • Quarta-feira, 19:30",
+    "demanda": "Alta demanda",
+    "capacidadeTotal": 10320,
+    "ocupacao": 81,
+    "statusOcupacao": "Alta",
+    "corOcupacao": "danger",
+    "vendidos": 8359,
+    "tendencia": "+12% hoje",
+    "ajuste": 0
+  },
+  "saobernardo-ituano": {
+    "nome": "São Bernardo × Ituano",
+    "local": "Primeiro de Maio • Sábado, 16:00",
+    "demanda": "Alta demanda",
+    "capacidadeTotal": 10000,
+    "ocupacao": 76,
+    "statusOcupacao": "Alta",
+    "corOcupacao": "danger",
+    "vendidos": 7600,
+    "tendencia": "+12% hoje",
+    "ajuste": 0
+  },
+  "saobernardo-palmeiras": {
+    "nome": "São Bernardo × Palmeiras",
+    "local": "Primeiro de Maio • Quarta-feira, 19:30",
+    "demanda": "Baixa procura",
+    "capacidadeTotal": 10000,
+    "ocupacao": 42,
+    "statusOcupacao": "Baixa",
+    "corOcupacao": "secondary",
+    "vendidos": 4200,
+    "tendencia": "-5% hoje",
+    "ajuste": 0
+  }
+});
+
 // Promoções temporárias locais — valores demonstrativos.
 const apPromoKey='ap_promocoes_41';
 let apPromos={};try{apPromos=JSON.parse(localStorage.getItem(apPromoKey)||'{}')||{}}catch{}
