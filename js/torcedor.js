@@ -85,8 +85,11 @@ function formatarMoeda(valor) {
 
 window.selecionarPartidaArenaPass = function (partidaId) {
   const partida = window.ArenaPassState.partidas[partidaId];
-  if (!partida) return;
+  if (!partida || (window.apManagerAllowed?.() && !window.apCanManage?.(partidaId))) return;
 
+  if (window.ArenaPassState.partidaAtualId !== partidaId) window.ArenaPassState.tempoRestante = (partida.reservaMinutos || 5)*60-1;
+  window.ArenaPassState.tetoMaximo = partida.tetoMaximo || 30;
+  const validade=document.getElementById('texto-validade-reserva');if(validade)validade.textContent=`Válido por ${partida.reservaMinutos||5} minutos`;
   window.ArenaPassState.partidaAtualId = partidaId;
   window.ArenaPassState.percentualAjuste = partida.ajuste || 0;
 

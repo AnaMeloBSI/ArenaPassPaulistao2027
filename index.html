@@ -317,6 +317,8 @@ body{padding-bottom:76px}
 </style>
 <style>
 #coluna-gestor .ap-g-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px} #coluna-gestor .ap-g-grid-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px} .ap-g-card{border:1px solid #dce5ef;border-radius:12px;padding:18px;background:#fff;color:#14233c} .ap-g-card h3{font-size:1.05rem;font-weight:700;margin-bottom:12px}.ap-g-value{display:block;font-size:clamp(1.2rem,2.2vw,1.8rem);font-weight:750;color:#1649ad;overflow-wrap:anywhere}.ap-g-label{font-size:.86rem;color:#53637b}.ap-g-track{height:12px;background:#e5edf7;border-radius:8px;overflow:hidden}.ap-g-track span{display:block;height:100%;background:#2563eb}.ap-g-chart{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;align-items:end}.ap-g-bar{height:135px;display:flex;align-items:end;justify-content:center;background:#f2f6fc;border-radius:5px;overflow:hidden}.ap-g-bar span{display:block;width:100%;background:#3675d5;border-radius:5px 5px 0 0}.ap-g-chart small{display:block;text-align:center;font-size:.75rem;overflow-wrap:anywhere}#abas-gestor{flex-wrap:wrap}#coluna-gestor .table th{white-space:normal} @media(max-width:800px){#coluna-gestor .ap-g-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#coluna-gestor .ap-g-grid-two{grid-template-columns:1fr}} @media(max-width:380px){#coluna-gestor .ap-g-grid{grid-template-columns:1fr}.ap-g-chart{gap:3px}.ap-g-chart small{font-size:.64rem}}
+
+#ap-manager-profile{position:relative;flex-shrink:0;color:#fff}.ap-profile-button{display:flex;align-items:center;gap:8px;background:transparent;color:#fff;border:1px solid #8391a5;border-radius:8px;padding:6px 10px;text-align:left}.ap-profile-button img{object-fit:contain;background:white;border-radius:6px;padding:2px}.ap-profile-button small,.ap-profile-menu small{display:block;font-size:.75rem}.ap-profile-menu{position:absolute;right:0;top:calc(100% + 8px);width:min(290px,85vw);background:white;color:#172b48;padding:16px;border-radius:10px;box-shadow:0 6px 24px #0003;z-index:1100}.ap-profile-button:focus-visible{outline:3px solid #f59e0b}@media(max-width:576px){.ap-profile-button small{display:none}.ap-profile-button img{width:28px;height:28px}.ap-profile-button{font-size:.8rem;padding:5px}header.topo-sistema{padding-left:8px!important;padding-right:8px!important}}
 </style></head>
 <body>
 
@@ -344,6 +346,7 @@ body{padding-bottom:76px}
 
 
         </div>
+    <div id="ap-manager-profile" hidden></div>
     </header>
 
     <main class="container-xl py-4">
@@ -696,9 +699,9 @@ body{padding-bottom:76px}
             </div>
 
             <div hidden><button type="button" class="btn btn-outline-secondary btn-sm ap-nav-back" id="ap-back-manager"><i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Voltar</button></div>
-<div class="ap-g-context px-3 px-md-4 pt-3 bg-white"><div class="d-flex flex-wrap justify-content-between gap-2 mb-2"><span id="ap-g-institution" class="fw-semibold"></span><small class="text-muted">Dados e operações simulados</small></div>                <div class="card-borda p-3 mb-3 bg-light">
+<div class="ap-g-context px-3 px-md-4 pt-3 bg-white"><div class="d-flex flex-wrap justify-content-between gap-2 mb-2"><span id="ap-g-institution" class="fw-semibold"></span><small class="text-muted">Dados e operações simulados</small></div>                <div id="ap-g-empty" class="alert alert-info" hidden>Nenhuma partida sob responsabilidade deste clube no calendário de demonstração. Jogos como visitante não podem ser administrados.</div><div id="ap-g-match-box" class="card-borda p-3 mb-3 bg-light">
                     <label for="select-partida-gestor" class="form-label small fw-bold text-dark mb-1">
-                        <i class="bi bi-trophy me-1 text-primary"></i>Partida monitorada na arena
+                        <i class="bi bi-trophy me-1 text-primary"></i>Minhas partidas — somente jogos autorizados
                     </label>
                     <select id="select-partida-gestor" class="form-select fw-semibold">
                         <option value="palmeiras-corinthians" selected>Palmeiras × Corinthians — Nubank Parque</option>
@@ -794,7 +797,7 @@ body{padding-bottom:76px}
 <div class="p-3 p-md-4 bg-white conteudo-aba-gestor d-none" id="aba-gestor-ia"></div>
 <div class="p-3 p-md-4 bg-white conteudo-aba-gestor d-none" id="aba-gestor-assinatura"></div>
             <div class="p-3 p-md-4 bg-white conteudo-aba-gestor d-none" id="aba-gestor-config">
-                <h2 class="titulo-secao mb-3">Configurações operacionais</h2>
+                <h2 class="titulo-secao mb-3">Configurações operacionais da partida</h2>
                 <div class="card-borda p-3">
                     <div class="row g-3">
                         <div class="col-md-6">
@@ -855,8 +858,8 @@ body{padding-bottom:76px}
     </div>
 
     <script src="vendor/bootstrap.bundle.min.js?v=3.2"></script>
-    <script src="js/torcedor.js?v=3.7"></script>
-    <script src="js/gestor.js?v=3.9"></script>
+    <script src="js/torcedor.js?v=4.0"></script>
+    <script src="js/gestor.js?v=4.0"></script>
     <script>
         const STORAGE_SESSAO_KEY = 'arenapass_demo_sessao_v3';
         const STORAGE_CONTAS_KEY = 'arenapass_demo_contas_v3';
@@ -2188,7 +2191,7 @@ body{padding-bottom:76px}
             }
         });
     </script>
-<script src="js/portal.js?v=3.9"></script>
+<script src="js/portal.js?v=4.0"></script>
 <button type="button" id="ap-help-launch" aria-controls="ap-help-panel" aria-expanded="false"><i class="bi bi-chat-dots" aria-hidden="true"></i> Ajuda</button>
 <aside id="ap-help-panel" aria-labelledby="ap-help-title" hidden>
   <div class="ap-help-head"><div><strong id="ap-help-title">Central de ajuda</strong><div class="small">ArenaPass • Assistente virtual</div></div><button type="button" id="ap-help-close" aria-label="Fechar ajuda">×</button></div>

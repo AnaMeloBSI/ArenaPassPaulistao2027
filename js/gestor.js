@@ -105,14 +105,20 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   function renderPrice(p){if(!p)return;const next=Number(selectAjuste.value);put('ap-g-price',`<div class="table-responsive"><table class="table align-middle"><thead><tr><th>Setor</th><th>Base</th><th>Vigente</th><th>Simulado</th></tr></thead><tbody>${[['Arquibancada',80],['Cadeira inferior',120],['Cadeira superior',160]].map(([n,b])=>`<tr><td>${n}</td><td>${money(b)}</td><td>${money(b*(1+p.ajuste/100))}</td><td class="fw-semibold">${money(b*(1+next/100))}</td></tr>`).join('')}</tbody></table></div>`)}
   document.querySelectorAll('[data-g-jump]').forEach(b=>b.addEventListener('click',()=>document.querySelector('#abas-gestor [data-aba="'+b.dataset.gJump+'"]').click()));
-  document.getElementById('ap-g-export').addEventListener('click',()=>{if(!window.apManagerAllowed?.())return;const rows=[['Setor','Capacidade','Vendidos','Ocupação','Preço vigente','Receita estimada'],...Array.from(document.querySelectorAll('#corpo-tabela-relatorios tr,#rodape-tabela-relatorios tr')).map(r=>Array.from(r.cells).map(c=>c.textContent.trim()))];const csv=rows.map(r=>r.map(c=>'"'+c.replaceAll('"','""')+'"').join(';')).join('\r\n');const u=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='arenapass-relatorio-simulado.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);});
+  document.getElementById('ap-g-export').addEventListener('click',()=>{if(!window.apManagerAllowed?.()||!window.apCanManage?.(window.ArenaPassState.partidaAtualId))return;const rows=[['Setor','Capacidade','Vendidos','Ocupação','Preço vigente','Receita estimada'],...Array.from(document.querySelectorAll('#corpo-tabela-relatorios tr,#rodape-tabela-relatorios tr')).map(r=>Array.from(r.cells).map(c=>c.textContent.trim()))];const csv=rows.map(r=>r.map(c=>'"'+c.replaceAll('"','""')+'"').join(';')).join('\r\n');const u=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='arenapass-relatorio-simulado.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);});
   window.sincronizarPainelGestor = function (partidaId) {
     const partida = window.ArenaPassState && window.ArenaPassState.partidas[partidaId];
-    if (!partida) return;
+    if (!partida || !window.apManagerAllowed?.() || !window.apCanManage?.(partidaId)) return;
 
     if (selectPartidaGestor) selectPartidaGestor.value = partidaId;
     if (selectAjuste) selectAjuste.value = String(partida.ajuste || 0);
 
+    const teto=partida.tetoMaximo||30;
+    document.getElementById('config-teto-variacao').value=String(teto);
+    document.getElementById('config-tempo-reserva').value=String(partida.reservaMinutos||5);
+    document.getElementById('badge-teto-gestor').textContent=`Limite de ajuste: ±${teto}%`;
+    document.getElementById('texto-prevencao-erros').textContent=`Prevenção de erros ativa: ajustes limitados a ±${teto}%.`;
+    Array.from(selectAjuste.options).forEach(o=>o.disabled=Math.abs(Number(o.value))>teto);
     const kpiOcupacao = document.getElementById("kpi-ocupacao");
     const kpiBadgeStatus = document.getElementById("kpi-badge-status");
     const kpiVendidos = document.getElementById("kpi-vendidos");
@@ -151,7 +157,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (!selectAjuste) return;
 
   selectAjuste.addEventListener("change", () => {
-    if (!window.apManagerAllowed?.()) return;
+    if (!window.apManagerAllowed?.() || !window.apCanManage?.(window.ArenaPassState.partidaAtualId)) return;
     const novoValor = parseInt(selectAjuste.value, 10);
     const teto = (window.ArenaPassState && window.ArenaPassState.tetoMaximo) || 30;
 
@@ -203,17 +209,19 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  window.apApplyPrice = (id, ajuste) => { if (!window.apManagerAllowed?.() || id !== window.ArenaPassState.partidaAtualId || Math.abs(ajuste)>window.ArenaPassState.tetoMaximo) return; ajustePendente=ajuste; selectAjuste.value=String(ajuste); aplicarAjusteConfirmado(); };
+  window.apApplyPrice = (id, ajuste) => { if (!window.apManagerAllowed?.() || !window.apCanManage?.(id) || !Number.isFinite(ajuste) || id !== window.ArenaPassState.partidaAtualId || Math.abs(ajuste)>window.ArenaPassState.tetoMaximo) return; ajustePendente=ajuste; selectAjuste.value=String(ajuste); aplicarAjusteConfirmado(); };
   btnConfirmar.addEventListener("click", aplicarAjusteConfirmado);
 
   if (btnSalvarConfig) {
     btnSalvarConfig.addEventListener("click", () => {
-      if (!window.apManagerAllowed?.()) return;
+      if (!window.apManagerAllowed?.() || !window.apCanManage?.(window.ArenaPassState.partidaAtualId)) return;
       const novoTeto = parseInt(document.getElementById("config-teto-variacao").value, 10) || 30;
       const field=document.getElementById("config-tempo-reserva"); if(!field.reportValidity())return;
       const minutos = Number(field.value);
 
-      if(Object.entries(window.ArenaPassState.partidas).some(([id,p])=>window.apCanManage?.(id)&&Math.abs(p.ajuste)>novoTeto)){alert("Há preços vigentes acima do novo limite. Ajuste-os na aba Precificação antes de salvar.");return;}
+      if(Math.abs(window.ArenaPassState.partidas[window.ArenaPassState.partidaAtualId].ajuste)>novoTeto){alert("Há preços vigentes acima do novo limite. Ajuste-os na aba Precificação antes de salvar.");return;}
+      window.ArenaPassState.partidas[window.ArenaPassState.partidaAtualId].tetoMaximo=novoTeto;
+      window.ArenaPassState.partidas[window.ArenaPassState.partidaAtualId].reservaMinutos=minutos;
       window.ArenaPassState.tetoMaximo = novoTeto;
       window.ArenaPassState.tempoRestante = minutos * 60 - 1;
 
