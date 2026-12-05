@@ -270,6 +270,14 @@ header.topo-sistema{position:sticky;top:0;z-index:1030}
 #ap-home-link{white-space:nowrap}
 @media(max-width:576px){.ap-header-back .ap-back-label{display:none}header.topo-sistema{gap:4px}#ap-top-actions{margin-left:auto}}
 </style>
+<style id="ap-help-style">
+#ap-help-launch{position:fixed;right:20px;bottom:20px;z-index:1040;display:flex;align-items:center;gap:8px;border:1px solid #fff;border-radius:30px;padding:12px 18px;min-height:48px;background:#174bd1;color:#fff;font-weight:600;box-shadow:0 4px 18px #091a3050}
+#ap-help-panel{position:fixed;right:20px;bottom:82px;width:min(370px,calc(100vw - 32px));max-height:calc(100dvh - 110px);z-index:1041;background:#fff;color:#17263d;border:1px solid #d4dfef;border-radius:14px;box-shadow:0 10px 35px #091a3060;display:flex;flex-direction:column;overflow:hidden}
+#ap-help-panel[hidden],#ap-help-launch[hidden]{display:none!important}
+.ap-help-head{background:#101e35;color:white;padding:14px;display:flex;justify-content:space-between;align-items:center;gap:8px}.ap-help-head button{color:white;background:transparent;border:1px solid #91a3bd;border-radius:6px;min-width:44px;min-height:44px}.ap-help-body{padding:14px;overflow:auto}.ap-help-message{background:#eef4ff;border-radius:10px;padding:12px;margin-bottom:12px;white-space:pre-line}.ap-help-topics{display:grid;gap:7px}.ap-help-topics button{text-align:left;min-height:44px}.ap-help-ask{font-size:.85rem;font-weight:600;color:#174bd1;margin-bottom:5px}.ap-help-note{font-size:.78rem;color:#52637c;margin:10px 0 0}#ap-help-launch:focus-visible,#ap-help-panel button:focus-visible{outline:3px solid #e8a400;outline-offset:2px}@media(max-width:576px){#ap-help-launch{right:12px;bottom:12px}#ap-help-panel{right:12px;bottom:72px;max-height:calc(100dvh - 92px)}}
+/* Keep the fixed help launcher clear of page actions. */
+body{padding-bottom:76px}
+</style>
 </head>
 <body>
 
@@ -828,7 +836,7 @@ header.topo-sistema{position:sticky;top:0;z-index:1030}
                         Avançar para Pagamento <i class="bi bi-arrow-right ms-1"></i>
                     </button>
                     <button type="button" class="btn btn-success btn-sm fw-semibold d-none" id="btn-confirmar-pagamento-final">
-                        <i class="bi bi-check-circle me-1"></i>Confirmar compra
+                        <i class="bi bi-check-circle me-1"></i>Simular pagamento e confirmar compra
                     </button>
                 </div>
             </div>
@@ -1956,7 +1964,7 @@ header.topo-sistema{position:sticky;top:0;z-index:1030}
                     </select>
                 </div>
 
-                <div id="area-detalhes-pagamento"></div>
+                <div id="area-detalhes-pagamento"></div><p class="small text-muted">Selecione a forma de pagamento e clique em simular pagamento. Não abra o aplicativo do banco nem envie dinheiro.</p>
 
                 <div class="alert alert-info py-2 mb-0 small">
                     Preço garantido dentro da janela de reserva (${tempoTexto} restantes).
@@ -2051,7 +2059,7 @@ header.topo-sistema{position:sticky;top:0;z-index:1030}
         });
 
         document.getElementById('btn-confirmar-pagamento-final').addEventListener('click', () => {
-            if (!dadosCompraAtual || !cadastroTorcedor) return;
+            if (compraConfirmada || !dadosCompraAtual || !cadastroTorcedor) return;
             const forma = document.getElementById('forma-pagamento-select').value;
             if (!forma) return;
 
@@ -2108,39 +2116,13 @@ header.topo-sistema{position:sticky;top:0;z-index:1030}
             compraConfirmada = true;
             const codigo = dadosCompraAtual.codigo || ('AP-' + Math.floor(100000 + Math.random() * 900000));
 
-            let blocoStatusCompra = '';
-            if (forma === 'PIX') {
-                blocoStatusCompra = `
-                    <i class="bi bi-hourglass-split text-warning display-4 mb-2"></i>
-                    <h5 class="fw-bold text-dark">Compra simulada — PIX</h5>
-                    <p class="small text-muted mb-2">
-                        Realize o pagamento no aplicativo do seu banco usando o código PIX copiado. <strong>Se o PIX não for pago dentro do prazo, o código expira automaticamente.</strong>
-                    </p>
-                    <div class="alert alert-light border small py-2 mb-3">
-                        <i class="bi bi-envelope-check text-primary me-1"></i>O ingresso ilustrativo está disponível em <strong>Minha conta → Meus Ingressos</strong>. Nenhum e-mail foi enviado.
-                    </div>
-                `;
-            } else if (forma === 'Boleto Bancário') {
-                blocoStatusCompra = `
-                    <i class="bi bi-hourglass-split text-warning display-4 mb-2"></i>
-                    <h5 class="fw-bold text-dark">Compra simulada — boleto</h5>
-                    <p class="small text-muted mb-2">
-                        Nenhum pagamento real é necessário.
-                    </p>
-                    <div class="alert alert-light border small py-2 mb-3">
-                        <i class="bi bi-envelope-check text-primary me-1"></i>Seu ingresso com <strong>QR Code</strong> já pode ser consultado em <strong>Minha conta</strong> (envio de e-mail não realizado): <strong>${cadastroTorcedor.email}</strong>.
-                    </div>
-                `;
-            } else {
-                blocoStatusCompra = `
-                    <i class="bi bi-check-circle-fill text-success display-4 mb-2"></i>
-                    <h5 class="fw-bold text-success">Compra simulada!</h5>
-                    <p class="small text-muted mb-2">Código nominal: <strong>${codigo}</strong> • Vinculado à biometria facial de <strong>${cadastroTorcedor.nome}</strong>.</p>
-                    <div class="alert alert-light border small py-2 mb-3">
-                        <i class="bi bi-envelope-check text-primary me-1"></i>Seu ingresso com <strong>QR Code</strong> já está em <strong>Minha conta</strong> (envio de e-mail não realizado): <strong>${cadastroTorcedor.email}</strong>.
-                    </div>
-                `;
-            }
+            document.getElementById('modal-titulo').textContent = 'Compra concluída';
+            const blocoStatusCompra = `
+                <i class="bi bi-check-circle-fill text-success display-4 mb-2" aria-hidden="true"></i>
+                <h5 class="fw-bold text-success">Compra concluída com sucesso!</h5>
+                <p class="small text-muted mb-2">Pagamento por ${forma} confirmado na simulação. Nenhum pagamento adicional é necessário.</p>
+                <div class="alert alert-success small py-2 mb-3" role="status">Seu ingresso ilustrativo já está disponível em <strong>Minha conta → Meus ingressos</strong>. Nenhum e-mail foi enviado.</div>
+            `;
 
             document.getElementById('modal-pagamento-corpo').innerHTML = `
                 <div class="text-center py-2">
@@ -2191,6 +2173,26 @@ header.topo-sistema{position:sticky;top:0;z-index:1030}
             }
         });
     </script>
-<script src="js/portal.js?v=3.5"></script>
+<script src="js/portal.js?v=3.6"></script>
+<button type="button" id="ap-help-launch" aria-controls="ap-help-panel" aria-expanded="false"><i class="bi bi-chat-dots" aria-hidden="true"></i> Ajuda</button>
+<aside id="ap-help-panel" aria-labelledby="ap-help-title" hidden>
+  <div class="ap-help-head"><div><strong id="ap-help-title">Central de ajuda</strong><div class="small">ArenaPass • Assistente virtual</div></div><button type="button" id="ap-help-close" aria-label="Fechar ajuda">×</button></div>
+  <div class="ap-help-body"><div class="ap-help-message" id="ap-help-answer" role="status" aria-live="polite">Olá! Como podemos ajudar? Escolha um assunto abaixo.</div>
+  <div class="ap-help-topics" id="ap-help-topics"></div><p class="ap-help-note">Atendimento automático demonstrativo, com respostas predefinidas. Não envie dados pessoais ou bancários.</p></div>
+</aside>
+<script>
+(() => {
+ const launch=document.getElementById('ap-help-launch'),panel=document.getElementById('ap-help-panel'),close=document.getElementById('ap-help-close'),topics=document.getElementById('ap-help-topics'),answer=document.getElementById('ap-help-answer');
+ const fan=[['Como comprar um ingresso?','Na área do torcedor, escolha uma partida, clique em Comprar ingresso, selecione o setor e a quantidade e finalize a compra simulada.'],['Como funciona o pagamento?','Escolha PIX, cartão ou boleto e clique em Simular pagamento e confirmar compra. Não é necessário realizar uma transferência ou informar dados reais.'],['Onde encontro meus ingressos?','Entre na sua conta e abra Meus ingressos. As compras confirmadas na simulação ficam disponíveis nessa área.'],['Como funciona a meia-entrada?','Na seleção de ingressos, ative a opção de meia-entrada e informe a categoria solicitada usando somente dados fictícios.'],['Por que os preços mudam?','Os preços podem ser ajustados conforme a demanda e a ocupação, dentro dos limites definidos pelo gestor.']];
+ const manager=[['Como solicitar acesso de gestor?','Na Home, selecione Sou gestor. Conheça os planos e envie uma solicitação institucional. A aprovação é simulada pela administração do ArenaPass.'],['Como funcionam os planos?','Na área institucional, consulte os planos Essencial, Profissional e Enterprise. No painel do gestor, Minha assinatura mostra o plano e a franquia de análises.'],['Como solicitar uma análise por IA?','No painel do gestor, escolha uma partida e acesse Análises por IA. Gere uma recomendação simulada e aprove ou rejeite o reajuste.'],['Como alterar um preço?','Use as regras de precificação na gestão de arenas ou aprove uma recomendação de análise. Os reajustes respeitam os limites configurados.']];
+ const visible=id=>{const e=document.getElementById(id);return e&&!e.hidden&&!e.classList.contains('d-none')};
+ function fill(){topics.replaceChildren();const list=visible('coluna-torcedor')||visible('ap-fan-menu')?fan:visible('coluna-gestor')||visible('ap-portal')?manager:[...fan.slice(0,3),...manager.slice(0,2)];for(const [q,a] of list){const b=document.createElement('button');b.type='button';b.className='btn btn-outline-primary btn-sm';b.textContent=q;b.onclick=()=>{answer.replaceChildren();const heading=document.createElement('div');heading.className='ap-help-ask';heading.textContent=q;answer.append(heading,document.createTextNode(a));};topics.append(b)}}
+ function setOpen(open,restore=true){panel.hidden=!open;launch.setAttribute('aria-expanded',String(open));if(open){answer.textContent='Olá! Como podemos ajudar? Escolha um assunto abaixo.';fill();close.focus()}else if(restore&&!launch.hidden)launch.focus()}
+ launch.onclick=()=>setOpen(panel.hidden);close.onclick=()=>setOpen(false);panel.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();setOpen(false)}});
+ document.addEventListener('show.bs.modal',()=>{setOpen(false,false);launch.hidden=true});document.addEventListener('hidden.bs.modal',()=>{launch.hidden=false});
+ // If the user changes area while the panel is open, close it to avoid showing the wrong profile's help.
+ for(const id of ['ap-home','ap-fan-menu','ap-portal','coluna-torcedor','coluna-gestor']){const el=document.getElementById(id);if(el)new MutationObserver(()=>{if(!panel.hidden)setOpen(false,false)}).observe(el,{attributes:true,attributeFilter:['hidden','class']})}
+})();
+</script>
 </body>
 </html>
