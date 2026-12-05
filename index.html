@@ -354,7 +354,7 @@ body{padding-bottom:76px}
  <div class="ap-hero"><div><span class="ap-eyebrow">CAMPEONATO PAULISTA 2027</span><h1>Sua paixão pelo futebol<br> começa aqui.</h1><p>Uma plataforma de venda de ingressos e gestão inteligente de arenas para o Campeonato Paulista.</p></div></div>
  <div class="row g-3 ap-role-row">
  <div class="col-md-6"><article class="ap-role"><img src="img/torcedor.webp" alt="Torcedor comemorando na arquibancada"><div><h2><i class="bi bi-people text-primary"></i> Sou torcedor</h2><p>Consulte partidas, encontre os melhores preços e garanta seu ingresso.</p><button class="btn btn-primary w-100" id="ap-fan">Acessar área do torcedor <i class="bi bi-arrow-right"></i></button></div></article></div>
- <div class="col-md-6"><article class="ap-role"><img src="img/gestor.webp" alt="Computador com gráficos de gestão de uma arena"><div><h2><i class="bi bi-bar-chart text-primary"></i> Sou gestor</h2><p>Monitore vendas, ocupação e recomendações inteligentes de preços.</p><button class="btn btn-outline-primary w-100" id="ap-manager">Acessar área do gestor <i class="bi bi-arrow-right"></i></button></div></article></div></div>
+ <div class="col-md-6"><article class="ap-role"><img src="img/gestor.webp" alt="Computador com gráficos de gestão de uma arena"><div><h2><i class="bi bi-bar-chart text-primary"></i> Sou gestor de clube</h2><p>Gerencie a bilheteria do seu clube, acompanhe a ocupação e aprove recomendações de preços.</p><button class="btn btn-outline-primary w-100" id="ap-manager">Acessar área do gestor <i class="bi bi-arrow-right"></i></button></div></article></div></div>
  <div class="ap-benefits"><div><i class="bi bi-graph-up"></i><strong>Preços dinâmicos</strong><small>Valores ajustados à demanda</small></div><div><i class="bi bi-ticket-perforated"></i><strong>Compra simplificada</strong><small>Escolha seu jogo e setor</small></div><div><i class="bi bi-building"></i><strong>Gestão inteligente</strong><small>Indicadores de ocupação</small></div><div><i class="bi bi-person-lock"></i><strong>Acesso por perfil</strong><small>Ambientes separados</small></div></div>
  <footer class="ap-footer">ArenaPass • Protótipo acadêmico IFNMG • Dados fictícios <button class="btn btn-link btn-sm text-white" id="ap-admin">Administração (demo)</button></footer>
 </section>
@@ -688,10 +688,10 @@ body{padding-bottom:76px}
             <div class="barra-azul d-flex flex-wrap justify-content-between align-items-center px-4 py-2">
                 <div class="d-flex align-items-center gap-2 text-white fw-semibold">
                     <i class="bi bi-building fs-5"></i>
-                    <span>Visão do Gestor</span>
+                    <span>Portal de gestão dos clubes</span>
                 </div>
                 <div class="d-flex gap-1 menu-abas" id="abas-gestor">
-                    <button class="btn btn-sm active" type="button" data-aba="aba-gestor-arenas">Visão geral</button><button class="btn btn-sm" type="button" data-aba="aba-gestor-setores">Gestão de arenas</button><button class="btn btn-sm" type="button" data-aba="aba-gestor-precos">Precificação</button>
+                    <button class="btn btn-sm active" type="button" data-aba="aba-gestor-arenas">Visão geral</button><button class="btn btn-sm" type="button" data-aba="aba-gestor-setores">Gestão de ocupação</button><button class="btn btn-sm" type="button" data-aba="aba-gestor-precos">Precificação</button>
                     <button class="btn btn-sm" type="button" data-aba="aba-gestor-relatorios">Relatórios</button>
                     <button class="btn btn-sm" type="button" data-aba="aba-gestor-config">Configurações</button>
 <button class="btn btn-sm" type="button" data-aba="aba-gestor-ia">Análises por IA</button><button class="btn btn-sm" type="button" data-aba="aba-gestor-assinatura">Minha assinatura</button>
@@ -701,7 +701,7 @@ body{padding-bottom:76px}
             <div hidden><button type="button" class="btn btn-outline-secondary btn-sm ap-nav-back" id="ap-back-manager"><i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Voltar</button></div>
 <div class="ap-g-context px-3 px-md-4 pt-3 bg-white"><div class="d-flex flex-wrap justify-content-between gap-2 mb-2"><span id="ap-g-institution" class="fw-semibold"></span><small class="text-muted">Dados e operações simulados</small></div>                <div id="ap-g-empty" class="alert alert-info" hidden>Nenhuma partida sob responsabilidade deste clube no calendário de demonstração. Jogos como visitante não podem ser administrados.</div><div id="ap-g-match-box" class="card-borda p-3 mb-3 bg-light">
                     <label for="select-partida-gestor" class="form-label small fw-bold text-dark mb-1">
-                        <i class="bi bi-trophy me-1 text-primary"></i>Minhas partidas — somente jogos autorizados
+                        <i class="bi bi-trophy me-1 text-primary"></i>Partidas sob minha responsabilidade
                     </label>
                     <select id="select-partida-gestor" class="form-select fw-semibold">
                         <option value="palmeiras-corinthians" selected>Palmeiras × Corinthians — Nubank Parque</option>
@@ -715,13 +715,13 @@ body{padding-bottom:76px}
 
 </div>
 <div class="p-3 p-md-4 bg-white conteudo-aba-gestor" id="aba-gestor-arenas">
-<h2 class="titulo-secao">Visão geral</h2><p class="text-muted">Acompanhe vendas, disponibilidade e progresso da meta para a partida selecionada.</p>
+<h2 class="titulo-secao">Visão geral</h2><p class="small text-muted"><i class="bi bi-shield-check me-1"></i> Você representa o clube responsável pela bilheteria das partidas autorizadas. A administração física do estádio é independente deste painel.</p><p class="text-muted">Acompanhe vendas, disponibilidade e progresso da meta para a partida selecionada.</p>
 <div class="ap-g-grid" id="ap-g-kpis"></div>
 <div class="ap-g-grid-two mt-3"><section class="ap-g-card"><h3>Meta de ocupação</h3><div id="ap-g-goal"></div></section><section class="ap-g-card"><h3>Distribuição dos ingressos</h3><div id="ap-g-distribution"></div></section></div>
 <section class="ap-g-card mt-3"><h3>Evolução das vendas antecipadas</h3><p class="small text-muted">Total acumulado • série ilustrativa de seis dias, calculada a partir do total atual; não é histórico real.</p><div id="ap-g-chart"></div></section>
 <section class="ap-g-card mt-3"><h3>Próximas ações</h3><p id="ap-g-action"></p><button class="btn btn-outline-primary" data-g-jump="aba-gestor-ia">Consultar análises por IA</button> <button class="btn btn-outline-primary" data-g-jump="aba-gestor-precos">Simular reajuste</button></section>
 </div>
-<div class="p-3 p-md-4 bg-white conteudo-aba-gestor d-none" id="aba-gestor-setores"><h2 class="titulo-secao">Gestão de arenas</h2><p class="text-muted">Capacidade comercial e ocupação por setor da partida. Distribuição estimada para demonstração.</p><div id="ap-g-sectors"></div></div>
+<div class="p-3 p-md-4 bg-white conteudo-aba-gestor d-none" id="aba-gestor-setores"><h2 class="titulo-secao">Gestão de ocupação</h2><p class="text-muted">Acompanhe a capacidade comercial e a ocupação por setor. Esta área não administra a infraestrutura física do estádio. Distribuição estimada para demonstração.</p><div id="ap-g-sectors"></div></div>
 <div class="p-3 p-md-4 bg-white conteudo-aba-gestor d-none" id="aba-gestor-precos"><h2 class="titulo-secao">Precificação</h2><p class="text-muted">Simule um reajuste global sobre os preços-base dos três setores. Confira os valores antes de confirmar.</p>
                 <div class="card-borda p-3 mb-3">
                     <div class="d-flex justify-content-between align-items-center mb-2">
@@ -744,7 +744,7 @@ body{padding-bottom:76px}
                     </div>
                 </div>
 
-                <section class="ap-g-card mb-3"><h3>Promoções com prazo de validade</h3><p class="small text-muted">Desconto sobre o preço vigente. Após o término, o preço regular volta automaticamente.</p><div id="ap-promo-status" class="mb-3" role="status"></div><div class="row g-2"><div class="col-md-4"><label for="ap-promo-sector" class="form-label">Setor</label><select id="ap-promo-sector" class="form-select"><option value="all">Todos os setores</option><option value="80">Arquibancada</option><option value="120">Cadeira inferior</option><option value="160">Cadeira superior</option></select></div><div class="col-md-4"><label for="ap-promo-discount" class="form-label">Desconto (%)</label><input id="ap-promo-discount" type="number" min="1" max="30" step="1" value="10" class="form-control"></div><div class="col-md-4"><label for="ap-promo-hours" class="form-label">Duração</label><select id="ap-promo-hours" class="form-select"><option value="6">6 horas</option><option value="12">12 horas</option><option value="24" selected>24 horas</option><option value="48">48 horas</option><option value="72">72 horas</option><option value="custom">Data e hora</option></select></div></div><div id="ap-promo-custom" hidden class="mt-2"><label for="ap-promo-end" class="form-label">Encerramento (horário de Brasília)</label><input type="datetime-local" id="ap-promo-end" class="form-control"></div><div id="ap-promo-preview" class="small mt-3"></div><button id="ap-promo-publish" class="btn btn-outline-primary mt-2" type="button">Confirmar promoção</button> <button id="ap-promo-stop" class="btn btn-outline-danger mt-2" type="button" hidden>Encerrar promoção</button></section><section class="ap-g-card mb-3"><h3>Comparação de preços por setor</h3><div id="ap-g-price"></div><p class="small text-muted mb-0">O reajuste é aplicado a todos os setores desta partida, somente após confirmação. Não altera compras já concluídas.</p></section><div id="box-confirmacao-gestor" class="alert alert-warning border-warning d-none" role="alert">
+                <section class="ap-g-card mb-3"><h3>Promoções com prazo de validade</h3><p class="small text-muted">Desconto sobre o preço vigente. Após o término, o preço regular volta automaticamente.</p><div id="ap-promo-status" class="mb-3" role="status"></div><div class="row g-2"><div class="col-md-4"><label for="ap-promo-sector" class="form-label">Setor</label><select id="ap-promo-sector" class="form-select"><option value="all">Todos os setores</option><option value="80">Arquibancada</option><option value="120">Cadeira inferior</option><option value="160">Cadeira superior</option></select></div><div class="col-md-4"><label for="ap-promo-discount" class="form-label">Desconto (%)</label><input id="ap-promo-discount" type="number" min="1" max="30" step="1" value="10" class="form-control"></div><div class="col-md-4"><label for="ap-promo-hours" class="form-label">Duração</label><select id="ap-promo-hours" class="form-select"><option value="6">6 horas</option><option value="12">12 horas</option><option value="24" selected>24 horas</option><option value="48">48 horas</option><option value="72">72 horas</option><option value="custom">Data e hora</option></select></div></div><div id="ap-promo-custom" hidden class="mt-2"><label for="ap-promo-end" class="form-label">Encerramento (horário de Brasília)</label><input type="datetime-local" id="ap-promo-end" class="form-control"></div><div id="ap-promo-preview" class="small mt-3"></div><button id="ap-promo-publish" class="btn btn-outline-primary mt-2" type="button">Confirmar promoção</button> <button id="ap-promo-stop" class="btn btn-outline-danger mt-2" type="button" hidden>Encerrar promoção</button></section><section class="ap-g-card mb-3"><h3>Comparação de preços por setor</h3><p class="small text-muted mb-2">Os limites por setor são calculados a partir do preço-base e da variação autorizada nas configurações. Aplicam-se a reajustes e promoções. Em produção, devem respeitar as normas da competição e os contratos de comercialização.</p><div id="ap-g-price"></div><p class="small text-muted mb-0">O reajuste é aplicado a todos os setores desta partida, somente após confirmação. Não altera compras já concluídas.</p></section><div id="box-confirmacao-gestor" class="alert alert-warning border-warning d-none" role="alert">
                     <div class="d-flex align-items-start gap-2">
                         <i class="bi bi-exclamation-triangle-fill fs-5 text-warning"></i>
                         <div class="flex-grow-1">
@@ -807,7 +807,7 @@ body{padding-bottom:76px}
                                 <option value="20">±20% (Moderado)</option>
                                 <option value="30" selected>±30% (Padrão do protótipo)</option>
                             </select>
-                            <div class="form-text small">Bloqueia opções acima do teto escolhido na aba Precificação.</div>
+                            <div class="form-text small">Define os preços mínimo e máximo de cada setor a partir do preço-base. Limites internos simulados, não valores oficiais da competição.</div>
                         </div>
                         <div class="col-md-6">
                             <label for="config-tempo-reserva" class="form-label small fw-semibold">Tempo de trava de preço no carrinho (minutos)</label>
@@ -858,8 +858,8 @@ body{padding-bottom:76px}
     </div>
 
     <script src="vendor/bootstrap.bundle.min.js?v=3.2"></script>
-    <script src="js/torcedor.js?v=4.1"></script>
-    <script src="js/gestor.js?v=4.1"></script>
+    <script src="js/torcedor.js?v=4.2"></script>
+    <script src="js/gestor.js?v=4.2"></script>
     <script>
         const STORAGE_SESSAO_KEY = 'arenapass_demo_sessao_v3';
         const STORAGE_CONTAS_KEY = 'arenapass_demo_contas_v3';
@@ -2201,7 +2201,7 @@ body{padding-bottom:76px}
             }
         });
     </script>
-<script src="js/portal.js?v=4.1"></script>
+<script src="js/portal.js?v=4.2"></script>
 <button type="button" id="ap-help-launch" aria-controls="ap-help-panel" aria-expanded="false"><i class="bi bi-chat-dots" aria-hidden="true"></i> Ajuda</button>
 <aside id="ap-help-panel" aria-labelledby="ap-help-title" hidden>
   <div class="ap-help-head"><div><strong id="ap-help-title">Central de ajuda</strong><div class="small">ArenaPass • Assistente virtual</div></div><button type="button" id="ap-help-close" aria-label="Fechar ajuda">×</button></div>
@@ -2212,7 +2212,7 @@ body{padding-bottom:76px}
 (() => {
  const launch=document.getElementById('ap-help-launch'),panel=document.getElementById('ap-help-panel'),close=document.getElementById('ap-help-close'),topics=document.getElementById('ap-help-topics'),answer=document.getElementById('ap-help-answer');
  const fan=[['Como comprar um ingresso?','Na área do torcedor, escolha uma partida, clique em Comprar ingresso, selecione o setor e a quantidade e finalize a compra simulada.'],['Como funciona o pagamento?','Escolha PIX, cartão ou boleto e clique em Simular pagamento e confirmar compra. Não é necessário realizar uma transferência ou informar dados reais.'],['Onde encontro meus ingressos?','Entre na sua conta e abra Meus ingressos. As compras confirmadas na simulação ficam disponíveis nessa área.'],['Como funciona a meia-entrada?','Na seleção de ingressos, ative a opção de meia-entrada e informe a categoria solicitada usando somente dados fictícios.'],['Por que os preços mudam?','Os preços podem ser ajustados conforme a demanda e a ocupação, dentro dos limites definidos pelo gestor.']];
- const manager=[['Como solicitar acesso de gestor?','Na Home, selecione Sou gestor. Conheça os planos e envie uma solicitação institucional. A aprovação é simulada pela administração do ArenaPass.'],['Como funcionam os planos?','Na área institucional, consulte os planos Essencial, Profissional e Enterprise. No painel do gestor, Minha assinatura mostra o plano e a franquia de análises.'],['Como solicitar uma análise por IA?','No painel do gestor, escolha uma partida e acesse Análises por IA. Gere uma recomendação simulada e aprove ou rejeite o reajuste.'],['Como alterar um preço?','Use as regras de precificação na gestão de arenas ou aprove uma recomendação de análise. Os reajustes respeitam os limites configurados.']];
+ const manager=[['Como solicitar acesso de gestor?','Na Home, selecione Sou gestor de clube. Conheça os planos e envie uma solicitação institucional. A aprovação é simulada pela administração do ArenaPass.'],['Como funcionam os planos?','Na área institucional, consulte os planos Essencial, Profissional e Enterprise. No painel do gestor, Minha assinatura mostra o plano e a franquia de análises.'],['Como solicitar uma análise por IA?','No painel do gestor, escolha uma partida e acesse Análises por IA. Gere uma recomendação simulada e aprove ou rejeite o reajuste.'],['Como alterar um preço?','Use as regras de precificação na gestão de arenas ou aprove uma recomendação de análise. Os reajustes respeitam os limites configurados.']];
  const visible=id=>{const e=document.getElementById(id);return e&&!e.hidden&&!e.classList.contains('d-none')};
  function fill(){topics.replaceChildren();const list=visible('coluna-torcedor')||visible('ap-fan-menu')?fan:visible('coluna-gestor')||visible('ap-portal')?manager:[...fan.slice(0,3),...manager.slice(0,2)];for(const [q,a] of list){const b=document.createElement('button');b.type='button';b.className='btn btn-outline-primary btn-sm';b.textContent=q;b.onclick=()=>{answer.replaceChildren();const heading=document.createElement('div');heading.className='ap-help-ask';heading.textContent=q;answer.append(heading,document.createTextNode(a));};topics.append(b)}}
  function setOpen(open,restore=true){panel.hidden=!open;launch.setAttribute('aria-expanded',String(open));if(open){answer.textContent='Olá! Como podemos ajudar? Escolha um assunto abaixo.';fill();close.focus()}else if(restore&&!launch.hidden)launch.focus()}

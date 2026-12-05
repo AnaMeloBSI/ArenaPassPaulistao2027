@@ -84,10 +84,13 @@ const apPromoKey='ap_promocoes_41';
 let apPromos={};try{apPromos=JSON.parse(localStorage.getItem(apPromoKey)||'{}')||{}}catch{}
 function apSavePromos(){try{localStorage.setItem(apPromoKey,JSON.stringify(apPromos))}catch{}}
 window.apPromo=(id,base)=>{const r=apPromos[id];return r&&r.end>Date.now()&&(base==null||r.sector==='all'||Number(r.sector)===Number(base))?r:null};
+// Limites comerciais internos de demonstração, por setor (não são valores oficiais da FPF).
+window.apPriceBounds=(id,base)=>{const t=ArenaPassState.partidas[id]?.tetoMaximo||30;return {min:Math.round(base*(1-t/100)*100)/100,max:Math.round(base*(1+t/100)*100)/100}};
+window.apWithinBounds=(id,base,value)=>{const b=apPriceBounds(id,base),v=Math.round(value*100)/100;return Number.isFinite(v)&&v>=b.min&&v<=b.max};
 window.apRegular=(id,base)=>base*(1+(ArenaPassState.partidas[id]?.ajuste||0)/100);
 window.apPrice=(id,base)=>{const r=apPromo(id,base);return Math.round(apRegular(id,base)*(1-(r?.discount||0)/100)*100)/100};
 window.apDate=t=>new Date(t).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',dateStyle:'short',timeStyle:'short'})+' (Brasília)';
-window.apCreatePromo=(id,discount,sector,end)=>{const p=ArenaPassState.partidas[id];if(!p||!window.apManagerAllowed?.()||!window.apCanManage?.(id)||!Number.isFinite(discount)||discount<=0||discount>Math.min(30,p.tetoMaximo||30)||!['all','80','120','160'].includes(String(sector))||!Number.isFinite(end)||end<=Date.now())return false;const regular=p.ajuste||0;if((1+regular/100)*(1-discount/100)<1-(p.tetoMaximo||30)/100-1e-9)return false;apPromos[id]={discount,sector:String(sector),start:Date.now(),end};apSavePromos();window.apRefreshPromo?.();return true};
+window.apCreatePromo=(id,discount,sector,end)=>{const p=ArenaPassState.partidas[id];if(!p||!window.apManagerAllowed?.()||!window.apCanManage?.(id)||!Number.isFinite(discount)||discount<=0||discount>Math.min(30,p.tetoMaximo||30)||!['all','80','120','160'].includes(String(sector))||!Number.isFinite(end)||end<=Date.now())return false;const regular=p.ajuste||0;if((1+regular/100)*(1-discount/100)<1-(p.tetoMaximo||30)/100-1e-9)return false;if(![80,120,160].filter(b=>sector==='all'||Number(sector)===b).every(b=>apWithinBounds(id,b,apRegular(id,b)*(1-discount/100))))return false;apPromos[id]={discount,sector:String(sector),start:Date.now(),end};apSavePromos();window.apRefreshPromo?.();return true};
 window.apEndPromo=id=>{if(!window.apManagerAllowed?.()||!window.apCanManage?.(id))return;delete apPromos[id];apSavePromos();window.apRefreshPromo?.()};
 window.apReservationEnd=0;
 function formatarMoeda(valor) {
