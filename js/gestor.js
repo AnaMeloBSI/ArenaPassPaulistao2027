@@ -36,8 +36,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const capInf = Math.round(partida.capacidadeTotal * 0.31);
     const capSup = partida.capacidadeTotal - capArq - capInf;
 
-    const vendArq = Math.round(partida.vendidos * 0.52);
-    const vendInf = Math.round(partida.vendidos * 0.32);
+    const vendArq = Math.min(capArq, Math.round(partida.vendidos * 0.52));
+    const vendInf = Math.min(capInf, Math.round(partida.vendidos * 0.32));
     const vendSup = partida.vendidos - vendArq - vendInf;
 
     const setores = [
@@ -46,6 +46,7 @@ document.addEventListener("DOMContentLoaded", () => {
       { nome: "Cadeira superior", capacidade: capSup, vendidos: vendSup, precoBase: 160 }
     ];
 
+    renderOverview(partida, setores);
     let receitaTotal = 0;
 
     corpoTabela.innerHTML = setores
@@ -88,6 +89,23 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  const br=n=>n.toLocaleString('pt-BR');
+  const money=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+  const put=(id,html)=>{const e=document.getElementById(id);if(e)e.innerHTML=html;};
+  const track=v=>`<div class="ap-g-track" role="progressbar" aria-label="Percentual" aria-valuenow="${v}" aria-valuemin="0" aria-valuemax="100"><span style="width:${v}%"></span></div>`;
+  function renderOverview(p,setores){
+    const cap=p.capacidadeTotal, sold=p.vendidos, occ=Math.round(100*sold/cap), goal=Math.ceil(cap*.8), missing=Math.max(0,goal-sold), revenue=setores.reduce((a,s)=>a+s.vendidos*s.precoBase*(1+p.ajuste/100),0);
+    put('ap-g-kpis',[['Ingressos vendidos',br(sold),'Total acumulado'],['Disponíveis',br(cap-sold),'Capacidade comercial: '+br(cap)],['Ocupação atual',occ+'%','Meta operacional: 80%'],['Receita estimada',money(revenue),'Vendidos × preço vigente']].map(([n,v,d])=>`<section class="ap-g-card"><span class="ap-g-label">${n}</span><strong class="ap-g-value">${v}</strong><small class="text-muted">${d}</small></section>`).join(''));
+    put('ap-g-goal',`<p><strong>${br(sold)} / ${br(goal)}</strong> ingressos para a meta</p>${track(Math.min(100,Math.round(sold/goal*100)))}<p class="small mt-2 mb-0">${missing?'Faltam '+br(missing)+' ingressos para atingir 80%.':'Meta atingida.'}</p>`);
+    put('ap-g-distribution',`<p><strong>${occ}% vendidos</strong> · ${100-occ}% disponíveis</p>${track(occ)}<p class="small mt-2 mb-0">${br(cap)} ingressos de capacidade comercial simulada.</p>`);
+    put('ap-g-chart',`<div class="ap-g-chart">${[.28,.42,.57,.71,.88,1].map((f,i)=>{let n=Math.round(sold*f);return `<div><small>${br(n)}</small><div class="ap-g-bar"><span style="height:${f*100}%"></span></div><small>${i===5?'Hoje':'D−'+(5-i)}</small></div>`}).join('')}</div><p class="small text-muted mt-2 mb-0">D−5 a hoje · cada coluna mostra o total acumulado de ingressos.</p>`);
+    put('ap-g-action',missing?'A ocupação está abaixo da meta. Consulte os setores menos ocupados e avalie uma promoção.':'A meta de ocupação foi atingida. Avalie a demanda e preserve os limites de preço.');
+    put('ap-g-sectors',`<div class="ap-g-grid-two">${setores.map(s=>{let v=Math.round(100*s.vendidos/s.capacidade);return `<section class="ap-g-card"><h3>${s.nome}</h3><strong class="ap-g-value">${v}%</strong>${track(v)}<p class="small mt-2 mb-0">${br(s.vendidos)} vendidos de ${br(s.capacidade)} · ${br(s.capacidade-s.vendidos)} disponíveis</p><p class="small mb-0">Preço vigente: ${money(s.precoBase*(1+p.ajuste/100))}</p></section>`}).join('')}</div>`);
+    renderPrice(p);
+  }
+  function renderPrice(p){if(!p)return;const next=Number(selectAjuste.value);put('ap-g-price',`<div class="table-responsive"><table class="table align-middle"><thead><tr><th>Setor</th><th>Base</th><th>Vigente</th><th>Simulado</th></tr></thead><tbody>${[['Arquibancada',80],['Cadeira inferior',120],['Cadeira superior',160]].map(([n,b])=>`<tr><td>${n}</td><td>${money(b)}</td><td>${money(b*(1+p.ajuste/100))}</td><td class="fw-semibold">${money(b*(1+next/100))}</td></tr>`).join('')}</tbody></table></div>`)}
+  document.querySelectorAll('[data-g-jump]').forEach(b=>b.addEventListener('click',()=>document.querySelector('#abas-gestor [data-aba="'+b.dataset.gJump+'"]').click()));
+  document.getElementById('ap-g-export').addEventListener('click',()=>{if(!window.apManagerAllowed?.())return;const rows=[['Setor','Capacidade','Vendidos','Ocupação','Preço vigente','Receita estimada'],...Array.from(document.querySelectorAll('#corpo-tabela-relatorios tr,#rodape-tabela-relatorios tr')).map(r=>Array.from(r.cells).map(c=>c.textContent.trim()))];const csv=rows.map(r=>r.map(c=>'"'+c.replaceAll('"','""')+'"').join(';')).join('\r\n');const u=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='arenapass-relatorio-simulado.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);});
   window.sincronizarPainelGestor = function (partidaId) {
     const partida = window.ArenaPassState && window.ArenaPassState.partidas[partidaId];
     if (!partida) return;
@@ -140,6 +158,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (Math.abs(novoValor) > teto) return;
 
     ajustePendente = novoValor;
+    renderPrice(window.ArenaPassState.partidas[window.ArenaPassState.partidaAtualId]);
     alertaSucesso.classList.add("d-none");
 
     const checkConfirmacao = document.getElementById("check-confirmacao-obrigatoria");
@@ -157,10 +176,11 @@ document.addEventListener("DOMContentLoaded", () => {
   btnVoltar.addEventListener("click", () => {
     selectAjuste.value = String(window.ArenaPassState.percentualAjuste);
     boxConfirmacao.classList.add("d-none");
+    renderPrice(window.ArenaPassState.partidas[window.ArenaPassState.partidaAtualId]);
   });
 
   function aplicarAjusteConfirmado() {
-    if (!window.apManagerAllowed?.()) return;
+    if (!window.apManagerAllowed?.() || !window.apCanManage?.(window.ArenaPassState.partidaAtualId)) return;
     if (Math.abs(ajustePendente) > window.ArenaPassState.tetoMaximo) return;
     const idAtual = window.ArenaPassState.partidaAtualId;
     const partidaAtual = window.ArenaPassState.partidas[idAtual];
@@ -190,8 +210,10 @@ document.addEventListener("DOMContentLoaded", () => {
     btnSalvarConfig.addEventListener("click", () => {
       if (!window.apManagerAllowed?.()) return;
       const novoTeto = parseInt(document.getElementById("config-teto-variacao").value, 10) || 30;
-      const minutos = parseInt(document.getElementById("config-tempo-reserva").value, 10) || 5;
+      const field=document.getElementById("config-tempo-reserva"); if(!field.reportValidity())return;
+      const minutos = Number(field.value);
 
+      if(Object.entries(window.ArenaPassState.partidas).some(([id,p])=>window.apCanManage?.(id)&&Math.abs(p.ajuste)>novoTeto)){alert("Há preços vigentes acima do novo limite. Ajuste-os na aba Precificação antes de salvar.");return;}
       window.ArenaPassState.tetoMaximo = novoTeto;
       window.ArenaPassState.tempoRestante = minutos * 60 - 1;
 
@@ -215,6 +237,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const idAtual = window.ArenaPassState.partidaAtualId;
       const partidaAtual = window.ArenaPassState.partidas[idAtual];
       if (partidaAtual && Math.abs(partidaAtual.ajuste) > novoTeto) {
+
         partidaAtual.ajuste = 0;
         window.ArenaPassState.percentualAjuste = 0;
         selectAjuste.value = "0";
