@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ArenaPass - Paulistão 2027</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="vendor/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="css/style.css">
     <style>
@@ -116,9 +116,9 @@
 
     <header class="topo-sistema d-flex justify-content-between align-items-center px-4 py-2">
         <div class="d-flex align-items-center gap-2">
-            <span class="logo-texto"><span class="barras-vermelhas">//</span> PAULISTÃO 2027</span>
+            <button class="btn btn-link text-white text-decoration-none p-0 logo-texto" id="ap-home-link"><i class="bi bi-ticket-perforated-fill text-primary me-2"></i>ArenaPass <small class="fw-normal d-none d-sm-inline">| Paulistão 2027</small></button>
         </div>
-        <div class="d-flex align-items-center gap-2 gap-sm-3">
+        <div class="d-flex align-items-center gap-2 gap-sm-3" id="ap-top-actions">
             <div id="grupo-auth-deslogado" class="d-flex align-items-center gap-2">
                 <button type="button" class="btn btn-link text-white text-decoration-none btn-sm fw-semibold px-2" id="btn-topo-entrar">
                     Entrar
@@ -140,7 +140,17 @@
     </header>
 
     <main class="container-xl py-4">
-        <div class="caixa-painel shadow-sm" id="coluna-torcedor">
+<section id="ap-home" class="ap-home">
+ <div class="ap-hero"><div><span class="ap-eyebrow">CAMPEONATO PAULISTA 2027</span><h1>Sua paixão pelo futebol<br> começa aqui.</h1><p>Uma plataforma de venda de ingressos e gestão inteligente de arenas para o Campeonato Paulista.</p></div></div>
+ <div class="row g-3 ap-role-row">
+ <div class="col-md-6"><article class="ap-role"><img src="img/torcedor.webp" alt="Torcedor comemorando na arquibancada"><div><h2><i class="bi bi-people text-primary"></i> Sou torcedor</h2><p>Consulte partidas, encontre os melhores preços e garanta seu ingresso.</p><button class="btn btn-primary w-100" id="ap-fan">Acessar área do torcedor <i class="bi bi-arrow-right"></i></button></div></article></div>
+ <div class="col-md-6"><article class="ap-role"><img src="img/gestor.webp" alt="Computador com gráficos de gestão de uma arena"><div><h2><i class="bi bi-bar-chart text-primary"></i> Sou gestor</h2><p>Monitore vendas, ocupação e recomendações inteligentes de preços.</p><button class="btn btn-outline-primary w-100" id="ap-manager">Acessar área do gestor <i class="bi bi-arrow-right"></i></button></div></article></div></div>
+ <div class="ap-benefits"><div><i class="bi bi-graph-up"></i><strong>Preços dinâmicos</strong><small>Valores ajustados à demanda</small></div><div><i class="bi bi-ticket-perforated"></i><strong>Compra simplificada</strong><small>Escolha seu jogo e setor</small></div><div><i class="bi bi-building"></i><strong>Gestão inteligente</strong><small>Indicadores de ocupação</small></div><div><i class="bi bi-person-lock"></i><strong>Acesso por perfil</strong><small>Ambientes separados</small></div></div>
+ <footer class="ap-footer">ArenaPass • Protótipo acadêmico IFNMG • Dados fictícios <button class="btn btn-link btn-sm text-white" id="ap-admin">Administração (demo)</button></footer>
+</section>
+<section id="ap-fan-menu" class="caixa-painel p-4 d-none"><h1 class="titulo-secao">Área do torcedor</h1><p class="text-muted">O que deseja fazer?</p><div class="row g-3"><div class="col-md-4"><button class="ap-choice" id="ap-games"><i class="bi bi-calendar-event"></i><strong>Ver partidas</strong><span>Consulte jogos, preços e setores.</span></button></div><div class="col-md-4"><button class="ap-choice" id="ap-buy"><i class="bi bi-ticket-perforated"></i><strong>Comprar ingressos</strong><span>Escolha o jogo e finalize sua compra.</span></button></div><div class="col-md-4"><button class="ap-choice" id="ap-tickets"><i class="bi bi-wallet2"></i><strong>Meus ingressos</strong><span>Acesse suas compras e sua conta.</span></button></div></div></section>
+<section id="ap-portal" class="caixa-painel p-4 d-none"></section>
+        <div class="caixa-painel shadow-sm" id="coluna-torcedor" hidden>
             <div class="barra-azul d-flex flex-wrap justify-content-between align-items-center px-4 py-2">
                 <div class="d-flex align-items-center gap-2 text-white fw-semibold">
                     <i class="bi bi-person-circle fs-5"></i>
@@ -175,7 +185,7 @@
                                 data-id="palmeiras-corinthians"
                                 data-jogo="Palmeiras × Corinthians"
                                 data-local="Allianz Parque • Domingo, 16:00"
-                                data-demanda="Alta demanda">Selecionar</button>
+                                data-demanda="Alta demanda">Ver ingressos</button>
                         </div>
                     </div>
 
@@ -193,7 +203,7 @@
                                 data-id="saopaulo-santos"
                                 data-jogo="São Paulo × Santos"
                                 data-local="MorumBIS • Quarta-feira, 21:30"
-                                data-demanda="Demanda moderada">Selecionar</button>
+                                data-demanda="Demanda moderada">Ver ingressos</button>
                         </div>
                     </div>
 
@@ -211,7 +221,7 @@
                                 data-id="corinthians-saopaulo"
                                 data-jogo="Corinthians × São Paulo"
                                 data-local="Neo Química Arena • Domingo, 18:30"
-                                data-demanda="Alta demanda">Selecionar</button>
+                                data-demanda="Alta demanda">Ver ingressos</button>
                         </div>
                     </div>
 
@@ -229,7 +239,7 @@
                                 data-id="pontepreta-guarani"
                                 data-jogo="Ponte Preta × Guarani"
                                 data-local="Moisés Lucarelli • Sábado, 19:00"
-                                data-demanda="Demanda moderada">Selecionar</button>
+                                data-demanda="Demanda moderada">Ver ingressos</button>
                         </div>
                     </div>
 
@@ -247,7 +257,7 @@
                                 data-id="novorizontino-mirassol"
                                 data-jogo="Novorizontino × Mirassol"
                                 data-local="Jorge Ismael de Biasi • Sábado, 16:00"
-                                data-demanda="Baixa procura">Selecionar</button>
+                                data-demanda="Baixa procura">Ver ingressos</button>
                         </div>
                     </div>
 
@@ -265,7 +275,7 @@
                                 data-id="ituano-saobernardo"
                                 data-jogo="Ituano × São Bernardo"
                                 data-local="Novelli Júnior • Quinta-feira, 19:30"
-                                data-demanda="Baixa procura">Selecionar</button>
+                                data-demanda="Baixa procura">Ver ingressos</button>
                         </div>
                     </div>
                 </div>
@@ -439,7 +449,7 @@
                     <div class="col-12 col-lg-5">
                         <div class="d-flex justify-content-between align-items-center mb-2">
                             <h6 class="fw-bold mb-0">Meus Dados e Biometria</h6>
-                            <span class="badge bg-success-subtle text-success" id="badge-status-biometria">Conectado (Lei 14.597)</span>
+                            <span class="badge bg-success-subtle text-success" id="badge-status-biometria">Conectado (demo)</span>
                         </div>
 
                         <div class="card-borda p-3 bg-light small" id="resumo-cadastro-conta">
@@ -479,6 +489,7 @@
                     <button class="btn btn-sm active" type="button" data-aba="aba-gestor-arenas">Gestão de arenas</button>
                     <button class="btn btn-sm" type="button" data-aba="aba-gestor-relatorios">Relatórios</button>
                     <button class="btn btn-sm" type="button" data-aba="aba-gestor-config">Configurações</button>
+<button class="btn btn-sm" type="button" data-aba="aba-gestor-ia">Análises por IA</button><button class="btn btn-sm" type="button" data-aba="aba-gestor-assinatura">Minha assinatura</button>
                 </div>
             </div>
 
@@ -602,6 +613,8 @@
                 </div>
             </div>
 
+<div class="p-3 p-md-4 bg-white conteudo-aba-gestor d-none" id="aba-gestor-ia"></div>
+<div class="p-3 p-md-4 bg-white conteudo-aba-gestor d-none" id="aba-gestor-assinatura"></div>
             <div class="p-3 p-md-4 bg-white conteudo-aba-gestor d-none" id="aba-gestor-config">
                 <h2 class="titulo-secao mb-3">Configurações de Precificação Dinâmica</h2>
                 <div class="card-borda p-3">
@@ -611,7 +624,7 @@
                             <select class="form-select" id="config-teto-variacao">
                                 <option value="10">±10% (Conservador)</option>
                                 <option value="20">±20% (Moderado)</option>
-                                <option value="30" selected>±30% (Padrão FPF)</option>
+                                <option value="30" selected>±30% (Padrão do protótipo)</option>
                             </select>
                             <div class="form-text small">Bloqueia opções acima do teto escolhido na Gestão de Arenas.</div>
                         </div>
@@ -648,6 +661,7 @@
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
                 </div>
                 <div class="modal-body" id="modal-pagamento-corpo"></div>
+<div class="alert alert-warning small mx-3 mb-2" role="note">Demonstração acadêmica: use somente dados fictícios. Nenhuma cobrança, verificação de identidade ou emissão real de ingresso é realizada.</div>
                 <div class="modal-footer" id="modal-pagamento-rodape">
                     <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal" id="btn-modal-cancelar">Cancelar</button>
                     <button type="button" class="btn btn-primary btn-sm fw-semibold d-none" id="btn-avancar-pagamento">
@@ -661,14 +675,14 @@
         </div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="vendor/bootstrap.bundle.min.js"></script>
     <script src="js/torcedor.js"></script>
     <script src="js/gestor.js"></script>
     <script>
-        const STORAGE_SESSAO_KEY = 'arenapass_sessao_ativa_v2';
-        const STORAGE_CONTAS_KEY = 'arenapass_contas_cadastradas_v2';
-        const STORAGE_INGRESSOS_KEY = 'arenapass_ingressos_confirmados_v2';
-        const STORAGE_CARTAO_KEY = 'arenapass_cartao_salvo_v2';
+        const STORAGE_SESSAO_KEY = 'arenapass_demo_sessao_v3';
+        const STORAGE_CONTAS_KEY = 'arenapass_demo_contas_v3';
+        const STORAGE_INGRESSOS_KEY = 'arenapass_demo_ingressos_v3';
+        const STORAGE_CARTAO_KEY = 'arenapass_demo_cartao_v3';
 
         const inputQtd = document.getElementById('select-qtd');
         const selectSetorEl = document.getElementById('select-setor');
@@ -683,15 +697,15 @@
 
         function lerJsonStorage(chave, padrao) {
             try {
-                const raw = localStorage.getItem(chave);
+                const raw = sessionStorage.getItem(chave);
                 return raw ? JSON.parse(raw) : padrao;
             } catch (e) { return padrao; }
         }
 
         function salvarJsonStorage(chave, valor) {
             try {
-                if (valor === null) localStorage.removeItem(chave);
-                else localStorage.setItem(chave, JSON.stringify(valor));
+                if (valor === null) sessionStorage.removeItem(chave);
+                else sessionStorage.setItem(chave, JSON.stringify(valor));
             } catch (e) {}
         }
 
@@ -870,8 +884,8 @@
                 document.getElementById('conta-email').textContent = cadastroTorcedor.email;
                 document.getElementById('conta-doc-status').textContent = `${cadastroTorcedor.tipoDoc} (${cadastroTorcedor.arquivoDoc})`;
                 document.getElementById('conta-bio-status').textContent = cadastroTorcedor.menor16
-                    ? 'Isento (<16 anos — acompanhado)'
-                    : 'Biometria Facial Ativa';
+                    ? 'Dependente — cenário simulado'
+                    : 'Biometria simulada';
             } else {
                 grupoDeslogado.classList.remove('d-none');
                 btnContaLogada.classList.add('d-none');
@@ -909,7 +923,7 @@
                             <div class="text-primary small mt-1"><i class="bi bi-qr-code me-1"></i>Clique para exibir QR Code nominal</div>
                         </div>
                         <div class="d-flex flex-column align-items-end gap-2">
-                            <span class="badge bg-success">Pago / Liberado</span>
+                            <span class="badge bg-success">Compra simulada</span>
                             <button type="button" class="btn btn-outline-danger btn-sm py-0 px-2 btn-cancelar-ingresso" data-idx="${idxOriginal}">
                                 <i class="bi bi-x-circle me-1"></i>Cancelar compra
                             </button>
@@ -921,10 +935,10 @@
                             <span class="badge bg-dark font-monospace mt-2">${item.codigo}</span>
                         </div>
                         <p class="small text-muted mt-2 mb-0">
-                            <i class="bi bi-envelope-check text-primary me-1"></i>Este QR Code também foi enviado para <strong>${item.email || 'seu e-mail cadastrado'}</strong>.
+                            <i class="bi bi-envelope-check text-primary me-1"></i>QR ilustrativo; não é válido para entrada. Nenhum e-mail foi enviado.
                         </p>
                         <p class="small text-muted mt-1 mb-0">
-                            <i class="bi bi-person-bounding-box text-success me-1"></i>Acesso na catraca via <strong>Biometria Facial</strong> vinculada ao CPF ${item.cpf}.
+                            <i class="bi bi-person-bounding-box text-success me-1"></i>Vínculo com biometria apenas simulado.
                         </p>
                     </div>
                 </div>
@@ -1074,26 +1088,6 @@
             renderizarCarrinho();
         });
 
-        btnAlternar.addEventListener('click', () => {
-            const mostrandoGestor = !painelGestor.classList.contains('d-none');
-            if (mostrandoGestor) {
-                painelGestor.classList.add('d-none');
-                painelTorcedor.classList.remove('d-none');
-                btnAlternar.textContent = 'Área do Gestor';
-                atualizarBadgesCardsPartidas();
-                if (typeof window.atualizarTotalTorcedor === 'function') window.atualizarTotalTorcedor();
-                atualizarPreviaSelecao();
-                renderizarCarrinho();
-            } else {
-                painelTorcedor.classList.add('d-none');
-                painelGestor.classList.remove('d-none');
-                btnAlternar.textContent = 'Área do Torcedor';
-                if (window.ArenaPassState && typeof window.sincronizarPainelGestor === 'function') {
-                    window.sincronizarPainelGestor(window.ArenaPassState.partidaAtualId);
-                }
-            }
-        });
-
         function configurarAbas(containerId, classeConteudo) {
             const botoes = document.querySelectorAll(`#${containerId} button`);
             const conteudos = document.querySelectorAll(`.${classeConteudo}`);
@@ -1109,6 +1103,7 @@
         configurarAbas('abas-gestor', 'conteudo-aba-gestor');
 
         function ativarTelaTorcedor(telaId) {
+            if (window.apShow) window.apShow('fan');
             painelGestor.classList.add('d-none');
             painelTorcedor.classList.remove('d-none');
             btnAlternar.textContent = 'Área do Gestor';
@@ -1236,26 +1231,9 @@
                     }
                     cadastroTorcedor = encontrada;
                 } else {
-                    const isEmail = ident.includes('@');
-                    const nomeBase = isEmail ? ident.split('@')[0] : ident;
-                    const nomeFormatado = nomeBase.charAt(0).toUpperCase() + nomeBase.slice(1);
-                    cadastroTorcedor = {
-                        completo: true,
-                        nome: `${nomeFormatado} (Torcedor)`,
-                        cpf: '123.456.789-00',
-                        nascimento: '2000-05-15',
-                        telefone: '(11) 99999-2027',
-                        email: isEmail ? ident : `${ident}@paulistao.com.br`,
-                        palavraChave: isEmail ? '' : ident,
-                        senha,
-                        endereco: 'Av. Paulista, 1500 - São Paulo - SP',
-                        tipoDoc: 'CNH',
-                        arquivoDoc: 'CNH_Verificada.pdf',
-                        bioVerificada: true,
-                        menor16: false
-                    };
-                    contasSalvas.push(cadastroTorcedor);
-                    salvarJsonStorage(STORAGE_CONTAS_KEY, contasSalvas);
+                    erroEl.textContent = 'Conta não encontrada. Crie uma conta de demonstração primeiro.';
+                    erroEl.classList.remove('d-none');
+                    return;
                 }
 
                 salvarJsonStorage(STORAGE_SESSAO_KEY, cadastroTorcedor);
@@ -1281,7 +1259,7 @@
             let bioVerificada = Boolean(c.bioVerificada);
 
             document.getElementById('modal-titulo').innerHTML =
-                '<i class="bi bi-shield-check me-2"></i>Criar Conta — Cadastro Obrigatório e Biometria';
+                '<i class="bi bi-shield-check me-2"></i>Criar conta — demonstração';
             document.getElementById('btn-confirmar-pagamento-final').classList.add('d-none');
             document.getElementById('btn-avancar-pagamento').classList.remove('d-none');
             document.getElementById('btn-avancar-pagamento').innerHTML = modoApenasCadastro
@@ -1303,7 +1281,7 @@
                     </div>
                 </div>
 
-                <h6 class="fw-bold small text-uppercase text-primary mb-2">1. Dados do Titular e Acesso</h6>
+                <div class="ap-cad-step" data-step="1"><h6 class="fw-bold small text-uppercase text-primary mb-2">1. Dados do Titular e Acesso</h6>
                 <div class="row g-2 mb-3">
                     <div class="col-12 col-sm-7">
                         <label class="form-label small fw-semibold mb-1">Nome completo *</label>
@@ -1340,7 +1318,7 @@
                     </div>
                 </div>
 
-                <h6 class="fw-bold small text-uppercase text-primary mb-2">2. Documento com Foto e Biometria Facial (Lei nº 14.597/2023)</h6>
+                </div><div class="ap-cad-step d-none" data-step="2"><h6 class="fw-bold small text-uppercase text-primary mb-2">2. Documento e biometria (simulação)</h6>
                 <div class="row g-2 mb-3">
                     <div class="col-12 col-md-6">
                         <div class="card-borda p-2 h-100 bg-light">
@@ -1350,7 +1328,7 @@
                                 <option value="CNH" ${c.tipoDoc === 'CNH' ? 'selected' : ''}>CNH (Carteira de Habilitação)</option>
                                 <option value="CIN" ${c.tipoDoc === 'CIN' ? 'selected' : ''}>CIN (Nova Carteira Nacional)</option>
                             </select>
-                            <input type="file" class="form-control form-control-sm mb-2" id="cad-arquivo-doc" accept="image/*,.pdf">
+                            <input type="file" class="form-control form-control-sm mb-2" id="cad-arquivo-doc" accept="image/*,.pdf" disabled title="Use apenas a simulação de documento">
                             <div class="d-flex justify-content-between align-items-center">
                                 <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2" id="btn-simular-doc">
                                     <i class="bi bi-file-earmark-check me-1"></i>Simular envio
@@ -1367,20 +1345,20 @@
                             <div>
                                 <i class="bi ${bioVerificada ? 'bi-person-check-fill text-success' : 'bi-person-bounding-box text-primary'} fs-2" id="icone-biometria"></i>
                                 <div class="small fw-bold" id="titulo-biometria">
-                                    ${bioVerificada ? 'Biometria Facial Validada!' : 'Reconhecimento Facial Obrigatório'}
+                                    ${bioVerificada ? 'Biometria simulada!' : 'Simulação de reconhecimento facial'}
                                 </div>
                                 <div class="text-muted" style="font-size: 0.72rem;" id="desc-biometria">
-                                    ${bioVerificada ? 'Face vinculada ao CPF para acesso nas catracas.' : 'Obrigatório em arenas acima de 20 mil lugares.'}
+                                    ${bioVerificada ? 'Nenhum dado biométrico foi coletado.' : 'Verificação simulada para o cenário acadêmico.'}
                                 </div>
                             </div>
                             <div class="mt-2">
                                 <button type="button" class="btn ${bioVerificada ? 'btn-success' : 'btn-primary'} btn-sm w-100" id="btn-capturar-biometria">
-                                    <i class="bi bi-camera-fill me-1"></i>${bioVerificada ? 'Biometria Capturada ✓' : 'Capturar Biometria Facial'}
+                                    <i class="bi bi-camera-fill me-1"></i>${bioVerificada ? 'Simulação concluída ✓' : 'Simular biometria facial'}
                                 </button>
                                 <div class="form-check text-start mt-1">
                                     <input class="form-check-input" type="checkbox" id="check-menor-16" ${c.menor16 ? 'checked' : ''}>
                                     <label class="form-check-label" style="font-size: 0.72rem;" for="check-menor-16">
-                                        Dependente menor de 16 anos (isento de biometria pela lei)
+                                        Simular dependente menor de 16 anos
                                     </label>
                                 </div>
                             </div>
@@ -1388,36 +1366,53 @@
                     </div>
                 </div>
 
-                <h6 class="fw-bold small text-uppercase text-primary mb-2">3. Consentimentos e Termos Legais Obrigatórios *</h6>
+                </div><div class="ap-cad-step d-none" data-step="3"><h6 class="fw-bold small text-uppercase text-primary mb-2">3. Privacidade e termos da demonstração</h6>
                 <div class="card-borda p-2 bg-light small mb-2">
                     <div class="form-check mb-2">
                         <input class="form-check-input check-termo-legal" type="checkbox" id="termo-lgpd" ${c.completo ? 'checked' : ''}>
                         <label class="form-check-label" for="termo-lgpd">
-                            <strong>LGPD (Lei nº 13.709/2018 — Art. 11):</strong> Autorizo a coleta e o tratamento dos meus dados pessoais e biométricos (imagem facial e documento) exclusivamente para controle de acesso, prevenção a fraudes e segurança na arena.
+                            <strong>LGPD (Lei nº 13.709/2018 — Art. 11):</strong> Estou ciente de que este protótipo não coleta biometria real e utiliza apenas dados fictícios.
                         </label>
                     </div>
                     <div class="form-check mb-2">
                         <input class="form-check-input check-termo-legal" type="checkbox" id="termo-lei-esporte" ${c.completo ? 'checked' : ''}>
                         <label class="form-check-label" for="termo-lei-esporte">
-                            <strong>Lei Geral do Esporte (Lei nº 14.597/2023):</strong> Estou ciente de que o ingresso é nominal, pessoal e intransferível, vinculado ao meu CPF e biometria facial, sendo proibida a revenda irregular (cambismo).
+                            <strong>Lei Geral do Esporte (Lei nº 14.597/2023):</strong> Estou ciente de que o ingresso apresentado é apenas uma demonstração e não permite acesso à arena.
                         </label>
                     </div>
                     <div class="form-check mb-0">
                         <input class="form-check-input check-termo-legal" type="checkbox" id="termo-cdc-conduta" ${c.completo ? 'checked' : ''}>
                         <label class="form-check-label" for="termo-cdc-conduta">
-                            <strong>Termos de Uso, Conduta e Reembolso (CDC):</strong> Concordo e aceito as normas de segurança do estádio, itens proibidos e a política de cancelamento/reembolso.
+                            <strong>Termos de Uso, Conduta e Reembolso (CDC):</strong> Estou ciente de que nenhuma compra ou cobrança real será realizada.
                         </label>
                     </div>
                 </div>
 
                 <div id="aviso-responsabilidade-dados" class="alert alert-warning py-2 px-3 small mb-2 ${c.completo ? '' : 'd-none'}">
                     <i class="bi bi-exclamation-shield-fill me-1"></i>
-                    <strong>Declaração de Responsabilidade:</strong> Ao concordar com os termos acima, você declara estar ciente de que é o <strong>único responsável pela veracidade e exatidão de todas as informações e documentos fornecidos</strong> neste cadastro.
+                    <strong>Declaração de Responsabilidade:</strong> Utilize somente dados fictícios durante o teste de usabilidade.
                 </div>
 
-                <div id="erro-validacao-legal" class="alert alert-danger py-2 px-3 small mb-0 d-none"></div>
+                </div><div id="erro-validacao-legal" class="alert alert-danger py-2 px-3 small mb-0 d-none" role="alert"></div><div class="d-flex justify-content-between mt-3"><button class="btn btn-outline-secondary d-none" type="button" id="ap-cad-back">Voltar</button><button class="btn btn-primary ms-auto" type="button" id="ap-cad-next">Continuar</button></div>
             `;
 
+            let cadStep = 1;
+            const setCadStep = n => {
+                cadStep=n;
+                document.querySelectorAll('.ap-cad-step').forEach(el=>el.classList.toggle('d-none',Number(el.dataset.step)!==n));
+                document.querySelectorAll('#modal-pagamento-corpo .step-pill').forEach((el,i)=>{el.className='step-pill '+(i+1===n?'bg-primary text-white':'bg-primary-subtle text-primary');});
+                document.getElementById('ap-cad-back').classList.toggle('d-none',n===1);
+                document.getElementById('ap-cad-next').classList.toggle('d-none',n===3);
+                document.getElementById('btn-avancar-pagamento').classList.toggle('d-none',n!==3);
+                document.getElementById('erro-validacao-legal').classList.add('d-none');
+            };
+            document.getElementById('ap-cad-back').onclick=()=>setCadStep(Math.max(1,cadStep-1));
+            document.getElementById('ap-cad-next').onclick=()=>{
+                if(cadStep===1){const invalid=[...document.querySelectorAll('.ap-cad-step[data-step="1"] input[required]')].find(el=>!el.checkValidity());if(invalid){invalid.reportValidity();return;}}
+                if(cadStep===2&&(!docVerificado||(!bioVerificada&&!document.getElementById('check-menor-16').checked))){const err=document.getElementById('erro-validacao-legal');err.textContent='Simule o documento e a biometria antes de continuar.';err.classList.remove('d-none');return;}
+                setCadStep(Math.min(3,cadStep+1));
+            };
+            setCadStep(1);
             const atualizarAvisoResponsabilidade = () => {
                 const algumMarcado = Array.from(document.querySelectorAll('.check-termo-legal')).some(el => el.checked);
                 document.getElementById('aviso-responsabilidade-dados')?.classList.toggle('d-none', !algumMarcado);
@@ -1456,28 +1451,28 @@
             document.getElementById('btn-capturar-biometria').addEventListener('click', () => {
                 const btnBio = document.getElementById('btn-capturar-biometria');
                 btnBio.disabled = true;
-                btnBio.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>Lendo pontos faciais...';
+                btnBio.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>Simulando verificação...';
 
                 setTimeout(() => {
                     bioVerificada = true;
                     btnBio.disabled = false;
                     btnBio.className = 'btn btn-success btn-sm w-100';
-                    btnBio.innerHTML = '<i class="bi bi-camera-fill me-1"></i>Biometria Capturada ✓';
+                    btnBio.innerHTML = '<i class="bi bi-camera-fill me-1"></i>Simulação concluída ✓';
                     document.getElementById('box-biometria-facial').classList.add('verificada');
                     document.getElementById('icone-biometria').className = 'bi bi-person-check-fill text-success fs-2';
-                    document.getElementById('titulo-biometria').textContent = 'Biometria Facial Validada!';
-                    document.getElementById('desc-biometria').textContent = 'Face vinculada ao CPF para acesso nas catracas.';
+                    document.getElementById('titulo-biometria').textContent = 'Biometria simulada!';
+                    document.getElementById('desc-biometria').textContent = 'Nenhum dado biométrico foi coletado.';
                 }, 650);
             });
 
             document.getElementById('btn-preencher-demo').addEventListener('click', () => {
-                document.getElementById('cad-nome-completo').value = 'Ana Clara de Melo Oliveira';
+                document.getElementById('cad-nome-completo').value = 'Torcedor de Demonstração';
                 document.getElementById('cad-cpf-legal').value = '123.456.789-00';
                 document.getElementById('cad-nascimento').value = '2004-09-23';
                 document.getElementById('cad-telefone').value = '(38) 99999-2027';
-                document.getElementById('cad-email-legal').value = 'ana.torcedora@paulistao.com.br';
+                document.getElementById('cad-email-legal').value = 'torcedor@example.invalid';
                 document.getElementById('cad-endereco-legal').value = 'Av. Paulista, 1500 - Bela Vista, São Paulo - SP';
-                document.getElementById('cad-palavra-chave').value = 'anapaulistao';
+                document.getElementById('cad-palavra-chave').value = 'torcedordemo';
                 document.getElementById('cad-senha-legal').value = '123456';
 
                 docVerificado = true;
@@ -1489,10 +1484,10 @@
                 bioVerificada = true;
                 const btnBio = document.getElementById('btn-capturar-biometria');
                 btnBio.className = 'btn btn-success btn-sm w-100';
-                btnBio.innerHTML = '<i class="bi bi-camera-fill me-1"></i>Biometria Capturada ✓';
+                btnBio.innerHTML = '<i class="bi bi-camera-fill me-1"></i>Simulação concluída ✓';
                 document.getElementById('box-biometria-facial').classList.add('verificada');
                 document.getElementById('icone-biometria').className = 'bi bi-person-check-fill text-success fs-2';
-                document.getElementById('titulo-biometria').textContent = 'Biometria Facial Validada!';
+                document.getElementById('titulo-biometria').textContent = 'Biometria simulada!';
 
                 document.getElementById('termo-lgpd').checked = true;
                 document.getElementById('termo-lei-esporte').checked = true;
@@ -1560,6 +1555,7 @@
                     menor16
                 };
 
+                if (!forcarEdicao && contasSalvas.some(acc => acc.email.toLowerCase() === email.toLowerCase())) { erroBox.textContent = "E-mail já cadastrado. Entre na sua conta."; erroBox.classList.remove("d-none"); cadastroTorcedor = lerJsonStorage(STORAGE_SESSAO_KEY, null); return; }
                 contasSalvas = contasSalvas.filter(acc => acc.email !== email);
                 contasSalvas.push(cadastroTorcedor);
                 salvarJsonStorage(STORAGE_CONTAS_KEY, contasSalvas);
@@ -1611,7 +1607,7 @@
                             </div>
                             <div class="col-6">
                                 <label class="form-label small fw-semibold mb-1">CVV de segurança *</label>
-                                <input type="text" class="form-control form-control-sm" id="cartao-cvv" placeholder="123" maxlength="4" required>
+                                <input type="text" class="form-control form-control-sm" id="cartao-cvv" value="000" readonly placeholder="123" maxlength="4" required>
                             </div>
                         </div>
 
@@ -1640,27 +1636,27 @@
                     </div>
                     <div class="mb-2">
                         <label class="form-label small fw-semibold mb-1">Número do cartão *</label>
-                        <input type="text" class="form-control form-control-sm" id="cartao-numero" placeholder="0000 0000 0000 0000" maxlength="19" required>
+                        <input type="text" class="form-control form-control-sm" id="cartao-numero" value="0000 0000 0000 0000" readonly placeholder="0000 0000 0000 0000" maxlength="19" required>
                     </div>
                     <div class="mb-2">
                         <label class="form-label small fw-semibold mb-1">Nome impresso no cartão *</label>
-                        <input type="text" class="form-control form-control-sm" id="cartao-titular" placeholder="COMO ESTÁ NO CARTÃO" required>
+                        <input type="text" class="form-control form-control-sm" id="cartao-titular" value="TITULAR DEMO" readonly placeholder="COMO ESTÁ NO CARTÃO" required>
                     </div>
                     <div class="row g-2 mb-2">
                         <div class="col-6">
                             <label class="form-label small fw-semibold mb-1">Validade *</label>
-                            <input type="text" class="form-control form-control-sm" id="cartao-validade" placeholder="MM/AA" maxlength="5" required>
+                            <input type="text" class="form-control form-control-sm" id="cartao-validade" value="12/30" readonly placeholder="MM/AA" maxlength="5" required>
                         </div>
                         <div class="col-6">
                             <label class="form-label small fw-semibold mb-1">CVV *</label>
-                            <input type="text" class="form-control form-control-sm" id="cartao-cvv" placeholder="123" maxlength="4" required>
+                            <input type="text" class="form-control form-control-sm" id="cartao-cvv" value="000" readonly placeholder="123" maxlength="4" required>
                         </div>
                     </div>
 
                     <div class="form-check pt-2 border-top">
-                        <input class="form-check-input" type="checkbox" id="check-salvar-cartao" checked>
+                        <input class="form-check-input" type="checkbox" id="check-salvar-cartao" disabled>
                         <label class="form-check-label small fw-semibold" for="check-salvar-cartao">
-                            Deseja salvar as informações deste cartão para as próximas compras?
+                            Salvamento de cartão desativado nesta demonstração.
                         </label>
                     </div>
 
@@ -1712,11 +1708,11 @@
             btnConfirmar.classList.remove('d-none');
 
             if (forma === 'PIX') {
-                const chavePix = `00020126580014BR.GOV.BCB.PIX0136arenapass-${codigoPreview.toLowerCase()}5204000053039865802BR5913ARENAPASS20276009SAOPAULO62070503***6304E2A1`;
+                const chavePix = `DEMO-PIX-SEM-VALOR-${codigoPreview}`;
                 areaDinamica.innerHTML = `
                     <div class="card-borda p-3 bg-light text-center mb-3">
                         <i class="bi bi-qr-code fs-1 text-primary d-block mb-1"></i>
-                        <div class="small fw-bold mb-1">PIX Copia e Cola (expira em 5 minutos se não pago)</div>
+                        <div class="small fw-bold mb-1">Código PIX fictício — não pagável</div>
                         <div class="input-group input-group-sm">
                             <input type="text" class="form-control font-monospace" id="input-copia-cola-checkout" value="${chavePix}" readonly>
                             <button class="btn btn-outline-primary" type="button" id="btn-copiar-checkout">Copiar PIX</button>
@@ -1725,11 +1721,11 @@
                     </div>
                 `;
             } else if (forma === 'Boleto Bancário') {
-                const linhaBoleto = `34191.79001 01043.510047 91020.150008 8 ${Math.floor(10000000000000 + Math.random() * 90000000000000)}`;
+                const linhaBoleto = `DEMO-BOLETO-SEM-VALOR-${codigoPreview}`;
                 areaDinamica.innerHTML = `
                     <div class="card-borda p-3 bg-light text-center mb-3">
                         <i class="bi bi-upc-scan fs-1 text-dark d-block mb-1"></i>
-                        <div class="small fw-bold mb-1">Linha Digitável do Boleto</div>
+                        <div class="small fw-bold mb-1">Código de boleto fictício — não pagável</div>
                         <div class="input-group input-group-sm">
                             <input type="text" class="form-control font-monospace" id="input-copia-cola-checkout" value="${linhaBoleto}" readonly>
                             <button class="btn btn-outline-primary" type="button" id="btn-copiar-checkout">Copiar Boleto</button>
@@ -1771,7 +1767,7 @@
                     <div>
                         <i class="bi bi-shield-fill-check me-1"></i>
                         <strong>Titular Validado:</strong> ${cadastroTorcedor.nome} (CPF ${cadastroTorcedor.cpf}) •
-                        <span class="badge bg-success">Biometria OK</span>
+                        <span class="badge bg-success">Biometria simulada</span>
                     </div>
                     <button type="button" class="btn btn-link btn-sm p-0 text-decoration-none" id="btn-trocar-conta-checkout">Trocar conta</button>
                 </div>
@@ -1949,32 +1945,32 @@
             if (forma === 'PIX') {
                 blocoStatusCompra = `
                     <i class="bi bi-hourglass-split text-warning display-4 mb-2"></i>
-                    <h5 class="fw-bold text-dark">Pedido Registrado — Aguardando pagamento PIX</h5>
+                    <h5 class="fw-bold text-dark">Compra simulada — PIX</h5>
                     <p class="small text-muted mb-2">
                         Realize o pagamento no aplicativo do seu banco usando o código PIX copiado. <strong>Se o PIX não for pago dentro do prazo, o código expira automaticamente.</strong>
                     </p>
                     <div class="alert alert-light border small py-2 mb-3">
-                        <i class="bi bi-envelope-check text-primary me-1"></i>Assim que compensado, seu ingresso com <strong>QR Code</strong> fica disponível em <strong>Minha conta → Meus Ingressos</strong> e também é enviado para <strong>${cadastroTorcedor.email}</strong>.
+                        <i class="bi bi-envelope-check text-primary me-1"></i>O ingresso ilustrativo está disponível em <strong>Minha conta → Meus Ingressos</strong>. Nenhum e-mail foi enviado.
                     </div>
                 `;
             } else if (forma === 'Boleto Bancário') {
                 blocoStatusCompra = `
                     <i class="bi bi-hourglass-split text-warning display-4 mb-2"></i>
-                    <h5 class="fw-bold text-dark">Pedido Registrado — Aguardando pagamento do Boleto</h5>
+                    <h5 class="fw-bold text-dark">Compra simulada — boleto</h5>
                     <p class="small text-muted mb-2">
-                        Efetue o pagamento pela linha digitável copiada antes do vencimento para evitar o cancelamento automático.
+                        Nenhum pagamento real é necessário.
                     </p>
                     <div class="alert alert-light border small py-2 mb-3">
-                        <i class="bi bi-envelope-check text-primary me-1"></i>Seu ingresso com <strong>QR Code</strong> já pode ser consultado em <strong>Minha conta</strong> e também será enviado para <strong>${cadastroTorcedor.email}</strong>.
+                        <i class="bi bi-envelope-check text-primary me-1"></i>Seu ingresso com <strong>QR Code</strong> já pode ser consultado em <strong>Minha conta</strong> (envio de e-mail não realizado): <strong>${cadastroTorcedor.email}</strong>.
                     </div>
                 `;
             } else {
                 blocoStatusCompra = `
                     <i class="bi bi-check-circle-fill text-success display-4 mb-2"></i>
-                    <h5 class="fw-bold text-success">Compra Confirmada!</h5>
+                    <h5 class="fw-bold text-success">Compra simulada!</h5>
                     <p class="small text-muted mb-2">Código nominal: <strong>${codigo}</strong> • Vinculado à biometria facial de <strong>${cadastroTorcedor.nome}</strong>.</p>
                     <div class="alert alert-light border small py-2 mb-3">
-                        <i class="bi bi-envelope-check text-primary me-1"></i>Seu ingresso com <strong>QR Code</strong> já está em <strong>Minha conta</strong> e também foi enviado para <strong>${cadastroTorcedor.email}</strong>.
+                        <i class="bi bi-envelope-check text-primary me-1"></i>Seu ingresso com <strong>QR Code</strong> já está em <strong>Minha conta</strong> (envio de e-mail não realizado): <strong>${cadastroTorcedor.email}</strong>.
                     </div>
                 `;
             }
@@ -2028,5 +2024,6 @@
             }
         });
     </script>
+<script src="js/portal.js"></script>
 </body>
 </html>

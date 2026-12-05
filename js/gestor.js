@@ -102,7 +102,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (kpiOcupacao) {
       kpiOcupacao.textContent = `${partida.ocupacao}%`;
-      kpiOcupacao.className = `display-6 fw-bold text-${partida.corOcupacao}`;
+      kpiOcupacao.className = `display-6 fw-bold text-${partida.ocupacao >= 80 ? "success" : "primary"}`;
     }
     if (kpiBadgeStatus) {
       kpiBadgeStatus.textContent = partida.statusOcupacao;
@@ -133,6 +133,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (!selectAjuste) return;
 
   selectAjuste.addEventListener("change", () => {
+    if (!window.apManagerAllowed?.()) return;
     const novoValor = parseInt(selectAjuste.value, 10);
     const teto = (window.ArenaPassState && window.ArenaPassState.tetoMaximo) || 30;
 
@@ -159,6 +160,8 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   function aplicarAjusteConfirmado() {
+    if (!window.apManagerAllowed?.()) return;
+    if (Math.abs(ajustePendente) > window.ArenaPassState.tetoMaximo) return;
     const idAtual = window.ArenaPassState.partidaAtualId;
     const partidaAtual = window.ArenaPassState.partidas[idAtual];
 
@@ -180,10 +183,12 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  window.apApplyPrice = (id, ajuste) => { if (!window.apManagerAllowed?.() || id !== window.ArenaPassState.partidaAtualId || Math.abs(ajuste)>window.ArenaPassState.tetoMaximo) return; ajustePendente=ajuste; selectAjuste.value=String(ajuste); aplicarAjusteConfirmado(); };
   btnConfirmar.addEventListener("click", aplicarAjusteConfirmado);
 
   if (btnSalvarConfig) {
     btnSalvarConfig.addEventListener("click", () => {
+      if (!window.apManagerAllowed?.()) return;
       const novoTeto = parseInt(document.getElementById("config-teto-variacao").value, 10) || 30;
       const minutos = parseInt(document.getElementById("config-tempo-reserva").value, 10) || 5;
 
