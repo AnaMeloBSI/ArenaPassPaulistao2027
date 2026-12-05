@@ -6,7 +6,7 @@ window.ArenaPassState = {
   partidas: {
     "palmeiras-corinthians": {
       nome: "Palmeiras × Corinthians",
-      local: "Allianz Parque • Domingo, 16:00",
+      local: "Nubank Parque • Domingo, 16:00",
       demanda: "Alta demanda",
       capacidadeTotal: 25600,
       ocupacao: 72,
