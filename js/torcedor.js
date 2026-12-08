@@ -6,7 +6,7 @@ window.ArenaPassState = {
   partidas: {
     "palmeiras-corinthians": {
       nome: "Palmeiras × Corinthians",
-      local: "Nubank Parque • Domingo, 16:00",
+      local: "Nubank Parque • Domingo, 17/01/2027 às 16:00",
       demanda: "Alta demanda",
       capacidadeTotal: 25600,
       ocupacao: 72,
@@ -18,7 +18,7 @@ window.ArenaPassState = {
     },
     "saopaulo-santos": {
       nome: "São Paulo × Santos",
-      local: "MorumBIS • Quarta-feira, 21:30",
+      local: "MorumBIS • Quarta-feira, 20/01/2027 às 21:30",
       demanda: "Demanda moderada",
       capacidadeTotal: 24480,
       ocupacao: 58,
@@ -30,7 +30,7 @@ window.ArenaPassState = {
     },
     "corinthians-saopaulo": {
       nome: "Corinthians × São Paulo",
-      local: "Neo Química Arena • Domingo, 18:30",
+      local: "Neo Química Arena • Domingo, 24/01/2027 às 18:30",
       demanda: "Alta demanda",
       capacidadeTotal: 26300,
       ocupacao: 84,
@@ -42,7 +42,7 @@ window.ArenaPassState = {
     },
     "pontepreta-guarani": {
       nome: "Ponte Preta × Guarani",
-      local: "Moisés Lucarelli • Sábado, 19:00",
+      local: "Moisés Lucarelli • Sábado, 16/01/2027 às 19:00",
       demanda: "Demanda moderada",
       capacidadeTotal: 12630,
       ocupacao: 56,
@@ -54,7 +54,7 @@ window.ArenaPassState = {
     },
     "novorizontino-mirassol": {
       nome: "Novorizontino × Mirassol",
-      local: "Jorge Ismael de Biasi • Sábado, 16:00",
+      local: "Jorge Ismael de Biasi • Sábado, 16/01/2027 às 16:00",
       demanda: "Baixa procura",
       capacidadeTotal: 10060,
       ocupacao: 34,
@@ -66,7 +66,7 @@ window.ArenaPassState = {
     },
     "ituano-saobernardo": {
       nome: "Ituano × São Bernardo",
-      local: "Novelli Júnior • Quinta-feira, 19:30",
+      local: "Novelli Júnior • Quinta-feira, 21/01/2027 às 19:30",
       demanda: "Baixa procura",
       capacidadeTotal: 10320,
       ocupacao: 28,
@@ -83,7 +83,7 @@ window.ArenaPassState = {
 Object.assign(window.ArenaPassState.partidas, {
   "palmeiras-mirassol": {
     "nome": "Palmeiras × Mirassol",
-    "local": "Nubank Parque • Sábado, 16:00",
+    "local": "Nubank Parque • Sábado, 23/01/2027 às 16:00",
     "demanda": "Baixa procura",
     "capacidadeTotal": 25600,
     "ocupacao": 32,
@@ -95,7 +95,7 @@ Object.assign(window.ArenaPassState.partidas, {
   },
   "corinthians-ituano": {
     "nome": "Corinthians × Ituano",
-    "local": "Neo Química Arena • Quarta-feira, 19:30",
+    "local": "Neo Química Arena • Quarta-feira, 27/01/2027 às 19:30",
     "demanda": "Baixa procura",
     "capacidadeTotal": 26300,
     "ocupacao": 40,
@@ -107,7 +107,7 @@ Object.assign(window.ArenaPassState.partidas, {
   },
   "saopaulo-novorizontino": {
     "nome": "São Paulo × Novorizontino",
-    "local": "MorumBIS • Sábado, 16:00",
+    "local": "MorumBIS • Sábado, 30/01/2027 às 16:00",
     "demanda": "Baixa procura",
     "capacidadeTotal": 24480,
     "ocupacao": 35,
@@ -119,7 +119,7 @@ Object.assign(window.ArenaPassState.partidas, {
   },
   "santos-palmeiras": {
     "nome": "Santos × Palmeiras",
-    "local": "Vila Belmiro • Quarta-feira, 19:30",
+    "local": "Vila Belmiro • Quarta-feira, 27/01/2027 às 19:30",
     "demanda": "Alta demanda",
     "capacidadeTotal": 14000,
     "ocupacao": 85,
@@ -131,7 +131,7 @@ Object.assign(window.ArenaPassState.partidas, {
   },
   "santos-guarani": {
     "nome": "Santos × Guarani",
-    "local": "Vila Belmiro • Sábado, 16:00",
+    "local": "Vila Belmiro • Sábado, 23/01/2027 às 16:00",
     "demanda": "Baixa procura",
     "capacidadeTotal": 14000,
     "ocupacao": 38,
@@ -143,7 +143,7 @@ Object.assign(window.ArenaPassState.partidas, {
   },
   "pontepreta-saobernardo": {
     "nome": "Ponte Preta × São Bernardo",
-    "local": "Moisés Lucarelli • Quarta-feira, 19:30",
+    "local": "Moisés Lucarelli • Quarta-feira, 27/01/2027 às 19:30",
     "demanda": "Baixa procura",
     "capacidadeTotal": 12630,
     "ocupacao": 29,
@@ -155,7 +155,7 @@ Object.assign(window.ArenaPassState.partidas, {
   },
   "guarani-pontepreta": {
     "nome": "Guarani × Ponte Preta",
-    "local": "Brinco de Ouro • Sábado, 16:00",
+    "local": "Brinco de Ouro • Sábado, 30/01/2027 às 16:00",
     "demanda": "Alta demanda",
     "capacidadeTotal": 15000,
     "ocupacao": 82,
@@ -167,7 +167,7 @@ Object.assign(window.ArenaPassState.partidas, {
   },
   "guarani-ituano": {
     "nome": "Guarani × Ituano",
-    "local": "Brinco de Ouro • Quarta-feira, 19:30",
+    "local": "Brinco de Ouro • Quarta-feira, 03/02/2027 às 19:30",
     "demanda": "Baixa procura",
     "capacidadeTotal": 15000,
     "ocupacao": 34,
@@ -179,7 +179,7 @@ Object.assign(window.ArenaPassState.partidas, {
   },
   "novorizontino-corinthians": {
     "nome": "Novorizontino × Corinthians",
-    "local": "Jorge Ismael de Biasi • Sábado, 16:00",
+    "local": "Jorge Ismael de Biasi • Sábado, 06/02/2027 às 16:00",
     "demanda": "Alta demanda",
     "capacidadeTotal": 10060,
     "ocupacao": 87,
@@ -191,7 +191,7 @@ Object.assign(window.ArenaPassState.partidas, {
   },
   "mirassol-novorizontino": {
     "nome": "Mirassol × Novorizontino",
-    "local": "José Maria de Campos Maia • Quarta-feira, 19:30",
+    "local": "José Maria de Campos Maia • Quarta-feira, 20/01/2027 às 19:30",
     "demanda": "Alta demanda",
     "capacidadeTotal": 10000,
     "ocupacao": 78,
@@ -203,7 +203,7 @@ Object.assign(window.ArenaPassState.partidas, {
   },
   "mirassol-saopaulo": {
     "nome": "Mirassol × São Paulo",
-    "local": "José Maria de Campos Maia • Sábado, 16:00",
+    "local": "José Maria de Campos Maia • Sábado, 06/02/2027 às 16:00",
     "demanda": "Baixa procura",
     "capacidadeTotal": 10000,
     "ocupacao": 43,
@@ -215,7 +215,7 @@ Object.assign(window.ArenaPassState.partidas, {
   },
   "ituano-santos": {
     "nome": "Ituano × Santos",
-    "local": "Novelli Júnior • Quarta-feira, 19:30",
+    "local": "Novelli Júnior • Quarta-feira, 10/02/2027 às 19:30",
     "demanda": "Alta demanda",
     "capacidadeTotal": 10320,
     "ocupacao": 81,
@@ -227,7 +227,7 @@ Object.assign(window.ArenaPassState.partidas, {
   },
   "saobernardo-ituano": {
     "nome": "São Bernardo × Ituano",
-    "local": "Primeiro de Maio • Sábado, 16:00",
+    "local": "Primeiro de Maio • Sábado, 16/01/2027 às 16:00",
     "demanda": "Alta demanda",
     "capacidadeTotal": 10000,
     "ocupacao": 76,
@@ -239,7 +239,7 @@ Object.assign(window.ArenaPassState.partidas, {
   },
   "saobernardo-palmeiras": {
     "nome": "São Bernardo × Palmeiras",
-    "local": "Primeiro de Maio • Quarta-feira, 19:30",
+    "local": "Primeiro de Maio • Quarta-feira, 03/02/2027 às 19:30",
     "demanda": "Baixa procura",
     "capacidadeTotal": 10000,
     "ocupacao": 42,
